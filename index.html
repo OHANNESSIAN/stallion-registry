@@ -1,4 +1,397 @@
-    <!-- SUBMIT & ABOUT -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STALLION REGISTRY - Worldwide Thoroughbred Stallion Portal</title>
+  <meta name="description" content="StallionRegistry.com - Thoroughbred flat racing stallion directory, sire standings, stud fees, and bloodstock farms across Kentucky, Ireland, England, Florida, and Canada." />
+  <link rel="canonical" href="https://stallionregistry.com/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23143326'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='30' fill='%23ffffff'>SR</text></svg>" />
+  <meta property="og:title" content="STALLION REGISTRY - Worldwide Thoroughbred Stallion Portal" />
+  <meta property="og:description" content="Thoroughbred flat racing stallion directory, sire standings, and stud farms across Kentucky, Ireland, England, Florida, and Canada." />
+  <meta property="og:url" content="https://stallionregistry.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="StallionRegistry.com" />
+  <meta property="og:image" content="https://stallionregistry.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#143326" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red: #d60f26;
+      --red-dark: #a80a1c;
+      --green: #0b5d2a;
+      --green-light: #e9f5ee;
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --text: #18221e;
+      --muted: #4f5d56;
+      --border: #e4dfd5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    h1, h2, h3, .section-title, .hero-stallion {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+    }
+    .brand-link {
+      text-decoration: none;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .brand-top { color: var(--red); font-weight: 900; font-size: 22px; letter-spacing: 0.5px; }
+    .brand-rule { width: 100%; border-top: 2px solid var(--red); margin: 3px 0; }
+    .brand-bottom { color: var(--green); font-weight: 700; font-size: 10px; letter-spacing: 3px; }
+    .hamburger {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .hamburger span { display: block; width: 20px; height: 2px; background: var(--text); }
+    .backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 190; }
+    .backdrop.open { display: block; }
+    nav.drawer {
+      position: fixed;
+      top: 0;
+      right: -300px;
+      width: 280px;
+      max-width: 85vw;
+      height: 100vh;
+      background: var(--surface);
+      z-index: 200;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12);
+      transition: right 0.25s ease;
+    }
+    nav.drawer.open { right: 0; }
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .close-btn { border: none; background: transparent; font-size: 24px; line-height: 1; cursor: pointer; color: var(--text); padding: 4px 8px; }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-btn:hover { background: #f2efe9; }
+    .nav-btn.active { background: var(--green-light); color: var(--green); }
+    main { max-width: 1060px; margin: 0 auto; padding: 32px 20px 64px; }
+    .page { display: none; }
+    .page.active { display: block; }
+    footer a:hover { text-decoration: underline !important; color: #1d4937 !important; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 48px 24px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .hero-logo { display: inline-block; margin-bottom: 18px; }
+    .hero-stallion { color: var(--red); font-weight: 900; font-size: clamp(42px, 10vw, 68px); line-height: 1; letter-spacing: 1px; }
+    .hero-rule { border-top: 4px solid var(--red); width: 82%; margin: 10px auto; }
+    .hero-registry { color: var(--green); font-weight: 700; font-size: clamp(18px, 4.5vw, 28px); letter-spacing: 6px; }
+    .hero-sub { color: var(--muted); max-width: 600px; margin: 0 auto 24px; font-size: 15px; }
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 24px;
+      background: #143326;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .btn { display: inline-block; text-decoration: none; padding: 11px 20px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; border: 1px solid transparent; }
+    .btn-primary { background: var(--red); color: #fff; }
+    .btn-primary:hover { background: var(--red-dark); }
+    .btn-secondary { background: var(--surface); color: var(--green); border-color: var(--green); }
+    .btn-secondary:hover { background: var(--green-light); }
+    .btn-sm { padding: 7px 12px; font-size: 12px; margin-top: 6px; }
+    .section-title { font-size: 2rem; font-weight: 700; color: #143326; margin-bottom: 6px; }
+    .section-sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .input, .select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .toolbar .input { flex: 1 1 220px; }
+    .toolbar .select { flex: 0 1 210px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(20, 51, 38, 0.04);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .card-title { font-size: 17px; font-weight: 800; }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--green-light);
+      color: var(--green);
+      white-space: nowrap;
+    }
+    .meta { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .stat-line {
+      font-size: 13px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #143326;
+      background: #f2efe9;
+      border-bottom: 2px solid #d5cec0;
+      padding: 10px 12px;
+      text-align: left;
+    }
+    td { padding: 11px 12px; border-bottom: 1px solid #ece7de; color: #1f2a24; font-size: 13px; }
+    tbody tr:hover { background: #f9f7f2; }
+    tr:last-child td { border-bottom: none; }
+    .table-wrap th:nth-child(3),
+    .table-wrap td:nth-child(3) { display: none; }
+    @media (min-width: 640px) {
+      .table-wrap th:nth-child(3),
+      .table-wrap td:nth-child(3) { display: table-cell; }
+    }
+    .tier-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .tier-item:last-of-type { border-bottom: none; }
+    .form-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; }
+    .notice {
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--green-light);
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+    .notice.show { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#page-home" class="brand-link" onclick="navigate('home'); return false;">
+      <span class="brand-top">STALLION</span>
+      <span class="brand-rule"></span>
+      <span class="brand-bottom">REGISTRY</span>
+    </a>
+    <button type="button" class="hamburger" id="menuBtn" aria-label="Open menu" onclick="toggleMenu(true)">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <div class="backdrop" id="backdrop" onclick="toggleMenu(false)"></div>
+
+  <nav class="drawer" id="drawer" aria-label="Portal Navigation">
+    <div class="drawer-header">
+      <span>PORTAL MENU</span>
+      <button type="button" class="close-btn" aria-label="Close menu" onclick="toggleMenu(false)">&times;</button>
+    </div>
+    <button type="button" class="nav-btn active" data-page="home" onclick="navigate('home')">Home</button>
+    <button type="button" class="nav-btn" data-page="directory" onclick="navigate('directory')">Stallion Directory</button>
+    <button type="button" class="nav-btn" data-page="leaderboard" onclick="navigate('leaderboard')">Leaderboard</button>
+    <button type="button" class="nav-btn" data-page="farms" onclick="navigate('farms')">Stud Farms</button>
+    <button type="button" class="nav-btn" data-page="submit" onclick="navigate('submit')">Submit Listing &amp; About</button>
+  </nav>
+
+  <main>
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <div class="hero-logo">
+          <div class="hero-stallion">STALLION</div>
+          <div class="hero-rule"></div>
+          <div class="hero-registry">REGISTRY</div>
+        </div>
+        <p class="hero-sub">
+          Thoroughbred stallion directory, sire standings, and stud farms across Ireland, England, the United States (Kentucky, Florida &amp; more), and Canada.
+        </p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="navigate('directory')">Browse Directory</button>
+          <button type="button" class="btn btn-secondary" onclick="navigate('farms')">Explore Stud Farms</button>
+          <button type="button" class="btn btn-secondary" onclick="navigate('submit')">List a Stallion</button>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <span>21 Active Sires</span>
+        <span>&middot;</span>
+        <span>37 Stud Farms</span>
+        <span>&middot;</span>
+        <span>5 Breeding Regions (KY &middot; FL &middot; IRE &middot; GB &middot; CAN)</span>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-top">
+            <span class="card-title">Stallion Directory</span>
+            <span class="badge">21 Sires</span>
+          </div>
+          <p class="meta">Search sires standing in Kentucky, Florida, Ireland, England, and Canada.</p>
+          <button type="button" class="btn btn-secondary" onclick="navigate('directory')">Open Directory</button>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="card-title">Sire Leaderboard</span>
+            <span class="badge">As of Dec 2026</span>
+          </div>
+          <p class="meta">Compare verified progeny earnings, black-type winners, and standing farms.</p>
+          <button type="button" class="btn btn-secondary" onclick="navigate('leaderboard')">Open Leaderboard</button>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="card-title">Stud Farms</span>
+            <span class="badge">37 Farms</span>
+          </div>
+          <p class="meta">Browse breeding farms across Ireland, England, Kentucky, Florida, and Canada.</p>
+          <button type="button" class="btn btn-secondary" onclick="navigate('farms')">Open Stud Farms</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-directory" class="page">
+      <h1 class="section-title">Stallion Directory</h1>
+      <p class="section-sub">Filter stallions by name, sire line, farm, or region.</p>
+      <div class="toolbar">
+        <input id="searchInput" class="input" type="text" placeholder="Search stallion, sire, or farm..." oninput="renderDirectory()" />
+        <select id="regionFilter" class="select" onchange="renderDirectory()">
+          <option value="ALL">All Regions</option>
+          <option value="United States - Kentucky">United States - Kentucky</option>
+          <option value="United States - Florida">United States - Florida</option>
+          <option value="Ireland">Ireland</option>
+          <option value="England">England</option>
+          <option value="Canada">Canada</option>
+        </select>
+      </div>
+      <div id="directoryGrid" class="grid"></div>
+    </section>
+
+    <section id="page-leaderboard" class="page">
+      <h1 class="section-title">Sire Leaderboard</h1>
+      <p class="section-sub">Ranked by reported North American progeny earnings (as of December 2026), followed by unranked international and regional roster listings.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Stallion</th>
+              <th>Region</th>
+              <th>Farm</th>
+              <th>Earnings / Roster Note</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="page-farms" class="page">
+      <h1 class="section-title">Stud Farms</h1>
+      <p class="section-sub">Thoroughbred breeding operations across Ireland, England, the United States, and Canada.</p>
+      <div class="toolbar">
+        <input id="farmSearchInput" class="input" type="text" placeholder="Search stud farm or location..." oninput="renderFarms()" />
+        <select id="farmRegionFilter" class="select" onchange="renderFarms()">
+          <option value="ALL">All Regions</option>
+          <option value="United States - Kentucky">United States - Kentucky</option>
+          <option value="United States - Florida">United States - Florida</option>
+          <option value="Ireland">Ireland</option>
+          <option value="England">England</option>
+          <option value="Canada">Canada</option>
+        </select>
+      </div>
+      <div id="farmsGrid" class="grid"></div>
+    </section>
+
     <section id="page-submit" class="page">
       <h1 class="section-title">Submit a Stallion &amp; Registry Info</h1>
       <p class="section-sub">Submit a stallion or farm listing inquiry directly to our editorial desk.</p>
@@ -9,13 +402,13 @@
         </label>
         <label>
           Sire / Farm Line
-          <input class="input" type="text" name="pedigreeLine" id="pedigreeLine" required placeholder="e.g., By Sire Name — Standing Farm" />
+          <input class="input" type="text" name="pedigreeLine" id="pedigreeLine" required placeholder="e.g., By Sire Name - Standing Farm" />
         </label>
         <label>
           Region
           <select class="select" name="stallionRegion" id="stallionRegion">
-            <option value="United States — Kentucky">United States — Kentucky</option>
-            <option value="United States — Florida">United States — Florida</option>
+            <option value="United States - Kentucky">United States - Kentucky</option>
+            <option value="United States - Florida">United States - Florida</option>
             <option value="Ireland">Ireland</option>
             <option value="England">England</option>
             <option value="Canada">Canada</option>
@@ -40,7 +433,7 @@
             <span class="badge">Editorial Scope</span>
           </div>
           <p class="meta">StallionRegistry.com is an independent international Thoroughbred stallion directory and bloodstock reference portal covering active sires and breeding farms across Kentucky, Florida, Ireland, England, and Canada.</p>
-          <p class="meta" style="margin-top: 10px;">Every listed sire profile highlights sire-line pedigree, black-type progeny achievements, progeny earnings standings, and verified standing farm locations to help broodmare owners and bloodstock advisors evaluate mating options quickly.</p>
+          <p class="meta">Every listed sire profile highlights sire-line pedigree, black-type progeny achievements, progeny earnings standings, and verified standing farm locations.</p>
         </div>
         <div class="card">
           <div class="card-top">
@@ -48,18 +441,18 @@
             <span class="badge">2027 Rates</span>
           </div>
           <div class="tier-item">
-            <p class="meta" style="margin-bottom: 4px;"><strong>Standard Stallion Listing ($295 / year):</strong> Verified stallion profile, sire-line summary, standing farm placement, and regional search indexing.</p>
+            <p class="meta"><strong>Standard Stallion Listing ($295 / year):</strong> Verified stallion profile, sire-line summary, standing farm placement, and regional search indexing.</p>
             <a href="mailto:info@stallionregistry.com?subject=Standard%20Stallion%20Listing%20(%24295%2Fyr)" class="btn btn-secondary btn-sm">Reserve Standard ($295)</a>
           </div>
           <div class="tier-item">
-            <p class="meta" style="margin-bottom: 4px;"><strong>Featured Stallion Placement ($695 / year):</strong> Priority homepage and leaderboard visibility, stud fee updates, and direct farm inquiry routing.</p>
+            <p class="meta"><strong>Featured Stallion Placement ($695 / year):</strong> Priority homepage and leaderboard visibility, stud fee updates, and direct farm inquiry routing.</p>
             <a href="mailto:info@stallionregistry.com?subject=Featured%20Stallion%20Placement%20(%24695%2Fyr)" class="btn btn-secondary btn-sm">Reserve Featured ($695)</a>
           </div>
           <div class="tier-item">
-            <p class="meta" style="margin-bottom: 4px;"><strong>Full Farm Roster ($1,495 / year):</strong> Multi-stallion farm placement with priority regional visibility and roster updates.</p>
+            <p class="meta"><strong>Full Farm Roster ($1,495 / year):</strong> Multi-stallion farm placement with priority regional visibility and roster updates.</p>
             <a href="mailto:info@stallionregistry.com?subject=Full%20Farm%20Roster%20(%241%2C495%2Fyr)" class="btn btn-secondary btn-sm">Reserve Farm Roster ($1,495)</a>
           </div>
-          <p class="meta" style="margin-top: 12px;">Questions or custom sponsorship: <a href="mailto:info@stallionregistry.com" style="color: #143326; font-weight: 700; text-decoration: underline;">info@stallionregistry.com</a>.</p>
+          <p class="meta">Questions or custom sponsorship: <a href="mailto:info@stallionregistry.com" style="color: #143326; font-weight: 700; text-decoration: underline;">info@stallionregistry.com</a>.</p>
         </div>
       </div>
     </section>
@@ -95,47 +488,47 @@
     }
 
     const stallions = [
-      { name: "Into Mischief", region: "United States — Kentucky", line: "By Harlan's Holiday — Spendthrift Farm, KY", farm: "Spendthrift Farm", bt: "26 BT winners (as of Dec 2026)", earningsVal: 31010822, earningsText: "$31,010,822" },
-      { name: "Not This Time", region: "United States — Kentucky", line: "By Giant's Causeway — Taylor Made Stallions, KY", farm: "Taylor Made Stallions", bt: "23 BT winners (as of Dec 2026)", earningsVal: 30848553, earningsText: "$30,848,553" },
-      { name: "Gun Runner", region: "United States — Kentucky", line: "By Candy Ride (ARG) — Three Chimneys Farm, KY", farm: "Three Chimneys Farm", bt: "18 BT winners (as of Dec 2026)", earningsVal: 20667916, earningsText: "$20,667,916" },
-      { name: "Nyquist", region: "United States — Kentucky", line: "By Uncle Mo — Darley, KY", farm: "Darley (KY)", bt: "14 BT winners (as of Dec 2026)", earningsVal: 17348068, earningsText: "$17,348,068" },
-      { name: "Practical Joke", region: "United States — Kentucky", line: "By Into Mischief — Ashford Stud, KY", farm: "Ashford Stud", bt: "10 BT winners (as of Dec 2026)", earningsVal: 15253033, earningsText: "$15,253,033" },
-      { name: "Justify", region: "United States — Kentucky", line: "By Scat Daddy — Ashford Stud, KY", farm: "Ashford Stud", bt: "22 BT winners (as of Dec 2026)", earningsVal: 15166873, earningsText: "$15,166,873" },
-      { name: "Constitution", region: "United States — Kentucky", line: "By Tapit — WinStar Farm, KY", farm: "WinStar Farm", bt: "11 BT winners (as of Dec 2026)", earningsVal: 14734608, earningsText: "$14,734,608" },
-      { name: "Curlin", region: "United States — Kentucky", line: "By Smart Strike — Hill 'n' Dale Farms, KY", farm: "Hill 'n' Dale Farms", bt: "11 BT winners (as of Dec 2026)", earningsVal: 14265847, earningsText: "$14,265,847" },
-      { name: "Liam's Map", region: "United States — Kentucky", line: "By Unbridled's Song — Lane's End, KY", farm: "Lane's End", bt: "9 BT winners (as of Dec 2026)", earningsVal: 13964313, earningsText: "$13,964,313" },
-      { name: "Kantharos", region: "United States — Florida", line: "By Lion Heart — Ocala Stud, FL ($8,500 '27 fee)", farm: "Ocala Stud", bt: "$6.1M+ earnings (as of Dec 2026)", earningsVal: 6100000, earningsText: "$6,100,000+" },
-      { name: "Annapolis", region: "United States — Kentucky", line: "By War Front — Claiborne Farm, KY", farm: "Claiborne Farm", bt: "Claiborne Roster", earningsVal: 0, earningsText: "Claiborne Roster" },
-      { name: "Awesome Slew", region: "United States — Florida", line: "By Awesome Again — Ocala Stud, FL", farm: "Ocala Stud", bt: "Ocala Stud Roster", earningsVal: 0, earningsText: "FL Sire Roster" },
-      { name: "Win Win Win", region: "United States — Florida", line: "By Hat Trick (JPN) — Ocala Stud, FL", farm: "Ocala Stud", bt: "Ocala Stud Roster", earningsVal: 0, earningsText: "FL Sire Roster" },
-      { name: "Auguste Rodin", region: "Ireland", line: "By Deep Impact — Coolmore Stud, IRE", farm: "Coolmore Ireland", bt: "EUR 25,000 fee", earningsVal: 0, earningsText: "EUR 25,000 Fee" },
-      { name: "Sea The Stars", region: "Ireland", line: "By Cape Cross — Gilltown Stud (Aga Khan Studs), IRE", farm: "Gilltown Stud", bt: "2027 Roster", earningsVal: 0, earningsText: "Gilltown Stud" },
-      { name: "Night of Thunder (IRE)", region: "Ireland", line: "By Dubawi (IRE) — Kildangan Stud, IRE", farm: "Kildangan Stud", bt: "IRE / Darley Roster", earningsVal: 0, earningsText: "Kildangan Stud" },
-      { name: "Baaeed", region: "England", line: "By Sea The Stars — Beech House Stud, GB", farm: "Beech House Stud", bt: "GBP 55,000 fee", earningsVal: 0, earningsText: "GBP 55,000 Fee" },
-      { name: "Bated Breath", region: "England", line: "By Dansili — Banstead Manor Stud, GB", farm: "Banstead Manor Stud", bt: "GBP 5,000 fee", earningsVal: 0, earningsText: "GBP 5,000 Fee" },
-      { name: "Sergei Prokofiev", region: "Canada", line: "Registered Ontario Sire — Ballycroy Bloodstock, ON", farm: "Ballycroy Bloodstock", bt: "Ontario Roster", earningsVal: 0, earningsText: "Ontario Roster" },
-      { name: "Shaman Ghost", region: "Canada", line: "Registered Ontario Sire — Adena Springs North, ON", farm: "Adena Springs North", bt: "Ontario Roster", earningsVal: 0, earningsText: "Ontario Roster" },
-      { name: "Silent Name (JPN)", region: "Canada", line: "Registered Ontario Sire — Adena Springs North, ON", farm: "Adena Springs North", bt: "Ontario Roster", earningsVal: 0, earningsText: "Ontario Roster" }
+      { name: "Into Mischief", region: "United States - Kentucky", line: "By Harlan's Holiday - Spendthrift Farm, KY", farm: "Spendthrift Farm", bt: "26 BT winners (as of Dec 2026)", earningsVal: 31010822, earningsText: "$31,010,822" },
+      { name: "Not This Time", region: "United States - Kentucky", line: "By Giant's Causeway - Taylor Made Stallions, KY", farm: "Taylor Made Stallions", bt: "23 BT winners (as of Dec 2026)", earningsVal: 30848553, earningsText: "$30,848,553" },
+      { name: "Gun Runner", region: "United States - Kentucky", line: "By Candy Ride (ARG) - Three Chimneys Farm, KY", farm: "Three Chimneys Farm", bt: "18 BT winners (as of Dec 2026)", earningsVal: 20667916, earningsText: "$20,667,916" },
+      { name: "Nyquist", region: "United States - Kentucky", line: "By Uncle Mo - Darley, KY", farm: "Darley (KY)", bt: "14 BT winners (as of Dec 2026)", earningsVal: 17348068, earningsText: "$17,348,068" },
+      { name: "Practical Joke", region: "United States - Kentucky", line: "By Into Mischief - Ashford Stud, KY", farm: "Ashford Stud", bt: "10 BT winners (as of Dec 2026)", earningsVal: 15253033, earningsText: "$15,253,033" },
+      { name: "Justify", region: "United States - Kentucky", line: "By Scat Daddy - Ashford Stud, KY", farm: "Ashford Stud", bt: "22 BT winners (as of Dec 2026)", earningsVal: 15166873, earningsText: "$15,166,873" },
+      { name: "Constitution", region: "United States - Kentucky", line: "By Tapit - WinStar Farm, KY", farm: "WinStar Farm", bt: "11 BT winners (as of Dec 2026)", earningsVal: 14734608, earningsText: "$14,734,608" },
+      { name: "Curlin", region: "United States - Kentucky", line: "By Smart Strike - Hill 'n' Dale Farms, KY", farm: "Hill 'n' Dale Farms", bt: "11 BT winners (as of Dec 2026)", earningsVal: 14265847, earningsText: "$14,265,847" },
+      { name: "Liam's Map", region: "United States - Kentucky", line: "By Unbridled's Song - Lane's End, KY", farm: "Lane's End", bt: "9 BT winners (as of Dec 2026)", earningsVal: 13964313, earningsText: "$13,964,313" },
+      { name: "Kantharos", region: "United States - Florida", line: "By Lion Heart - Ocala Stud, FL ($8,500 '27 fee)", farm: "Ocala Stud", bt: "$6.1M+ earnings (as of Dec 2026)", earningsVal: 6100000, earningsText: "$6,100,000+" },
+      { name: "Annapolis", region: "United States - Kentucky", line: "By War Front - Claiborne Farm, KY", farm: "Claiborne Farm", bt: "Claiborne Roster", earningsVal: 0, earningsText: "Claiborne Roster" },
+      { name: "Awesome Slew", region: "United States - Florida", line: "By Awesome Again - Ocala Stud, FL", farm: "Ocala Stud", bt: "Ocala Stud Roster", earningsVal: 0, earningsText: "FL Sire Roster" },
+      { name: "Win Win Win", region: "United States - Florida", line: "By Hat Trick (JPN) - Ocala Stud, FL", farm: "Ocala Stud", bt: "Ocala Stud Roster", earningsVal: 0, earningsText: "FL Sire Roster" },
+      { name: "Auguste Rodin", region: "Ireland", line: "By Deep Impact - Coolmore Stud, IRE", farm: "Coolmore Ireland", bt: "EUR 25,000 fee", earningsVal: 0, earningsText: "EUR 25,000 Fee" },
+      { name: "Sea The Stars", region: "Ireland", line: "By Cape Cross - Gilltown Stud (Aga Khan Studs), IRE", farm: "Gilltown Stud", bt: "2027 Roster", earningsVal: 0, earningsText: "Gilltown Stud" },
+      { name: "Night of Thunder (IRE)", region: "Ireland", line: "By Dubawi (IRE) - Kildangan Stud, IRE", farm: "Kildangan Stud", bt: "IRE / Darley Roster", earningsVal: 0, earningsText: "Kildangan Stud" },
+      { name: "Baaeed", region: "England", line: "By Sea The Stars - Beech House Stud, GB", farm: "Beech House Stud", bt: "GBP 55,000 fee", earningsVal: 0, earningsText: "GBP 55,000 Fee" },
+      { name: "Bated Breath", region: "England", line: "By Dansili - Banstead Manor Stud, GB", farm: "Banstead Manor Stud", bt: "GBP 5,000 fee", earningsVal: 0, earningsText: "GBP 5,000 Fee" },
+      { name: "Sergei Prokofiev", region: "Canada", line: "Registered Ontario Sire - Ballycroy Bloodstock, ON", farm: "Ballycroy Bloodstock", bt: "Ontario Roster", earningsVal: 0, earningsText: "Ontario Roster" },
+      { name: "Shaman Ghost", region: "Canada", line: "Registered Ontario Sire - Adena Springs North, ON", farm: "Adena Springs North", bt: "Ontario Roster", earningsVal: 0, earningsText: "Ontario Roster" },
+      { name: "Silent Name (JPN)", region: "Canada", line: "Registered Ontario Sire - Adena Springs North, ON", farm: "Adena Springs North", bt: "Ontario Roster", earningsVal: 0, earningsText: "Ontario Roster" }
     ];
 
     const farms = [
-      { name: "Spendthrift Farm", location: "Lexington, KY", region: "United States — Kentucky", focus: "Commercial & Classic Sires" },
-      { name: "Taylor Made Farm / Stallions", location: "Nicholasville, KY", region: "United States — Kentucky", focus: "Stallions, Sales & Breeding" },
-      { name: "Three Chimneys Farm", location: "Midway, KY", region: "United States — Kentucky", focus: "Stallion Roster & Bloodstock" },
-      { name: "Ashford Stud (Coolmore)", location: "Versailles, KY", region: "United States — Kentucky", focus: "North American Coolmore Sires" },
-      { name: "WinStar Farm", location: "Versailles, KY", region: "United States — Kentucky", focus: "Stallions & Racing Operation" },
-      { name: "Hill 'n' Dale Farms", location: "Lexington, KY", region: "United States — Kentucky", focus: "Stallions & Broodmare Band" },
-      { name: "Lane's End Farm", location: "Versailles, KY", region: "United States — Kentucky", focus: "Stallions, Breeding & Sales" },
-      { name: "Claiborne Farm", location: "Paris, KY", region: "United States — Kentucky", focus: "Historic Stallion & Breeding Farm" },
-      { name: "Gainesway Farm", location: "Lexington, KY", region: "United States — Kentucky", focus: "Stallions & Breeding" },
-      { name: "Airdrie Stud", location: "Midway, KY", region: "United States — Kentucky", focus: "Stallions & Breeding" },
-      { name: "Darby Dan Farm", location: "Lexington, KY", region: "United States — Kentucky", focus: "Stallions & Breeding" },
-      { name: "Jonabell Farm", location: "Lexington, KY", region: "United States — Kentucky", focus: "Godolphin / Darley Kentucky" },
-      { name: "Mill Ridge Farm", location: "Lexington, KY", region: "United States — Kentucky", focus: "Breeding & Consignment" },
-      { name: "Crestwood Farm", location: "Lexington, KY", region: "United States — Kentucky", focus: "Boarding, Sales & Breeding" },
-      { name: "Ocala Stud", location: "Ocala, FL", region: "United States — Florida", focus: "Florida Stallions, Training & Sales" },
-      { name: "Bridlewood Farm", location: "Ocala, FL", region: "United States — Florida", focus: "Breeding, Foaling & Sales Prep" },
-      { name: "Hidden Brook Farm (Florida)", location: "Williston, FL", region: "United States — Florida", focus: "Breaking, Training & Consignment" },
+      { name: "Spendthrift Farm", location: "Lexington, KY", region: "United States - Kentucky", focus: "Commercial & Classic Sires" },
+      { name: "Taylor Made Farm / Stallions", location: "Nicholasville, KY", region: "United States - Kentucky", focus: "Stallions, Sales & Breeding" },
+      { name: "Three Chimneys Farm", location: "Midway, KY", region: "United States - Kentucky", focus: "Stallion Roster & Bloodstock" },
+      { name: "Ashford Stud (Coolmore)", location: "Versailles, KY", region: "United States - Kentucky", focus: "North American Coolmore Sires" },
+      { name: "WinStar Farm", location: "Versailles, KY", region: "United States - Kentucky", focus: "Stallions & Racing Operation" },
+      { name: "Hill 'n' Dale Farms", location: "Lexington, KY", region: "United States - Kentucky", focus: "Stallions & Broodmare Band" },
+      { name: "Lane's End Farm", location: "Versailles, KY", region: "United States - Kentucky", focus: "Stallions, Breeding & Sales" },
+      { name: "Claiborne Farm", location: "Paris, KY", region: "United States - Kentucky", focus: "Historic Stallion & Breeding Farm" },
+      { name: "Gainesway Farm", location: "Lexington, KY", region: "United States - Kentucky", focus: "Stallions & Breeding" },
+      { name: "Airdrie Stud", location: "Midway, KY", region: "United States - Kentucky", focus: "Stallions & Breeding" },
+      { name: "Darby Dan Farm", location: "Lexington, KY", region: "United States - Kentucky", focus: "Stallions & Breeding" },
+      { name: "Jonabell Farm", location: "Lexington, KY", region: "United States - Kentucky", focus: "Godolphin / Darley Kentucky" },
+      { name: "Mill Ridge Farm", location: "Lexington, KY", region: "United States - Kentucky", focus: "Breeding & Consignment" },
+      { name: "Crestwood Farm", location: "Lexington, KY", region: "United States - Kentucky", focus: "Boarding, Sales & Breeding" },
+      { name: "Ocala Stud", location: "Ocala, FL", region: "United States - Florida", focus: "Florida Stallions, Training & Sales" },
+      { name: "Bridlewood Farm", location: "Ocala, FL", region: "United States - Florida", focus: "Breeding, Foaling & Sales Prep" },
+      { name: "Hidden Brook Farm (Florida)", location: "Williston, FL", region: "United States - Florida", focus: "Breaking, Training & Consignment" },
       { name: "Coolmore Ireland", location: "Fethard, Co. Tipperary, Ireland", region: "Ireland", focus: "Classic & Group Stallion Roster" },
       { name: "Gilltown Stud (Aga Khan Studs)", location: "Kilcullen, Co. Kildare, Ireland", region: "Ireland", focus: "Public Stud & Pre-Training" },
       { name: "Ballylinch Stud", location: "Thomastown, Co. Kilkenny, Ireland", region: "Ireland", focus: "Stallions, Foaling & Sales" },
@@ -219,7 +612,7 @@
       tbody.innerHTML = sorted.map(s => {
         const hasEarnings = (Number(s.earningsVal) || 0) > 0;
         if (hasEarnings) rankCounter += 1;
-        const rankLabel = hasEarnings ? `#${rankCounter}` : "—";
+        const rankLabel = hasEarnings ? `#${rankCounter}` : "-";
         return `
           <tr>
             <td><strong>${rankLabel}</strong></td>
@@ -269,7 +662,7 @@
       const notice = document.getElementById("submitNotice");
       if (!name || !line) return;
 
-      const farm = line.includes("—") ? line.split("—").pop().trim() : "Submitted Farm";
+      const farm = line.includes("-") ? line.split("-").pop().trim() : "Submitted Farm";
       stallions.unshift({
         name,
         region,
