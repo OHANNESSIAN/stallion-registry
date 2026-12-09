@@ -36,141 +36,37 @@
   }
   </script>
   <style>
-    :root {
-      --red: #d60f26;
-      --red-dark: #a80a1c;
-      --green: #0b5d2a;
-      --green-light: #e9f5ee;
-      --gold-light: #fdf5e6;
-      --gold: #8a5a00;
-      --bg: #faf8f5;
-      --surface: #ffffff;
-      --text: #18221e;
-      --muted: #4f5d56;
-      --border: #e4dfd5;
-    }
+    :root { --red: #d60f26; --red-dark: #a80a1c; --green: #0b5d2a; --green-light: #e9f5ee; --gold-light: #fdf5e6; --gold: #8a5a00; --bg: #faf8f5; --surface: #ffffff; --text: #18221e; --muted: #4f5d56; --border: #e4dfd5; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-    }
-    h1, h2, h3, .section-title, .hero-stallion {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      letter-spacing: -0.01em;
-    }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 20px;
-    }
-    .brand-link {
-      text-decoration: none;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      line-height: 1;
-      cursor: pointer;
-    }
+    body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.55; }
+    h1, h2, h3, .section-title, .hero-stallion { font-family: 'Cormorant Garamond', Georgia, serif; letter-spacing: -0.01em; }
+    header { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; }
+    .brand-link { text-decoration: none; display: inline-flex; flex-direction: column; align-items: center; line-height: 1; cursor: pointer; }
     .brand-top { color: var(--red); font-weight: 900; font-size: 22px; letter-spacing: 0.5px; }
     .brand-rule { width: 100%; border-top: 2px solid var(--red); margin: 3px 0; }
     .brand-bottom { color: var(--green); font-weight: 700; font-size: 10px; letter-spacing: 3px; }
-    .hamburger {
-      width: 42px;
-      height: 42px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      cursor: pointer;
-    }
+    .hamburger { width: 42px; height: 42px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; cursor: pointer; }
     .hamburger span { display: block; width: 20px; height: 2px; background: var(--text); }
     .backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 190; }
     .backdrop.open { display: block; }
-    nav.drawer {
-      position: fixed;
-      top: 0;
-      right: -300px;
-      width: 280px;
-      max-width: 85vw;
-      height: 100vh;
-      background: var(--surface);
-      z-index: 200;
-      padding: 24px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12);
-      transition: right 0.25s ease;
-    }
+    nav.drawer { position: fixed; top: 0; right: -300px; width: 280px; max-width: 85vw; height: 100vh; background: var(--surface); z-index: 200; padding: 24px 20px; display: flex; flex-direction: column; gap: 8px; box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12); transition: right 0.25s ease; }
     nav.drawer.open { right: 0; }
-    .drawer-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 16px;
-      margin-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-      font-weight: 700;
-      font-size: 14px;
-      color: var(--muted);
-    }
+    .drawer-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; margin-bottom: 8px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 14px; color: var(--muted); }
     .close-btn { border: none; background: transparent; font-size: 24px; line-height: 1; cursor: pointer; color: var(--text); padding: 4px 8px; }
-    .nav-btn {
-      width: 100%;
-      text-align: left;
-      padding: 12px 14px;
-      border: none;
-      border-radius: 8px;
-      background: transparent;
-      color: var(--text);
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .nav-btn { width: 100%; text-align: left; padding: 12px 14px; border: none; border-radius: 8px; background: transparent; color: var(--text); font-size: 15px; font-weight: 600; cursor: pointer; }
     .nav-btn:hover { background: #f2efe9; }
     .nav-btn.active { background: var(--green-light); color: var(--green); }
     main { max-width: 1060px; margin: 0 auto; padding: 32px 20px 64px; }
     .page { display: none; }
     .page.active { display: block; }
     footer a:hover { text-decoration: underline !important; color: #1d4937 !important; }
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 48px 24px;
-      text-align: center;
-      margin-bottom: 16px;
-    }
+    .hero { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 48px 24px; text-align: center; margin-bottom: 16px; }
     .hero-logo { display: inline-block; margin-bottom: 18px; }
     .hero-stallion { color: var(--red); font-weight: 900; font-size: clamp(42px, 10vw, 68px); line-height: 1; letter-spacing: 1px; }
     .hero-rule { border-top: 4px solid var(--red); width: 82%; margin: 10px auto; }
     .hero-registry { color: var(--green); font-weight: 700; font-size: clamp(18px, 4.5vw, 28px); letter-spacing: 6px; }
     .hero-sub { color: var(--muted); max-width: 600px; margin: 0 auto 24px; font-size: 15px; }
-    .stats-strip {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px 24px;
-      background: #143326;
-      color: #ffffff;
-      border-radius: 10px;
-      padding: 12px 18px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 24px;
-    }
+    .stats-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; background: #143326; color: #ffffff; border-radius: 10px; padding: 12px 18px; font-size: 13px; font-weight: 600; margin-bottom: 24px; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
     .btn { display: inline-block; text-decoration: none; padding: 11px 20px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; border: 1px solid transparent; }
     .btn-primary { background: var(--red); color: #fff; }
@@ -181,130 +77,39 @@
     .section-title { font-size: 2rem; font-weight: 700; color: #143326; margin-bottom: 6px; }
     .section-sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
-    .input, .select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 14px;
-    }
+    .input, .select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font-family: inherit; font-size: 14px; }
     .toolbar .input { flex: 1 1 220px; }
     .toolbar .select { flex: 0 1 210px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px;
-      box-shadow: 0 2px 10px rgba(20, 51, 38, 0.04);
-    }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px; box-shadow: 0 2px 10px rgba(20, 51, 38, 0.04); }
     .card.interactive { cursor: pointer; transition: border-color 0.15s ease, transform 0.15s ease; }
     .card.interactive:hover { border-color: #143326; transform: translateY(-1px); }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
     .card-title { font-size: 17px; font-weight: 800; }
     .badge-group { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-    .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--green-light);
-      color: var(--green);
-      white-space: nowrap;
-    }
+    .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--green-light); color: var(--green); white-space: nowrap; }
     .badge.featured { background: var(--gold-light); color: var(--gold); }
     .meta { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
-    .stat-line {
-      font-size: 13px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .table-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      display: block;
-      max-width: 100%;
-      overflow-x: auto;
-    }
+    .stat-line { font-size: 13px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; display: block; max-width: 100%; overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #143326;
-      background: #f2efe9;
-      border-bottom: 2px solid #d5cec0;
-      padding: 10px 12px;
-      text-align: left;
-    }
+    th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: #143326; background: #f2efe9; border-bottom: 2px solid #d5cec0; padding: 10px 12px; text-align: left; }
     td { padding: 11px 12px; border-bottom: 1px solid #ece7de; color: #1f2a24; font-size: 13px; }
     tbody tr { cursor: pointer; }
     tbody tr:hover { background: #f9f7f2; }
     tr:last-child td { border-bottom: none; }
-    .table-wrap th:nth-child(3),
-    .table-wrap td:nth-child(3) { display: none; }
-    @media (min-width: 640px) {
-      .table-wrap th:nth-child(3),
-      .table-wrap td:nth-child(3) { display: table-cell; }
-    }
+    .table-wrap th:nth-child(3), .table-wrap td:nth-child(3) { display: none; }
+    @media (min-width: 640px) { .table-wrap th:nth-child(3), .table-wrap td:nth-child(3) { display: table-cell; } }
     .tier-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
     .tier-item:last-of-type { border-bottom: none; }
-    .form-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 22px;
-      max-width: 600px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .form-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px; max-width: 600px; display: flex; flex-direction: column; gap: 14px; }
     label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; }
-    .notice {
-      padding: 12px 14px;
-      border-radius: 8px;
-      background: var(--green-light);
-      color: var(--green);
-      font-size: 14px;
-      font-weight: 600;
-      display: none;
-    }
+    .notice { padding: 12px 14px; border-radius: 8px; background: var(--green-light); color: var(--green); font-size: 14px; font-weight: 600; display: none; }
     .notice.show { display: block; }
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.5);
-      z-index: 250;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 250; align-items: center; justify-content: center; padding: 20px; }
     .modal-backdrop.open { display: flex; }
-    .modal-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      max-width: 520px;
-      width: 100%;
-      padding: 24px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
-    }
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
+    .modal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; max-width: 520px; width: 100%; padding: 24px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18); }
+    .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
     .modal-title { font-size: 1.65rem; font-weight: 700; color: #143326; line-height: 1.2; }
   </style>
 </head>
@@ -321,9 +126,7 @@
       <span></span>
     </button>
   </header>
-
   <div class="backdrop" id="backdrop" onclick="toggleMenu(false)"></div>
-
   <nav class="drawer" id="drawer" aria-label="Portal Navigation">
     <div class="drawer-header">
       <span>PORTAL MENU</span>
@@ -335,7 +138,6 @@
     <button type="button" class="nav-btn" data-page="farms" onclick="navigate('farms')">Stud Farms</button>
     <button type="button" class="nav-btn" data-page="submit" onclick="navigate('submit')">Submit Listing &amp; About</button>
   </nav>
-
   <div class="modal-backdrop" id="detailModal" onclick="closeDetailModal(event)">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-header">
@@ -349,12 +151,12 @@
       <p id="modalDetail" class="meta"></p>
       <p class="meta" style="font-size: 12px; color: #143326; font-weight: 600;">Confirm stud fees with the farm. Not affiliated with listed farms.</p>
       <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px;">
+        <a href="#" id="modalProfileLink" class="btn btn-secondary" style="display: none;">View Full Profile</a>
         <button type="button" class="btn btn-primary" id="modalInquireBtn">Inquire About Listing</button>
         <button type="button" class="btn btn-secondary" onclick="closeDetailModal()">Close</button>
       </div>
     </div>
   </div>
-
   <main>
     <section id="page-home" class="page active">
       <div class="hero">
@@ -363,16 +165,13 @@
           <div class="hero-rule"></div>
           <div class="hero-registry">REGISTRY</div>
         </div>
-        <p class="hero-sub">
-          Thoroughbred stallion directory, sire standings, and stud farms across Ireland, England, the United States (Kentucky, Florida and more), and Canada.
-        </p>
+        <p class="hero-sub"> Thoroughbred stallion directory, sire standings, and stud farms across Ireland, England, the United States (Kentucky, Florida and more), and Canada. </p>
         <div class="btn-row">
           <button type="button" class="btn btn-primary" onclick="navigate('directory')">Browse Directory</button>
           <button type="button" class="btn btn-secondary" onclick="navigate('farms')">Explore Stud Farms</button>
           <button type="button" class="btn btn-secondary" onclick="navigate('submit')">List a Stallion</button>
         </div>
       </div>
-
       <div class="stats-strip">
         <span>21 Active Sires</span>
         <span>&middot;</span>
@@ -380,7 +179,6 @@
         <span>&middot;</span>
         <span>5 Breeding Regions (KY &middot; FL &middot; IRE &middot; GB &middot; CAN)</span>
       </div>
-
       <div class="grid">
         <div class="card">
           <div class="card-top">
@@ -408,7 +206,6 @@
         </div>
       </div>
     </section>
-
     <section id="page-directory" class="page">
       <h1 class="section-title">Stallion Directory</h1>
       <p class="section-sub">Filter stallions by name, sire line, farm, or region. Tap any stallion card for full details.</p>
@@ -425,7 +222,6 @@
       </div>
       <div id="directoryGrid" class="grid"></div>
     </section>
-
     <section id="page-leaderboard" class="page">
       <h1 class="section-title">Sire Leaderboard</h1>
       <p class="section-sub">Ranked by reported North American progeny earnings, followed by unranked international and regional roster listings. Tap a row for details.</p>
@@ -444,7 +240,6 @@
         </table>
       </div>
     </section>
-
     <section id="page-farms" class="page">
       <h1 class="section-title">Stud Farms</h1>
       <p class="section-sub">Thoroughbred breeding operations across Ireland, England, the United States, and Canada. Tap any farm for details.</p>
@@ -461,41 +256,24 @@
       </div>
       <div id="farmsGrid" class="grid"></div>
     </section>
-
     <section id="page-submit" class="page">
       <h1 class="section-title">Submit a Stallion &amp; Registry Info</h1>
       <p class="section-sub">Submit a stallion or farm listing inquiry directly to our editorial desk.</p>
       <form id="listingForm" class="form-box" onsubmit="handleSubmit(event)">
-        <label>
-          Stallion Name
-          <input class="input" type="text" name="stallionName" id="stallionName" required placeholder="e.g., Sample Sire" />
-        </label>
-        <label>
-          Sire / Farm Line
-          <input class="input" type="text" name="pedigreeLine" id="pedigreeLine" required placeholder="e.g., By Sire Name - Standing Farm" />
-        </label>
-        <label>
-          Region
-          <select class="select" name="stallionRegion" id="stallionRegion">
-            <option value="United States - Kentucky">United States - Kentucky</option>
-            <option value="United States - Florida">United States - Florida</option>
-            <option value="Ireland">Ireland</option>
-            <option value="England">England</option>
-            <option value="Canada">Canada</option>
-          </select>
-        </label>
-        <label>
-          Contact Email
-          <input class="input" type="email" name="contactEmail" id="contactEmail" required placeholder="farm@example.com" />
-        </label>
-        <label>
-          Notes / Fee or Highlights
-          <textarea rows="3" name="stallionNotes" id="stallionNotes" placeholder="Stud fee, racing highlights, or breeding notes..."></textarea>
-        </label>
+        <label> Stallion Name <input class="input" type="text" name="stallionName" id="stallionName" required placeholder="e.g., Sample Sire" /> </label>
+        <label> Sire / Farm Line <input class="input" type="text" name="pedigreeLine" id="pedigreeLine" required placeholder="e.g., By Sire Name - Standing Farm" /> </label>
+        <label> Region <select class="select" name="stallionRegion" id="stallionRegion">
+          <option value="United States - Kentucky">United States - Kentucky</option>
+          <option value="United States - Florida">United States - Florida</option>
+          <option value="Ireland">Ireland</option>
+          <option value="England">England</option>
+          <option value="Canada">Canada</option>
+        </select> </label>
+        <label> Contact Email <input class="input" type="email" name="contactEmail" id="contactEmail" required placeholder="farm@example.com" /> </label>
+        <label> Notes / Fee or Highlights <textarea rows="3" name="stallionNotes" id="stallionNotes" placeholder="Stud fee, racing highlights, or breeding notes..."></textarea> </label>
         <button type="submit" class="btn btn-primary">Submit Listing Inquiry</button>
         <div id="submitNotice" class="notice"></div>
       </form>
-
       <div class="grid" style="margin-top: 28px;">
         <div class="card">
           <div class="card-top">
@@ -528,7 +306,6 @@
       </div>
     </section>
   </main>
-
   <footer style="max-width: 960px; margin: 36px auto 28px; padding: 20px 24px; background: #ffffff; border: 1px solid #e4dfd5; border-radius: 10px; font-size: 13px; color: #3d4a44;">
     <div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; margin-bottom: 12px;">
       <strong style="color: #143326; font-size: 14px;">StallionRegistry.com</strong>
@@ -541,16 +318,29 @@
       </div>
     </div>
     <div style="font-size: 12px; color: #5c6670; line-height: 1.5;">
-      Confirm stud fees with the farm. Not affiliated with listed farms. &copy; StallionRegistry.com
-      <a href="mailto:info@stallionregistry.com" style="color: #143326; text-decoration: none; font-weight: 700;">info@stallionregistry.com</a>
+      Confirm stud fees with the farm. Not affiliated with listed farms. &copy; StallionRegistry.com <a href="mailto:info@stallionregistry.com" style="color: #143326; text-decoration: none; font-weight: 700;">info@stallionregistry.com</a>
     </div>
   </footer>
-
   <script>
     // Paste your Formspree endpoint URL below (e.g., "https://formspree.io/f/your_form_id")
     const FORMSPREE_ENDPOINT = "";
     const VALID_PAGES = ["home", "directory", "leaderboard", "farms", "submit"];
-
+    const STALLION_PROFILE_SLUGS = {
+      "Into Mischief": "into-mischief",
+      "Not This Time": "not-this-time",
+      "Gun Runner": "gun-runner",
+      "Nyquist": "nyquist",
+      "Practical Joke": "practical-joke",
+      "Justify": "justify",
+      "Constitution": "constitution",
+      "Curlin": "curlin",
+      "Liam's Map": "liams-map",
+      "Kantharos": "kantharos"
+    };
+    function getStallionProfileUrl(stallionName) {
+      const slug = STALLION_PROFILE_SLUGS[stallionName];
+      return slug ? `/stallions/${slug}/` : null;
+    }
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -559,7 +349,6 @@
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
     }
-
     const stallions = [
       { name: "Into Mischief", region: "United States - Kentucky", line: "By Harlan's Holiday - Spendthrift Farm, KY", farm: "Spendthrift Farm", bt: "26 BT winners (reported)", earningsVal: 31010822, earningsText: "$31,010,822", featured: false },
       { name: "Not This Time", region: "United States - Kentucky", line: "By Giant's Causeway - Taylor Made Stallions, KY", farm: "Taylor Made Stallions", bt: "23 BT winners (reported)", earningsVal: 30848553, earningsText: "$30,848,553", featured: false },
@@ -583,7 +372,6 @@
       { name: "Shaman Ghost", region: "Canada", line: "Registered Ontario Sire - Adena Springs North, ON", farm: "Adena Springs North", bt: "Ontario Roster", earningsVal: 0, earningsText: "Ontario Roster", featured: false },
       { name: "Silent Name (JPN)", region: "Canada", line: "Registered Ontario Sire - Adena Springs North, ON", farm: "Adena Springs North", bt: "Ontario Roster", earningsVal: 0, earningsText: "Ontario Roster", featured: false }
     ];
-
     const farms = [
       { name: "Spendthrift Farm", location: "Lexington, KY", region: "United States - Kentucky", focus: "Commercial & Classic Sires", featured: false },
       { name: "Taylor Made Farm / Stallions", location: "Nicholasville, KY", region: "United States - Kentucky", focus: "Stallions, Sales & Breeding", featured: false },
@@ -623,7 +411,6 @@
       { name: "Tara Horse Farm", location: "Niagara-on-the-Lake, ON, Canada", region: "Canada", focus: "Ontario Breeding & Stallions", featured: false },
       { name: "Highfield Stock Farm", location: "Alberta, Canada", region: "Canada", focus: "Western Canadian Thoroughbreds", featured: false }
     ];
-
     function toggleMenu(open) {
       const drawer = document.getElementById("drawer");
       const backdrop = document.getElementById("backdrop");
@@ -635,7 +422,6 @@
         backdrop.classList.remove("open");
       }
     }
-
     function applyPageView(pageId) {
       const map = { contact: "submit", "submit-listing": "submit", about: "submit" };
       const id = VALID_PAGES.includes(map[pageId] || pageId) ? (map[pageId] || pageId) : "home";
@@ -647,21 +433,15 @@
       });
       toggleMenu(false);
     }
-
     function navigate(pageId) {
       const map = { contact: "submit", "submit-listing": "submit", about: "submit" };
       const id = VALID_PAGES.includes(map[pageId] || pageId) ? (map[pageId] || pageId) : "home";
       applyPageView(id);
       if (window.location.hash !== "#" + id) {
-        try {
-          history.pushState(null, "", "#" + id);
-        } catch (_) {
-          window.location.hash = id;
-        }
+        try { history.pushState(null, "", "#" + id); } catch (_) { window.location.hash = id; }
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-
     function openStallionModal(name) {
       const s = stallions.find(item => item.name === name);
       if (!s) return;
@@ -669,6 +449,17 @@
       document.getElementById("modalTitle").textContent = s.name;
       document.getElementById("modalSubtitle").textContent = s.line;
       document.getElementById("modalDetail").textContent = `Standing Farm: ${s.farm} | Highlight: ${s.bt} | Standing / Reported Earnings: ${s.earningsText}`;
+      const profileLink = document.getElementById("modalProfileLink");
+      const profileUrl = getStallionProfileUrl(s.name);
+      if (profileLink) {
+        if (profileUrl) {
+          profileLink.href = profileUrl;
+          profileLink.style.display = "inline-block";
+        } else {
+          profileLink.removeAttribute("href");
+          profileLink.style.display = "none";
+        }
+      }
       document.getElementById("modalInquireBtn").onclick = () => {
         closeDetailModal();
         navigate("submit");
@@ -681,7 +472,6 @@
       };
       document.getElementById("detailModal").classList.add("open");
     }
-
     function openFarmModal(name) {
       const f = farms.find(item => item.name === name);
       if (!f) return;
@@ -689,6 +479,11 @@
       document.getElementById("modalTitle").textContent = f.name;
       document.getElementById("modalSubtitle").textContent = f.location;
       document.getElementById("modalDetail").textContent = `Primary Focus: ${f.focus} | Region: ${f.region}`;
+      const profileLink = document.getElementById("modalProfileLink");
+      if (profileLink) {
+        profileLink.removeAttribute("href");
+        profileLink.style.display = "none";
+      }
       document.getElementById("modalInquireBtn").onclick = () => {
         closeDetailModal();
         navigate("submit");
@@ -701,11 +496,9 @@
       };
       document.getElementById("detailModal").classList.add("open");
     }
-
     function closeDetailModal() {
       document.getElementById("detailModal").classList.remove("open");
     }
-
     function renderDirectory() {
       const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
       const region = document.getElementById("regionFilter").value;
@@ -713,15 +506,10 @@
       const filtered = stallions
         .filter(s => {
           const matchesRegion = region === "ALL" || s.region === region;
-          const matchesText = !q ||
-            s.name.toLowerCase().includes(q) ||
-            s.line.toLowerCase().includes(q) ||
-            s.farm.toLowerCase().includes(q) ||
-            s.region.toLowerCase().includes(q);
+          const matchesText = !q || s.name.toLowerCase().includes(q) || s.line.toLowerCase().includes(q) || s.farm.toLowerCase().includes(q) || s.region.toLowerCase().includes(q);
           return matchesRegion && matchesText;
         })
         .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-
       grid.innerHTML = filtered.map(s => `
         <article class="card interactive" onclick="openStallionModal('${escapeHtml(s.name).replace(/'/g, "\\'")}')">
           <div class="card-top">
@@ -739,7 +527,6 @@
         </article>
       `).join("") || `<div class="card"><p class="meta">No matching stallions found.</p></div>`;
     }
-
     function renderLeaderboard() {
       const tbody = document.getElementById("leaderboardBody");
       if (!tbody || typeof stallions === "undefined") return;
@@ -760,7 +547,6 @@
         `;
       }).join("");
     }
-
     function renderFarms() {
       const q = (document.getElementById("farmSearchInput").value || "").toLowerCase().trim();
       const region = document.getElementById("farmRegionFilter").value;
@@ -768,15 +554,10 @@
       const filtered = farms
         .filter(f => {
           const matchesRegion = region === "ALL" || f.region === region;
-          const matchesText = !q ||
-            f.name.toLowerCase().includes(q) ||
-            f.location.toLowerCase().includes(q) ||
-            f.focus.toLowerCase().includes(q) ||
-            f.region.toLowerCase().includes(q);
+          const matchesText = !q || f.name.toLowerCase().includes(q) || f.location.toLowerCase().includes(q) || f.focus.toLowerCase().includes(q) || f.region.toLowerCase().includes(q);
           return matchesRegion && matchesText;
         })
         .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-
       grid.innerHTML = filtered.map(f => `
         <article class="card interactive" onclick="openFarmModal('${escapeHtml(f.name).replace(/'/g, "\\'")}')">
           <div class="card-top">
@@ -793,7 +574,6 @@
         </article>
       `).join("") || `<div class="card"><p class="meta">No matching stud farms found.</p></div>`;
     }
-
     async function handleSubmit(e) {
       e.preventDefault();
       const name = document.getElementById("stallionName").value.trim();
@@ -803,7 +583,6 @@
       const notes = document.getElementById("stallionNotes").value.trim();
       const notice = document.getElementById("submitNotice");
       if (!name || !line) return;
-
       if (FORMSPREE_ENDPOINT) {
         try {
           const res = await fetch(FORMSPREE_ENDPOINT, {
@@ -819,7 +598,6 @@
           }
         } catch (_) {}
       }
-
       notice.textContent = `Opening your email client to send the listing inquiry for "${name}" to info@stallionregistry.com...`;
       notice.classList.add("show");
       const subject = encodeURIComponent(`Stallion Listing Inquiry: ${name}`);
@@ -827,12 +605,10 @@
       window.location.href = `mailto:info@stallionregistry.com?subject=${subject}&body=${body}`;
       e.target.reset();
     }
-
     window.addEventListener("hashchange", () => {
       const hashPage = (window.location.hash || "").replace(/^#/, "");
       applyPageView(hashPage || "home");
     });
-
     try { renderDirectory(); } catch (e) {}
     try { renderLeaderboard(); } catch (e) {}
     try { renderFarms(); } catch (e) {}
