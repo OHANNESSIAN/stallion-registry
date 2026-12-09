@@ -13,12 +13,28 @@
   <meta property="og:url" content="https://stallionregistry.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="StallionRegistry.com" />
-  <meta property="og:image" content="https://stallionregistry.com/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#143326" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "StallionRegistry.com",
+    "url": "https://stallionregistry.com/",
+    "description": "Worldwide Thoroughbred flat racing stallion directory, sire standings, and stud farm registry across Kentucky, Ireland, England, Florida, and Canada."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "StallionRegistry.com",
+    "url": "https://stallionregistry.com/"
+  }
+  </script>
   <style>
     :root {
       --red: #d60f26;
@@ -294,7 +310,7 @@
           <div class="hero-registry">REGISTRY</div>
         </div>
         <p class="hero-sub">
-          Thoroughbred stallion directory, sire standings, and stud farms across Ireland, England, the United States (Kentucky, Florida &amp; more), and Canada.
+          Thoroughbred stallion directory, sire standings, and stud farms across Ireland, England, the United States (Kentucky, Florida and more), and Canada.
         </p>
         <div class="btn-row">
           <button type="button" class="btn btn-primary" onclick="navigate('directory')">Browse Directory</button>
@@ -323,9 +339,9 @@
         <div class="card">
           <div class="card-top">
             <span class="card-title">Sire Leaderboard</span>
-            <span class="badge">As of Dec 2026</span>
+            <span class="badge">Reported Figures</span>
           </div>
-          <p class="meta">Compare verified progeny earnings, black-type winners, and standing farms.</p>
+          <p class="meta">Compare reported progeny earnings, black-type winners, and standing farms.</p>
           <button type="button" class="btn btn-secondary" onclick="navigate('leaderboard')">Open Leaderboard</button>
         </div>
         <div class="card">
@@ -358,7 +374,7 @@
 
     <section id="page-leaderboard" class="page">
       <h1 class="section-title">Sire Leaderboard</h1>
-      <p class="section-sub">Ranked by reported North American progeny earnings (as of December 2026), followed by unranked international and regional roster listings.</p>
+      <p class="section-sub">Ranked by reported North American progeny earnings, followed by unranked international and regional roster listings.</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -433,7 +449,8 @@
             <span class="badge">Editorial Scope</span>
           </div>
           <p class="meta">StallionRegistry.com is an independent international Thoroughbred stallion directory and bloodstock reference portal covering active sires and breeding farms across Kentucky, Florida, Ireland, England, and Canada.</p>
-          <p class="meta">Every listed sire profile highlights sire-line pedigree, black-type progeny achievements, progeny earnings standings, and verified standing farm locations.</p>
+          <p class="meta">Every listed sire profile highlights sire-line pedigree, black-type progeny achievements, reported progeny earnings standings, and standing farm locations.</p>
+          <p class="meta" style="font-weight: 600; color: #143326;">Confirm stud fees with the farm. Not affiliated with listed farms.</p>
         </div>
         <div class="card">
           <div class="card-top">
@@ -441,7 +458,7 @@
             <span class="badge">2027 Rates</span>
           </div>
           <div class="tier-item">
-            <p class="meta"><strong>Standard Stallion Listing ($295 / year):</strong> Verified stallion profile, sire-line summary, standing farm placement, and regional search indexing.</p>
+            <p class="meta"><strong>Standard Stallion Listing ($295 / year):</strong> Stallion profile, sire-line summary, standing farm placement, and regional search indexing.</p>
             <a href="mailto:info@stallionregistry.com?subject=Standard%20Stallion%20Listing%20(%24295%2Fyr)" class="btn btn-secondary btn-sm">Reserve Standard ($295)</a>
           </div>
           <div class="tier-item">
@@ -470,12 +487,13 @@
       </div>
     </div>
     <div style="font-size: 12px; color: #5c6670; line-height: 1.5;">
-      Thoroughbred flat racing stallion directory, sire standings, and stud farms across Kentucky, Ireland, England, Florida, and Canada. &copy; StallionRegistry.com
+      Confirm stud fees with the farm. Not affiliated with listed farms. &copy; StallionRegistry.com
       <a href="mailto:info@stallionregistry.com" style="color: #143326; text-decoration: none; font-weight: 700;">info@stallionregistry.com</a>
     </div>
   </footer>
 
   <script>
+    // Paste your Formspree endpoint URL below (e.g., "https://formspree.io/f/your_form_id")
     const FORMSPREE_ENDPOINT = "";
 
     function escapeHtml(str) {
@@ -488,16 +506,16 @@
     }
 
     const stallions = [
-      { name: "Into Mischief", region: "United States - Kentucky", line: "By Harlan's Holiday - Spendthrift Farm, KY", farm: "Spendthrift Farm", bt: "26 BT winners (as of Dec 2026)", earningsVal: 31010822, earningsText: "$31,010,822" },
-      { name: "Not This Time", region: "United States - Kentucky", line: "By Giant's Causeway - Taylor Made Stallions, KY", farm: "Taylor Made Stallions", bt: "23 BT winners (as of Dec 2026)", earningsVal: 30848553, earningsText: "$30,848,553" },
-      { name: "Gun Runner", region: "United States - Kentucky", line: "By Candy Ride (ARG) - Three Chimneys Farm, KY", farm: "Three Chimneys Farm", bt: "18 BT winners (as of Dec 2026)", earningsVal: 20667916, earningsText: "$20,667,916" },
-      { name: "Nyquist", region: "United States - Kentucky", line: "By Uncle Mo - Darley, KY", farm: "Darley (KY)", bt: "14 BT winners (as of Dec 2026)", earningsVal: 17348068, earningsText: "$17,348,068" },
-      { name: "Practical Joke", region: "United States - Kentucky", line: "By Into Mischief - Ashford Stud, KY", farm: "Ashford Stud", bt: "10 BT winners (as of Dec 2026)", earningsVal: 15253033, earningsText: "$15,253,033" },
-      { name: "Justify", region: "United States - Kentucky", line: "By Scat Daddy - Ashford Stud, KY", farm: "Ashford Stud", bt: "22 BT winners (as of Dec 2026)", earningsVal: 15166873, earningsText: "$15,166,873" },
-      { name: "Constitution", region: "United States - Kentucky", line: "By Tapit - WinStar Farm, KY", farm: "WinStar Farm", bt: "11 BT winners (as of Dec 2026)", earningsVal: 14734608, earningsText: "$14,734,608" },
-      { name: "Curlin", region: "United States - Kentucky", line: "By Smart Strike - Hill 'n' Dale Farms, KY", farm: "Hill 'n' Dale Farms", bt: "11 BT winners (as of Dec 2026)", earningsVal: 14265847, earningsText: "$14,265,847" },
-      { name: "Liam's Map", region: "United States - Kentucky", line: "By Unbridled's Song - Lane's End, KY", farm: "Lane's End", bt: "9 BT winners (as of Dec 2026)", earningsVal: 13964313, earningsText: "$13,964,313" },
-      { name: "Kantharos", region: "United States - Florida", line: "By Lion Heart - Ocala Stud, FL ($8,500 '27 fee)", farm: "Ocala Stud", bt: "$6.1M+ earnings (as of Dec 2026)", earningsVal: 6100000, earningsText: "$6,100,000+" },
+      { name: "Into Mischief", region: "United States - Kentucky", line: "By Harlan's Holiday - Spendthrift Farm, KY", farm: "Spendthrift Farm", bt: "26 BT winners (reported)", earningsVal: 31010822, earningsText: "$31,010,822" },
+      { name: "Not This Time", region: "United States - Kentucky", line: "By Giant's Causeway - Taylor Made Stallions, KY", farm: "Taylor Made Stallions", bt: "23 BT winners (reported)", earningsVal: 30848553, earningsText: "$30,848,553" },
+      { name: "Gun Runner", region: "United States - Kentucky", line: "By Candy Ride (ARG) - Three Chimneys Farm, KY", farm: "Three Chimneys Farm", bt: "18 BT winners (reported)", earningsVal: 20667916, earningsText: "$20,667,916" },
+      { name: "Nyquist", region: "United States - Kentucky", line: "By Uncle Mo - Darley, KY", farm: "Darley (KY)", bt: "14 BT winners (reported)", earningsVal: 17348068, earningsText: "$17,348,068" },
+      { name: "Practical Joke", region: "United States - Kentucky", line: "By Into Mischief - Ashford Stud, KY", farm: "Ashford Stud", bt: "10 BT winners (reported)", earningsVal: 15253033, earningsText: "$15,253,033" },
+      { name: "Justify", region: "United States - Kentucky", line: "By Scat Daddy - Ashford Stud, KY", farm: "Ashford Stud", bt: "22 BT winners (reported)", earningsVal: 15166873, earningsText: "$15,166,873" },
+      { name: "Constitution", region: "United States - Kentucky", line: "By Tapit - WinStar Farm, KY", farm: "WinStar Farm", bt: "11 BT winners (reported)", earningsVal: 14734608, earningsText: "$14,734,608" },
+      { name: "Curlin", region: "United States - Kentucky", line: "By Smart Strike - Hill 'n' Dale Farms, KY", farm: "Hill 'n' Dale Farms", bt: "11 BT winners (reported)", earningsVal: 14265847, earningsText: "$14,265,847" },
+      { name: "Liam's Map", region: "United States - Kentucky", line: "By Unbridled's Song - Lane's End, KY", farm: "Lane's End", bt: "9 BT winners (reported)", earningsVal: 13964313, earningsText: "$13,964,313" },
+      { name: "Kantharos", region: "United States - Florida", line: "By Lion Heart - Ocala Stud, FL ($8,500 '27 fee)", farm: "Ocala Stud", bt: "$6.1M+ earnings (reported)", earningsVal: 6100000, earningsText: "$6,100,000+" },
       { name: "Annapolis", region: "United States - Kentucky", line: "By War Front - Claiborne Farm, KY", farm: "Claiborne Farm", bt: "Claiborne Roster", earningsVal: 0, earningsText: "Claiborne Roster" },
       { name: "Awesome Slew", region: "United States - Florida", line: "By Awesome Again - Ocala Stud, FL", farm: "Ocala Stud", bt: "Ocala Stud Roster", earningsVal: 0, earningsText: "FL Sire Roster" },
       { name: "Win Win Win", region: "United States - Florida", line: "By Hat Trick (JPN) - Ocala Stud, FL", farm: "Ocala Stud", bt: "Ocala Stud Roster", earningsVal: 0, earningsText: "FL Sire Roster" },
@@ -662,19 +680,6 @@
       const notice = document.getElementById("submitNotice");
       if (!name || !line) return;
 
-      const farm = line.includes("-") ? line.split("-").pop().trim() : "Submitted Farm";
-      stallions.unshift({
-        name,
-        region,
-        line,
-        farm,
-        bt: notes || "Submitted Inquiry",
-        earningsVal: 0,
-        earningsText: "Inquiry Submitted"
-      });
-      renderDirectory();
-      renderLeaderboard();
-
       if (FORMSPREE_ENDPOINT) {
         try {
           const res = await fetch(FORMSPREE_ENDPOINT, {
@@ -683,7 +688,7 @@
             body: JSON.stringify({ stallionName: name, pedigreeLine: line, region, contactEmail, notes })
           });
           if (res.ok) {
-            notice.textContent = `Thank you! Your listing inquiry for "${name}" has been sent to StallionRegistry.com.`;
+            notice.textContent = `Thank you! Your listing inquiry for "${name}" has been received for review.`;
             notice.classList.add("show");
             e.target.reset();
             return;
