@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STALLION REGISTRY - Worldwide Thoroughbred Stallion Portal</title>
-  <meta name="description" content="StallionRegistry.com - Thoroughbred flat racing stallion directory, sire standings, and bloodstock farms across Kentucky, Florida, Ireland, England, and Canada." />
+  <title>Thoroughbred Stallion Directory | Sire Standings &amp; Stud Farms | StallionRegistry.com</title>
+  <meta name="description" content="StallionRegistry.com - Thoroughbred flat racing stallion directory, sire standings, and bloodstock farms across Kentucky, Ireland, England, Florida, and Canada." />
   <link rel="canonical" href="https://stallionregistry.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23143326'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='30' fill='%23ffffff'>SR</text></svg>" />
-  <meta property="og:title" content="STALLION REGISTRY - Worldwide Thoroughbred Stallion Portal" />
-  <meta property="og:description" content="Thoroughbred flat racing stallion directory, sire standings, and stud farms across Kentucky, Florida, Ireland, England, and Canada." />
+  <meta property="og:title" content="Thoroughbred Stallion Directory | Sire Standings & Stud Farms | StallionRegistry.com" />
+  <meta property="og:description" content="Thoroughbred flat racing stallion directory, sire standings, and stud farms across Kentucky, Ireland, England, Florida, and Canada." />
   <meta property="og:url" content="https://stallionregistry.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="StallionRegistry.com" />
@@ -26,7 +26,7 @@
     "@type": "WebSite",
     "name": "StallionRegistry.com",
     "url": "https://stallionregistry.com/",
-    "description": "Worldwide Thoroughbred flat racing stallion directory, sire standings, and stud farm registry across Kentucky, Florida, Ireland, England, and Canada."
+    "description": "Worldwide Thoroughbred flat racing stallion directory, sire standings, and stud farm registry across Kentucky, Ireland, England, Florida, and Canada."
   }
   </script>
   <script type="application/ld+json">
@@ -95,6 +95,7 @@
     .block-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin: 28px 0 14px; }
     .section-title { font-size: 1.85rem; font-weight: 700; color: var(--green-dark); }
     .section-sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
+    .source-note { font-size: 12px; color: var(--muted); margin: -8px 0 16px; font-weight: 500; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
     .input, .select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font-family: inherit; font-size: 14px; }
     .toolbar .input { flex: 1 1 220px; }
@@ -180,14 +181,14 @@
     <button type="button" class="nav-btn" data-page="farms" onclick="navigate('farms')">Stud Farms</button>
     <button type="button" class="nav-btn" data-page="submit" onclick="navigate('submit')">Submit Listing &amp; About</button>
   </nav>
-  <div class="modal-backdrop" id="detailModal" onclick="closeDetailModal(event)">
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="closeDetailModal(event)">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-header">
         <div>
           <div id="modalBadge" class="badge" style="margin-bottom: 6px;"></div>
           <h2 id="modalTitle" class="modal-title"></h2>
         </div>
-        <button type="button" class="close-btn" aria-label="Close details" onclick="closeDetailModal()">&times;</button>
+        <button type="button" id="modalCloseBtn" class="close-btn" aria-label="Close details" onclick="closeDetailModal()">&times;</button>
       </div>
       <p id="modalSubtitle" class="meta" style="font-size: 14px;"></p>
       <p id="modalFee" class="fee-line" style="display: none;"></p>
@@ -277,6 +278,7 @@
     <section id="page-leaderboard" class="page">
       <h2 class="section-title">Sire Leaderboard</h2>
       <p class="section-sub">Ranked by reported North American progeny earnings, followed by unranked international and regional roster listings. Tap a row for details.</p>
+      <p class="source-note">Progeny earnings per Equibase / industry reporting (as of December 2026). Confirm official statistics and current stud fees directly with each farm.</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -401,6 +403,8 @@
       "Liam's Map": "liams-map",
       "Kantharos": "kantharos"
     };
+    let lastFocusedElement = null;
+
     function getStallionProfileUrl(stallionName) {
       if (!ENABLE_PROFILE_LINKS) return null;
       const slug = STALLION_PROFILE_SLUGS[stallionName];
@@ -425,15 +429,15 @@
       { name: "Constitution", region: "United States - Kentucky", line: "By Tapit - WinStar Farm, KY", farm: "WinStar Farm", fee: "", bt: "11 BT winners (reported)", earningsVal: 14734608, earningsText: "$14,734,608", featured: false },
       { name: "Curlin", region: "United States - Kentucky", line: "By Smart Strike - Hill 'n' Dale Farms, KY", farm: "Hill 'n' Dale Farms", fee: "", bt: "11 BT winners (reported)", earningsVal: 14265847, earningsText: "$14,265,847", featured: false },
       { name: "Liam's Map", region: "United States - Kentucky", line: "By Unbridled's Song - Lane's End, KY", farm: "Lane's End", fee: "", bt: "9 BT winners (reported)", earningsVal: 13964313, earningsText: "$13,964,313", featured: false },
-      { name: "Kantharos", region: "United States - Florida", line: "By Lion Heart - Ocala Stud, FL", farm: "Ocala Stud", fee: "$8,500 ('27 reported)", bt: "$6.1M+ earnings (reported)", earningsVal: 6100000, earningsText: "$6,100,000+", featured: false },
+      { name: "Kantharos", region: "United States - Florida", line: "By Lion Heart - Ocala Stud, FL", farm: "Ocala Stud", fee: "$8,500 ('27 Ocala Stud)", bt: "$6.1M+ earnings (reported)", earningsVal: 6100000, earningsText: "$6,100,000+", featured: false },
       { name: "Annapolis", region: "United States - Kentucky", line: "By War Front - Claiborne Farm, KY", farm: "Claiborne Farm", fee: "", bt: "Claiborne Roster", earningsVal: 0, earningsText: "Claiborne Roster", featured: false },
-      { name: "Awesome Slew", region: "United States - Florida", line: "By Awesome Again - Ocala Stud, FL", farm: "Ocala Stud", fee: "$4,000 ('27 reported)", bt: "Ocala Stud Roster", earningsVal: 0, earningsText: "FL Sire Roster", featured: false },
-      { name: "Win Win Win", region: "United States - Florida", line: "By Hat Trick (JPN) - Ocala Stud, FL", farm: "Ocala Stud", fee: "", bt: "Ocala Stud Roster", earningsVal: 0, earningsText: "FL Sire Roster", featured: false },
-      { name: "Auguste Rodin", region: "Ireland", line: "By Deep Impact - Coolmore Stud, IRE", farm: "Coolmore Ireland", fee: "EUR 25,000 (reported)", bt: "Coolmore Roster", earningsVal: 0, earningsText: "EUR 25,000 Fee", featured: false },
+      { name: "Awesome Slew", region: "United States - Florida", line: "By Awesome Again - Ocala Stud, FL", farm: "Ocala Stud", fee: "$4,000 ('27 Ocala Stud)", bt: "Ocala Stud Roster", earningsVal: 0, earningsText: "FL Sire Roster", featured: false },
+      { name: "Win Win Win", region: "United States - Florida", line: "By Hat Trick (JPN) - Ocala Stud, FL", farm: "Ocala Stud", fee: "$5,000 ('27 Ocala Stud)", bt: "Ocala Stud Roster", earningsVal: 0, earningsText: "FL Sire Roster", featured: false },
+      { name: "Auguste Rodin", region: "Ireland", line: "By Deep Impact - Coolmore Stud, IRE", farm: "Coolmore Ireland", fee: "EUR 25,000 ('27 Coolmore)", bt: "Coolmore Roster", earningsVal: 0, earningsText: "EUR 25,000 Fee", featured: false },
       { name: "Sea The Stars", region: "Ireland", line: "By Cape Cross - Gilltown Stud (Aga Khan Studs), IRE", farm: "Gilltown Stud", fee: "", bt: "2027 Roster", earningsVal: 0, earningsText: "Gilltown Stud", featured: false },
       { name: "Night of Thunder (IRE)", region: "Ireland", line: "By Dubawi (IRE) - Kildangan Stud, IRE", farm: "Kildangan Stud", fee: "", bt: "IRE / Darley Roster", earningsVal: 0, earningsText: "Kildangan Stud", featured: false },
-      { name: "Baaeed", region: "England", line: "By Sea The Stars - Beech House Stud, GB", farm: "Beech House Stud", fee: "GBP 55,000 (reported)", bt: "Shadwell Roster", earningsVal: 0, earningsText: "GBP 55,000 Fee", featured: false },
-      { name: "Bated Breath", region: "England", line: "By Dansili - Banstead Manor Stud, GB", farm: "Banstead Manor Stud", fee: "GBP 5,000 ('27 reported)", bt: "Juddmonte Roster", earningsVal: 0, earningsText: "GBP 5,000 Fee", featured: false },
+      { name: "Baaeed", region: "England", line: "By Sea The Stars - Beech House Stud, GB", farm: "Beech House Stud", fee: "GBP 55,000 ('27 Shadwell)", bt: "Shadwell Roster", earningsVal: 0, earningsText: "GBP 55,000 Fee", featured: false },
+      { name: "Bated Breath", region: "England", line: "By Dansili - Banstead Manor Stud, GB", farm: "Banstead Manor Stud", fee: "GBP 5,000 ('27 Juddmonte)", bt: "Juddmonte Roster", earningsVal: 0, earningsText: "GBP 5,000 Fee", featured: false },
       { name: "Sergei Prokofiev", region: "Canada", line: "Registered Ontario Sire - Ballycroy Bloodstock, ON", farm: "Ballycroy Bloodstock", fee: "", bt: "Ontario Roster", earningsVal: 0, earningsText: "Ontario Roster", featured: false },
       { name: "Shaman Ghost", region: "Canada", line: "Registered Ontario Sire - Adena Springs North, ON", farm: "Adena Springs North", fee: "", bt: "Ontario Roster", earningsVal: 0, earningsText: "Ontario Roster", featured: false },
       { name: "Silent Name (JPN)", region: "Canada", line: "Registered Ontario Sire - Adena Springs North, ON", farm: "Adena Springs North", fee: "", bt: "Ontario Roster", earningsVal: 0, earningsText: "Ontario Roster", featured: false }
@@ -540,9 +544,14 @@
       if (lineField) lineField.value = s.line;
       if (regionField) regionField.value = s.region;
     }
+    function focusModal() {
+      const closeBtn = document.getElementById("modalCloseBtn");
+      if (closeBtn) closeBtn.focus();
+    }
     function openStallionModal(idx) {
       const s = stallions[idx];
       if (!s) return;
+      lastFocusedElement = document.activeElement;
       document.getElementById("modalBadge").textContent = s.region;
       document.getElementById("modalTitle").textContent = s.name;
       document.getElementById("modalSubtitle").textContent = s.line;
@@ -568,10 +577,12 @@
       }
       document.getElementById("modalInquireBtn").onclick = () => inquireAboutStallion(idx);
       document.getElementById("detailModal").classList.add("open");
+      focusModal();
     }
     function openFarmModal(idx) {
       const f = farms[idx];
       if (!f) return;
+      lastFocusedElement = document.activeElement;
       document.getElementById("modalBadge").textContent = f.region;
       document.getElementById("modalTitle").textContent = f.name;
       document.getElementById("modalSubtitle").textContent = f.location;
@@ -595,9 +606,15 @@
         if (regionField) regionField.value = f.region;
       };
       document.getElementById("detailModal").classList.add("open");
+      focusModal();
     }
     function closeDetailModal() {
-      document.getElementById("detailModal").classList.remove("open");
+      const modal = document.getElementById("detailModal");
+      if (!modal.classList.contains("open")) return;
+      modal.classList.remove("open");
+      if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+        lastFocusedElement.focus();
+      }
     }
     function renderStallionCard(s, idx) {
       const feeHtml = s.fee ? `<p class="fee-line">Published Fee: ${escapeHtml(s.fee)}</p>` : "";
