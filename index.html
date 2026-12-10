@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thoroughbred Stallion Directory | Sire Standings &amp; Stud Farms | StallionRegistry.com</title>
-  <meta name="description" content="StallionRegistry.com - Independent Thoroughbred stallion directory, sire standings, stud farms, and mare breeding guide across the United States, Ireland, England, Canada, and the United Arab Emirates." />
+  <title>Thoroughbred Stallion Registry | Sire Standings &amp; Stud Farms | StallionRegistry.com</title>
+  <meta name="description" content="StallionRegistry.com - Independent Thoroughbred stallion registry, sire standings, stud farms, and mare breeding guide across the United States, Ireland, England, Canada, and the United Arab Emirates." />
   <link rel="canonical" href="https://stallionregistry.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23143326'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='30' fill='%23ffffff'>SR</text></svg>" />
-  <meta property="og:title" content="Thoroughbred Stallion Directory | Sire Standings &amp; Stud Farms | StallionRegistry.com" />
-  <meta property="og:description" content="Independent Thoroughbred stallion directory, sire standings, stud farms, and mare breeding guide across the United States, Ireland, England, Canada, and the United Arab Emirates." />
+  <meta property="og:title" content="Thoroughbred Stallion Registry | Sire Standings &amp; Stud Farms | StallionRegistry.com" />
+  <meta property="og:description" content="Independent Thoroughbred stallion registry, sire standings, stud farms, and mare breeding guide across the United States, Ireland, England, Canada, and the United Arab Emirates." />
   <meta property="og:url" content="https://stallionregistry.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="StallionRegistry.com" />
@@ -26,7 +26,7 @@
     "@type": "WebSite",
     "name": "StallionRegistry.com",
     "url": "https://stallionregistry.com/",
-    "description": "Independent international Thoroughbred stallion directory, sire standings, stud farm registry, and mare breeding matcher across the United States, Ireland, England, Canada, and the United Arab Emirates."
+    "description": "Independent international Thoroughbred stallion registry, sire standings, stud farm directory, and mare breeding matcher across the United States, Ireland, England, Canada, and the United Arab Emirates."
   }
   </script>
   <script type="application/ld+json">
@@ -88,19 +88,20 @@
     .brand-rule { width: 100%; border-top: 2px solid var(--red); margin: 3px 0; }
     .brand-bottom { color: var(--green); font-weight: 700; font-size: 10px; letter-spacing: 3px; }
     .hamburger {
-      width: 42px;
-      height: 42px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       cursor: pointer;
     }
-    .hamburger span { display: block; width: 20px; height: 2px; background: var(--text); }
+    .hamburger:hover { background: #f2efe9; }
+    .hamburger span { display: block; width: 18px; height: 1.5px; background: var(--text); border-radius: 1px; }
     .backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 190; }
     .backdrop.open { display: block; }
     nav.drawer {
@@ -205,20 +206,18 @@
     }
     .chip-row {
       display: flex;
-      flex-wrap: nowrap;
-      gap: 8px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
+      flex-wrap: wrap;
+      gap: 6px;
       padding-bottom: 2px;
     }
     .chip-btn {
       flex: 0 0 auto;
-      padding: 7px 12px;
+      padding: 6px 10px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.28);
       background: rgba(255, 255, 255, 0.12);
       color: #ffffff;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -340,7 +339,7 @@
       border: 1px solid #e6cfa0;
     }
 
-    /* 2-Column Region Tiles with Stripes */
+    /* 2-Column Country Tiles with Stripes */
     .region-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -355,17 +354,18 @@
       border: 1px solid var(--border);
       border-left: 5px solid var(--green);
       border-radius: 10px;
-      padding: 12px 14px;
+      padding: 11px 12px;
       text-align: left;
       cursor: pointer;
+      min-width: 0;
     }
     .region-tile.stripe-us { border-left-color: #d60f26; }
     .region-tile.stripe-ie { border-left-color: #0b5d2a; }
     .region-tile.stripe-gb { border-left-color: #1f3a60; }
     .region-tile.stripe-ca { border-left-color: #b81d24; }
     .region-tile.stripe-uae { border-left-color: #9a6b16; }
-    .region-tile strong { display: block; font-size: 14px; color: var(--green-dark); margin-bottom: 2px; }
-    .region-tile span { font-size: 12px; color: var(--muted); }
+    .region-tile strong { display: block; font-size: 13.5px; color: var(--green-dark); margin-bottom: 2px; line-height: 1.25; }
+    .region-tile span { font-size: 11.5px; color: var(--muted); display: block; }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
     .card {
@@ -549,10 +549,10 @@
   <main>
     <section id="page-home" class="page active">
       <div class="hero">
-        <div class="hero-kicker">Thoroughbred Breeding &amp; Roster Directory</div>
-        <h1 class="hero-title">Stallions &amp; Stud Farms Across 5 Regions</h1>
+        <div class="hero-kicker">Thoroughbred Stallion Registry</div>
+        <h1 class="hero-title">Stallions &amp; Stud Farms Across 5 Countries</h1>
         <form class="hero-search" onsubmit="runHeroSearch(event)">
-          <input id="heroSearchInput" type="text" placeholder="Search stallion, sire line, farm, or country..." aria-label="Search stallions" />
+          <input id="heroSearchInput" type="text" placeholder="Search stallion, sire, or farm..." aria-label="Search stallions" />
           <button type="submit" class="btn btn-primary">Search</button>
         </form>
         <div class="chip-row">
@@ -565,7 +565,7 @@
       <div class="stats-strip" id="statsStrip">
         <span class="stats-item">Active Sires</span>
         <span class="stats-item">Stud Farms</span>
-        <span class="stats-item">USA · IRE · GB · CAN · UAE</span>
+        <span class="stats-item">5 Countries (USA · IRE · GB · CAN · UAE)</span>
       </div>
 
       <div class="block-head">
@@ -575,7 +575,7 @@
       <div id="leadingSwipeRow" class="swipe-row"></div>
 
       <div class="block-head">
-        <h2 class="section-title">Browse by Region</h2>
+        <h2 class="section-title">Browse by Country</h2>
       </div>
       <div class="region-grid" id="regionGrid"></div>
 
@@ -628,7 +628,7 @@
 
     <section id="page-leaderboard" class="page">
       <h2 class="section-title">Sire Leaderboard</h2>
-      <p class="section-sub">Ranked by reported progeny earnings where figures are listed, followed by roster and fee entries.</p>
+      <p class="section-sub">Ranked by reported progeny earnings where figures are listed, followed by fee and standing entries.</p>
       <p class="source-note">Confirm official figures and current stud fees directly with the farm.</p>
       <div class="table-wrap">
         <table>
@@ -638,7 +638,7 @@
               <th>Stallion</th>
               <th>Country</th>
               <th>Farm</th>
-              <th>Earnings / Roster Note</th>
+              <th>Earnings / Fee Note</th>
             </tr>
           </thead>
           <tbody id="leaderboardBody"></tbody>
@@ -651,7 +651,7 @@
         <h2 class="section-title">Stud Farms</h2>
         <button type="button" class="btn btn-primary btn-sm" onclick="selectListingTier('Featured Farm Placement ($1,495 / year)')">Feature Your Farm</button>
       </div>
-      <p class="section-sub">Featured farms appear first, followed by an alphabetical list of stud farms across all five regions.</p>
+      <p class="section-sub">Featured farms appear first, followed by an alphabetical list of stud farms across all five countries.</p>
       <div class="toolbar">
         <input id="farmSearchInput" class="input" type="text" placeholder="Search farm, city, state, country, or standing sire..." oninput="renderFarms()" />
         <select id="farmRegionFilter" class="select" onchange="renderFarms()">
@@ -676,7 +676,7 @@
           <span class="badge">Independent</span>
         </div>
         <p class="meta" style="margin-bottom: 0;">
-          To provide breeders, bloodstock agents, and racing professionals with a clear reference to Thoroughbred stallions and standing stud farms across the United States, Ireland, England, Canada, and the United Arab Emirates.
+          To give breeders, bloodstock agents, and horsemen a clear reference to Thoroughbred stallions and standing stud farms across the United States, Ireland, England, Canada, and the United Arab Emirates.
         </p>
       </div>
 
@@ -739,9 +739,9 @@
               <span class="card-title">Featured Farm Placement</span>
               <span class="badge featured">$1,495 / yr</span>
             </div>
-            <p class="meta">Top-of-list Featured Farm placement on the Stud Farms page plus standing stallion roster display.</p>
+            <p class="meta">Top-of-list Featured Farm placement on the Stud Farms page plus standing stallion list display.</p>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="selectListingTier('Featured Farm Placement ($1,495 / year)')">Reserve Farm Roster ($1,495)</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="selectListingTier('Featured Farm Placement ($1,495 / year)')">Reserve Farm ($1,495)</button>
         </div>
       </div>
     </section>
@@ -779,7 +779,7 @@
         .replace(/'/g, "&#39;");
     }
 
-    function sire(name, region, line, farm, fee = "", bt = "Active Sire Roster", earningsVal = 0, earningsText = "", featured = false) {
+    function sire(name, region, line, farm, fee = "", bt = "Active Sire", earningsVal = 0, earningsText = "", featured = false) {
       const normalizedFee = fee
         ? fee.replace(/\('27 Three Chimneys\)/g, "(2027)").replace(/\('27\)/g, "(2027)")
         : "Verify with farm";
@@ -800,7 +800,6 @@
       return { name, location, region, focus, standingSires, featured };
     }
 
-    // Full catalog preserved, deduplicated by name+region, with clean fee formatting
     const rawStallions = [
       sire("Into Mischief", "United States", "By Harlan's Holiday - Spendthrift Farm, KY", "Spendthrift Farm", "", "26 BT winners (reported)", 31010822, "$31,010,822", true),
       sire("Not This Time", "United States", "By Giant's Causeway - Taylor Made Farm / Stallions, KY", "Taylor Made Farm / Stallions", "", "23 BT winners (reported)", 30848553, "$30,848,553", true),
@@ -811,12 +810,12 @@
       sire("Constitution", "United States", "By Tapit - WinStar Farm, KY", "WinStar Farm", "", "11 BT winners (reported)", 14734608, "$14,734,608"),
       sire("Curlin", "United States", "By Smart Strike - Hill 'n' Dale Farms, KY", "Hill 'n' Dale Farms", "", "11 BT winners (reported)", 14265847, "$14,265,847"),
       sire("Liam's Map", "United States", "By Unbridled's Song - Lane's End Farm, KY", "Lane's End Farm", "", "9 BT winners (reported)", 13964313, "$13,964,313"),
-      sire("Sovereignty", "United States", "By Into Mischief - Godolphin / Darley KY Roster, KY", "Jonabell Farm (Godolphin / Darley)", "$150,000 ('27)", "5 G1 Wins (KY Derby, Belmont, Travers)", 10500000, "$10,500,000+"),
+      sire("Sovereignty", "United States", "By Into Mischief - Godolphin / Darley KY, KY", "Jonabell Farm (Godolphin / Darley)", "$150,000 ('27)", "5 G1 Wins (KY Derby, Belmont, Travers)", 10500000, "$10,500,000+"),
       sire("Hit Show", "United States", "By Candy Ride (ARG) - Lane's End Farm, KY", "Lane's End Farm", "$10,000 ('27)", "G1 Winner & Graded Earner", 9566058, "$9,566,058"),
       sire("White Abarrio", "United States", "By Race Day - Gainesway Farm, KY", "Gainesway Farm", "$17,500 LFSN ('27)", "4x G1 Winner (BC Classic)", 8598170, "$8,598,170"),
       sire("Nysos", "United States", "By Nyquist - Coolmore at Ashford Stud, KY", "Ashford Stud (Coolmore)", "$80,000 ('27)", "2x G1 Winner", 5300000, "$5,300,000+"),
       sire("Journalism", "United States", "By Curlin - Kentucky 2027 Class, KY", "Coolmore at Ashford Stud", "$60,000 ('27)", "3x G1 Winner (Preakness, Santa Anita Derby)", 4800000, "$4,800,000+"),
-      sire("Knightsbridge", "United States", "By Nyquist - Godolphin / Darley KY Roster, KY", "Jonabell Farm (Godolphin / Darley)", "$75,000 ('27)", "G1 Winner", 2200000, "$2,200,000+"),
+      sire("Knightsbridge", "United States", "By Nyquist - Godolphin / Darley KY, KY", "Jonabell Farm (Godolphin / Darley)", "$75,000 ('27)", "G1 Winner", 2200000, "$2,200,000+"),
       sire("Magnitude", "United States", "By Not This Time - Claiborne Farm, KY", "Claiborne Farm", "$70,000 ('27)", "2x G1 Winner", 9600000, "$9,600,000+"),
       sire("Ted Noffey", "United States", "By Into Mischief - Spendthrift Farm, KY", "Spendthrift Farm", "$60,000 ('27)", "3x G1 Winner (Breeders' Cup Juvenile)", 1700000, "$1,700,000+"),
       sire("Englishman", "United States", "By Tapit - Kentucky 2027 Class, KY", "Lane's End Farm", "$50,000 ('27)", "2x G1 Winner", 1100000, "$1,100,000+"),
@@ -825,104 +824,104 @@
       sire("Tappan Street", "United States", "By Into Mischief - WinStar Farm, KY", "WinStar Farm", "$15,000 ('27)", "G2 Florida Derby Winner", 0, "$15,000 Fee (2027)"),
       sire("Gun Pilot", "United States", "By Gun Runner - Three Chimneys Farm, KY", "Three Chimneys Farm", "$12,500 LFSN ('27)", "G1 Churchill Downs Stakes Winner", 0, "$12,500 LFSN (2027)"),
       sire("Newgate", "United States", "By Into Mischief - Three Chimneys Farm, KY", "Three Chimneys Farm", "$10,000 LFSN ('27)", "G1 Santa Anita Handicap Winner", 0, "$10,000 LFSN (2027)"),
-      sire("Ottinho", "United States", "By Quality Road - Three Chimneys Farm, KY", "Three Chimneys Farm", "$7,500 LFSN ('27)", "Three Chimneys 2027 Roster", 0, "$7,500 LFSN (2027)"),
+      sire("Ottinho", "United States", "By Quality Road - Three Chimneys Farm, KY", "Three Chimneys Farm", "$7,500 LFSN ('27)", "Three Chimneys 2027 Stallion", 0, "$7,500 LFSN (2027)"),
       sire("Funtastic", "United States", "By More Than Ready - Three Chimneys Farm, KY", "Three Chimneys Farm", "$5,000 LFSN ('27)", "G1 Winner & Graded Sire", 0, "$5,000 LFSN (2027)"),
-      sire("Authentic", "United States", "By Into Mischief - Spendthrift Farm, KY", "Spendthrift Farm", "", "Horse of the Year & BC Classic Winner", 0, "Spendthrift Roster (KY)"),
-      sire("Bolt d'Oro", "United States", "By Medaglia d'Oro - Spendthrift Farm, KY", "Spendthrift Farm", "", "2x G1 Winner & Classic Sire", 0, "Spendthrift Roster (KY)"),
-      sire("Cyberknife", "United States", "By Gun Runner - Spendthrift Farm, KY", "Spendthrift Farm", "", "3x G1 Winner (Haskell, Travers)", 0, "Spendthrift Roster (KY)"),
-      sire("Goldencents", "United States", "By Into Mischief - Spendthrift Farm, KY", "Spendthrift Farm", "", "2x Breeders' Cup Dirt Mile Winner", 0, "Spendthrift Roster (KY)"),
-      sire("Jackie's Warrior", "United States", "By Maclean's Music - Spendthrift Farm, KY", "Spendthrift Farm", "", "6x G1 Sprint Champion", 0, "Spendthrift Roster (KY)"),
-      sire("Omaha Beach", "United States", "By War Front - Spendthrift Farm, KY", "Spendthrift Farm", "", "2x G1 Winner & Leading Sire", 0, "Spendthrift Roster (KY)"),
-      sire("Vino Rosso", "United States", "By Curlin - Spendthrift Farm, KY", "Spendthrift Farm", "", "Breeders' Cup Classic Winner", 0, "Spendthrift Roster (KY)"),
-      sire("Yaupon", "United States", "By Uncle Mo - Spendthrift Farm, KY", "Spendthrift Farm", "", "G1 Forego Stakes Winner", 0, "Spendthrift Roster (KY)"),
-      sire("Instagrand", "United States", "By Into Mischief - Taylor Made Farm / Stallions, KY", "Taylor Made Farm / Stallions", "", "G2 Best Pal Winner", 0, "Taylor Made Roster (KY)"),
-      sire("Maclean's Music", "United States", "By Distorted Humor - Taylor Made Farm / Stallions, KY", "Taylor Made Farm / Stallions", "", "Proven Commercial & Graded Sire", 0, "Taylor Made Roster (KY)"),
-      sire("Midnight Lute", "United States", "By Real Quiet - Taylor Made Farm / Stallions, KY", "Taylor Made Farm / Stallions", "", "2x Breeders' Cup Sprint Winner", 0, "Taylor Made Roster (KY)"),
-      sire("Vekoma", "United States", "By Candy Ride (ARG) - Taylor Made Farm / Stallions, KY", "Taylor Made Farm / Stallions", "", "3x G1 Winner (Carter, Met Mile)", 0, "Taylor Made Roster (KY)"),
-      sire("Fierceness", "United States", "By City of Light - Taylor Made Farm / Stallions, KY", "Taylor Made Farm / Stallions", "", "Champion 2YO & G1 Travers Winner", 0, "Taylor Made Roster (KY)"),
-      sire("Maxfield", "United States", "By Street Sense - Taylor Made Farm / Stallions, KY", "Taylor Made Farm / Stallions", "", "Multiple G1 Winner", 0, "Taylor Made Roster (KY)"),
-      sire("Tiz the Law", "United States", "By Constitution - Taylor Made Farm / Stallions, KY", "Taylor Made Farm / Stallions", "", "Belmont & Travers Stakes Winner", 0, "Taylor Made Roster (KY)"),
-      sire("Munnings", "United States", "By Speightstown - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "", "G1 Sire of Graded & Classic Runners", 0, "Ashford Roster (KY)"),
-      sire("American Pharoah", "United States", "By Pioneerof the Nile - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "", "US Triple Crown & BC Classic Winner", 0, "Ashford Roster (KY)"),
-      sire("Uncle Mo", "United States", "By Indian Charlie - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "", "Champion 2YO & Foundation Sire", 0, "Ashford Roster (KY)"),
-      sire("Forte", "United States", "By Violence - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "", "Champion 2YO & 4x G1 Winner", 0, "Ashford Roster (KY)"),
-      sire("Golden Pal", "United States", "By Uncle Mo - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "", "2x Breeders' Cup Turf Sprint Winner", 0, "Ashford Roster (KY)"),
-      sire("Mendelssohn", "United States", "By Scat Daddy - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "", "G1 Breeders' Cup Juvenile Turf Winner", 0, "Ashford Roster (KY)"),
-      sire("Sierra Leone", "United States", "By Gun Runner - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "", "G1 Breeders' Cup Classic Winner", 0, "Ashford Roster (KY)"),
-      sire("Audible", "United States", "By Into Mischief - WinStar Farm, KY", "WinStar Farm", "", "G1 Florida Derby Winner", 0, "WinStar Roster (KY)"),
-      sire("Improbable", "United States", "By City Zip - WinStar Farm, KY", "WinStar Farm", "", "3x G1 Winner & Champion Older Horse", 0, "WinStar Roster (KY)"),
-      sire("Jack Christopher", "United States", "By Munnings - WinStar Farm, KY", "WinStar Farm", "", "3x G1 Winner (H. Allen Jerkens)", 0, "WinStar Roster (KY)"),
-      sire("Speightstown", "United States", "By Gone West - WinStar Farm, KY", "WinStar Farm", "", "Sprint Champion & Sire of Sires", 0, "WinStar Roster (KY)"),
-      sire("Army Mule", "United States", "By Friesan Fire - Hill 'n' Dale Farms, KY", "Hill 'n' Dale Farms", "", "G1 Carter Handicap Winner", 0, "Hill 'n' Dale Roster (KY)"),
-      sire("Candy Ride (ARG)", "United States", "By Ride the Rails - Hill 'n' Dale Farms, KY", "Hill 'n' Dale Farms", "", "Undefeated G1 Champion & Sire", 0, "Hill 'n' Dale Roster (KY)"),
-      sire("Good Magic", "United States", "By Curlin - Hill 'n' Dale Farms, KY", "Hill 'n' Dale Farms", "", "Champion 2YO & BC Juvenile Winner", 0, "Hill 'n' Dale Roster (KY)"),
-      sire("Maximus Mischief", "United States", "By Into Mischief - Hill 'n' Dale Farms, KY", "Hill 'n' Dale Farms", "", "G2 Remsen Winner", 0, "Hill 'n' Dale Roster (KY)"),
-      sire("Quality Road", "United States", "By Elusive Quality - Lane's End Farm, KY", "Lane's End Farm", "", "6x G1 Winner & Sire of Sires", 0, "Lane's End Roster (KY)"),
-      sire("Flightline", "United States", "By Tapit - Lane's End Farm, KY", "Lane's End Farm", "", "Undefeated Horse of the Year", 0, "Lane's End Roster (KY)"),
-      sire("City of Light", "United States", "By Quality Road - Lane's End Farm, KY", "Lane's End Farm", "", "Pegasus World Cup & BC Dirt Mile Winner", 0, "Lane's End Roster (KY)"),
-      sire("Code of Honor", "United States", "By Noble Mission (GB) - Lane's End Farm, KY", "Lane's End Farm", "", "4x G1 Winner (Travers, Jockey Club GC)", 0, "Lane's End Roster (KY)"),
-      sire("Connect", "United States", "By Curlin - Lane's End Farm, KY", "Lane's End Farm", "", "G1 Cigar Mile Winner", 0, "Lane's End Roster (KY)"),
-      sire("Game Winner", "United States", "By Candy Ride (ARG) - Lane's End Farm, KY", "Lane's End Farm", "", "Champion 2YO & BC Juvenile Winner", 0, "Lane's End Roster (KY)"),
-      sire("Twirling Candy", "United States", "By Candy Ride (ARG) - Lane's End Farm, KY", "Lane's End Farm", "", "G1 Malibu Winner & Classic Sire", 0, "Lane's End Roster (KY)"),
-      sire("Annapolis", "United States", "By War Front - Claiborne Farm, KY", "Claiborne Farm", "", "G1 Coolmore Turf Mile Winner", 0, "Claiborne Roster (KY)"),
-      sire("War of Will", "United States", "By War Front - Claiborne Farm, KY", "Claiborne Farm", "", "Preakness Stakes & Maker's Mark Mile Winner", 0, "Claiborne Roster (KY)"),
-      sire("Tapit", "United States", "By Pulpit - Gainesway Farm, KY", "Gainesway Farm", "", "3x Leading NA Sire & Belmont Sire", 0, "Gainesway Roster (KY)"),
-      sire("McKinzie", "United States", "By Street Sense - Gainesway Farm, KY", "Gainesway Farm", "", "7x G1 Winner", 0, "Gainesway Roster (KY)"),
-      sire("Karakontie (JPN)", "United States", "By Bernstein - Gainesway Farm, KY", "Gainesway Farm", "", "Breeders' Cup Mile & Poule d'Essai Winner", 0, "Gainesway Roster (KY)"),
-      sire("Cairo Prince", "United States", "By Pioneerof the Nile - Airdrie Stud, KY", "Airdrie Stud", "", "G2 Holy Bull & Nashua Winner", 0, "Airdrie Roster (KY)"),
-      sire("Complexity", "United States", "By Maclean's Music - Airdrie Stud, KY", "Airdrie Stud", "", "G1 Champagne Stakes Winner", 0, "Airdrie Roster (KY)"),
-      sire("Upstart", "United States", "By Flatter - Airdrie Stud, KY", "Airdrie Stud", "", "G1 Holy Bull & Graded Sire", 0, "Airdrie Roster (KY)"),
-      sire("Dialed In", "United States", "By Mineshaft - Darby Dan Farm, KY", "Darby Dan Farm", "", "G1 Florida Derby Winner", 0, "Darby Dan Roster (KY)"),
-      sire("Medaglia d'Oro", "United States", "By El Prado (IRE) - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "", "G1 Sire of Classic & Graded Winners", 0, "Jonabell Roster (KY)"),
-      sire("Street Sense", "United States", "By Street Cry (IRE) - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "", "Kentucky Derby & BC Juvenile Winner", 0, "Jonabell Roster (KY)"),
-      sire("Essential Quality", "United States", "By Tapit - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "", "Champion 2YO, Belmont & Travers Winner", 0, "Jonabell Roster (KY)"),
-      sire("Cody's Wish", "United States", "By Curlin - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "", "Horse of the Year & 2x BC Dirt Mile Winner", 0, "Jonabell Roster (KY)"),
-      sire("Frosted", "United States", "By Tapit - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "", "3x G1 Winner (Met Mile, Whitney)", 0, "Jonabell Roster (KY)"),
-      sire("Hard Spun", "United States", "By Danzig - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "", "G1 King's Bishop Winner & Proven Sire", 0, "Jonabell Roster (KY)"),
+      sire("Authentic", "United States", "By Into Mischief - Spendthrift Farm, KY", "Spendthrift Farm", "", "Horse of the Year & BC Classic Winner", 0, "Spendthrift Farm (KY)"),
+      sire("Bolt d'Oro", "United States", "By Medaglia d'Oro - Spendthrift Farm, KY", "Spendthrift Farm", "", "2x G1 Winner & Classic Sire", 0, "Spendthrift Farm (KY)"),
+      sire("Cyberknife", "United States", "By Gun Runner - Spendthrift Farm, KY", "Spendthrift Farm", "", "3x G1 Winner (Haskell, Travers)", 0, "Spendthrift Farm (KY)"),
+      sire("Goldencents", "United States", "By Into Mischief - Spendthrift Farm, KY", "Spendthrift Farm", "", "2x Breeders' Cup Dirt Mile Winner", 0, "Spendthrift Farm (KY)"),
+      sire("Jackie's Warrior", "United States", "By Maclean's Music - Spendthrift Farm, KY", "Spendthrift Farm", "", "6x G1 Sprint Champion", 0, "Spendthrift Farm (KY)"),
+      sire("Omaha Beach", "United States", "By War Front - Spendthrift Farm, KY", "Spendthrift Farm", "", "2x G1 Winner & Leading Sire", 0, "Spendthrift Farm (KY)"),
+      sire("Vino Rosso", "United States", "By Curlin - Spendthrift Farm, KY", "Spendthrift Farm", "", "Breeders' Cup Classic Winner", 0, "Spendthrift Farm (KY)"),
+      sire("Yaupon", "United States", "By Uncle Mo - Spendthrift Farm, KY", "Spendthrift Farm", "", "G1 Forego Stakes Winner", 0, "Spendthrift Farm (KY)"),
+      sire("Instagrand", "United States", "By Into Mischief - Taylor Made Farm / Stallions, KY", "Taylor Made Farm / Stallions", "", "G2 Best Pal Winner", 0, "Taylor Made Farm (KY)"),
+      sire("Maclean's Music", "United States", "By Distorted Humor - Taylor Made Farm / Stallions, KY", "Taylor Made Farm / Stallions", "", "Proven Commercial & Graded Sire", 0, "Taylor Made Farm (KY)"),
+      sire("Midnight Lute", "United States", "By Real Quiet - Taylor Made Farm / Stallions, KY", "Taylor Made Farm / Stallions", "", "2x Breeders' Cup Sprint Winner", 0, "Taylor Made Farm (KY)"),
+      sire("Vekoma", "United States", "By Candy Ride (ARG) - Taylor Made Farm / Stallions, KY", "Taylor Made Farm / Stallions", "", "3x G1 Winner (Carter, Met Mile)", 0, "Taylor Made Farm (KY)"),
+      sire("Fierceness", "United States", "By City of Light - Taylor Made Farm / Stallions, KY", "Taylor Made Farm / Stallions", "", "Champion 2YO & G1 Travers Winner", 0, "Taylor Made Farm (KY)"),
+      sire("Maxfield", "United States", "By Street Sense - Taylor Made Farm / Stallions, KY", "Taylor Made Farm / Stallions", "", "Multiple G1 Winner", 0, "Taylor Made Farm (KY)"),
+      sire("Tiz the Law", "United States", "By Constitution - Taylor Made Farm / Stallions, KY", "Taylor Made Farm / Stallions", "", "Belmont & Travers Stakes Winner", 0, "Taylor Made Farm (KY)"),
+      sire("Munnings", "United States", "By Speightstown - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "", "G1 Sire of Graded & Classic Runners", 0, "Ashford Stud (KY)"),
+      sire("American Pharoah", "United States", "By Pioneerof the Nile - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "", "US Triple Crown & BC Classic Winner", 0, "Ashford Stud (KY)"),
+      sire("Uncle Mo", "United States", "By Indian Charlie - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "", "Champion 2YO & Foundation Sire", 0, "Ashford Stud (KY)"),
+      sire("Forte", "United States", "By Violence - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "", "Champion 2YO & 4x G1 Winner", 0, "Ashford Stud (KY)"),
+      sire("Golden Pal", "United States", "By Uncle Mo - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "", "2x Breeders' Cup Turf Sprint Winner", 0, "Ashford Stud (KY)"),
+      sire("Mendelssohn", "United States", "By Scat Daddy - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "", "G1 Breeders' Cup Juvenile Turf Winner", 0, "Ashford Stud (KY)"),
+      sire("Sierra Leone", "United States", "By Gun Runner - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "", "G1 Breeders' Cup Classic Winner", 0, "Ashford Stud (KY)"),
+      sire("Audible", "United States", "By Into Mischief - WinStar Farm, KY", "WinStar Farm", "", "G1 Florida Derby Winner", 0, "WinStar Farm (KY)"),
+      sire("Improbable", "United States", "By City Zip - WinStar Farm, KY", "WinStar Farm", "", "3x G1 Winner & Champion Older Horse", 0, "WinStar Farm (KY)"),
+      sire("Jack Christopher", "United States", "By Munnings - WinStar Farm, KY", "WinStar Farm", "", "3x G1 Winner (H. Allen Jerkens)", 0, "WinStar Farm (KY)"),
+      sire("Speightstown", "United States", "By Gone West - WinStar Farm, KY", "WinStar Farm", "", "Sprint Champion & Sire of Sires", 0, "WinStar Farm (KY)"),
+      sire("Army Mule", "United States", "By Friesan Fire - Hill 'n' Dale Farms, KY", "Hill 'n' Dale Farms", "", "G1 Carter Handicap Winner", 0, "Hill 'n' Dale Farms (KY)"),
+      sire("Candy Ride (ARG)", "United States", "By Ride the Rails - Hill 'n' Dale Farms, KY", "Hill 'n' Dale Farms", "", "Undefeated G1 Champion & Sire", 0, "Hill 'n' Dale Farms (KY)"),
+      sire("Good Magic", "United States", "By Curlin - Hill 'n' Dale Farms, KY", "Hill 'n' Dale Farms", "", "Champion 2YO & BC Juvenile Winner", 0, "Hill 'n' Dale Farms (KY)"),
+      sire("Maximus Mischief", "United States", "By Into Mischief - Hill 'n' Dale Farms, KY", "Hill 'n' Dale Farms", "", "G2 Remsen Winner", 0, "Hill 'n' Dale Farms (KY)"),
+      sire("Quality Road", "United States", "By Elusive Quality - Lane's End Farm, KY", "Lane's End Farm", "", "6x G1 Winner & Sire of Sires", 0, "Lane's End Farm (KY)"),
+      sire("Flightline", "United States", "By Tapit - Lane's End Farm, KY", "Lane's End Farm", "", "Undefeated Horse of the Year", 0, "Lane's End Farm (KY)"),
+      sire("City of Light", "United States", "By Quality Road - Lane's End Farm, KY", "Lane's End Farm", "", "Pegasus World Cup & BC Dirt Mile Winner", 0, "Lane's End Farm (KY)"),
+      sire("Code of Honor", "United States", "By Noble Mission (GB) - Lane's End Farm, KY", "Lane's End Farm", "", "4x G1 Winner (Travers, Jockey Club GC)", 0, "Lane's End Farm (KY)"),
+      sire("Connect", "United States", "By Curlin - Lane's End Farm, KY", "Lane's End Farm", "", "G1 Cigar Mile Winner", 0, "Lane's End Farm (KY)"),
+      sire("Game Winner", "United States", "By Candy Ride (ARG) - Lane's End Farm, KY", "Lane's End Farm", "", "Champion 2YO & BC Juvenile Winner", 0, "Lane's End Farm (KY)"),
+      sire("Twirling Candy", "United States", "By Candy Ride (ARG) - Lane's End Farm, KY", "Lane's End Farm", "", "G1 Malibu Winner & Classic Sire", 0, "Lane's End Farm (KY)"),
+      sire("Annapolis", "United States", "By War Front - Claiborne Farm, KY", "Claiborne Farm", "", "G1 Coolmore Turf Mile Winner", 0, "Claiborne Farm (KY)"),
+      sire("War of Will", "United States", "By War Front - Claiborne Farm, KY", "Claiborne Farm", "", "Preakness Stakes & Maker's Mark Mile Winner", 0, "Claiborne Farm (KY)"),
+      sire("Tapit", "United States", "By Pulpit - Gainesway Farm, KY", "Gainesway Farm", "", "3x Leading NA Sire & Belmont Sire", 0, "Gainesway Farm (KY)"),
+      sire("McKinzie", "United States", "By Street Sense - Gainesway Farm, KY", "Gainesway Farm", "", "7x G1 Winner", 0, "Gainesway Farm (KY)"),
+      sire("Karakontie (JPN)", "United States", "By Bernstein - Gainesway Farm, KY", "Gainesway Farm", "", "Breeders' Cup Mile & Poule d'Essai Winner", 0, "Gainesway Farm (KY)"),
+      sire("Cairo Prince", "United States", "By Pioneerof the Nile - Airdrie Stud, KY", "Airdrie Stud", "", "G2 Holy Bull & Nashua Winner", 0, "Airdrie Stud (KY)"),
+      sire("Complexity", "United States", "By Maclean's Music - Airdrie Stud, KY", "Airdrie Stud", "", "G1 Champagne Stakes Winner", 0, "Airdrie Stud (KY)"),
+      sire("Upstart", "United States", "By Flatter - Airdrie Stud, KY", "Airdrie Stud", "", "G1 Holy Bull & Graded Sire", 0, "Airdrie Stud (KY)"),
+      sire("Dialed In", "United States", "By Mineshaft - Darby Dan Farm, KY", "Darby Dan Farm", "", "G1 Florida Derby Winner", 0, "Darby Dan Farm (KY)"),
+      sire("Medaglia d'Oro", "United States", "By El Prado (IRE) - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "", "G1 Sire of Classic & Graded Winners", 0, "Jonabell Farm (KY)"),
+      sire("Street Sense", "United States", "By Street Cry (IRE) - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "", "Kentucky Derby & BC Juvenile Winner", 0, "Jonabell Farm (KY)"),
+      sire("Essential Quality", "United States", "By Tapit - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "", "Champion 2YO, Belmont & Travers Winner", 0, "Jonabell Farm (KY)"),
+      sire("Cody's Wish", "United States", "By Curlin - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "", "Horse of the Year & 2x BC Dirt Mile Winner", 0, "Jonabell Farm (KY)"),
+      sire("Frosted", "United States", "By Tapit - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "", "3x G1 Winner (Met Mile, Whitney)", 0, "Jonabell Farm (KY)"),
+      sire("Hard Spun", "United States", "By Danzig - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "", "G1 King's Bishop Winner & Proven Sire", 0, "Jonabell Farm (KY)"),
       sire("Kantharos", "United States", "By Lion Heart - Ocala Stud, FL", "Ocala Stud", "$8,500 ('27 Ocala Stud)", "$6.1M+ earnings (reported)", 6100000, "$6,100,000+"),
-      sire("Awesome Slew", "United States", "By Awesome Again - Ocala Stud, FL", "Ocala Stud", "$4,000 ('27 Ocala Stud)", "G1 Smarty Jones Winner", 0, "Ocala Stud Roster (FL)"),
-      sire("Win Win Win", "United States", "By Hat Trick (JPN) - Ocala Stud, FL", "Ocala Stud", "$5,000 ('27 Ocala Stud)", "G1 Forego Stakes Winner", 0, "Ocala Stud Roster (FL)"),
+      sire("Awesome Slew", "United States", "By Awesome Again - Ocala Stud, FL", "Ocala Stud", "$4,000 ('27 Ocala Stud)", "G1 Smarty Jones Winner", 0, "Ocala Stud (FL)"),
+      sire("Win Win Win", "United States", "By Hat Trick (JPN) - Ocala Stud, FL", "Ocala Stud", "$5,000 ('27 Ocala Stud)", "G1 Forego Stakes Winner", 0, "Ocala Stud (FL)"),
       sire("Bucchero", "United States", "By Kantharos - Ocala Stud, FL", "Ocala Stud", "$20,000 ('27)", "2x G2 Woodford Stakes Winner", 0, "$20,000 Fee (FL)"),
-      sire("Colonel Liam", "United States", "By Liam's Map - Ocala Stud, FL", "Ocala Stud", "", "2x G1 Pegasus World Cup Turf Winner", 0, "Ocala Stud Roster (FL)"),
-      sire("Girvin", "United States", "By Tale of Ekati - Ocala Stud, FL", "Ocala Stud", "", "G1 Haskell Invitational Winner", 0, "Ocala Stud Roster (FL)"),
-      sire("Khozan", "United States", "By Distorted Humor - Journeyman Stud, FL", "Journeyman Stud", "", "Proven Florida Sire", 0, "Journeyman Roster (FL)"),
-      sire("Uncaptured", "United States", "By Lion Heart - Ocala Stud, FL", "Ocala Stud", "", "Canadian Champion 2YO Colt", 0, "Ocala Stud Roster (FL)"),
-      sire("Gormley", "United States", "By Malibu Moon - Pleasant Acres Stallions, FL", "Pleasant Acres Stallions", "", "G1 Santa Anita Derby Winner", 0, "Pleasant Acres Roster (FL)"),
-      sire("Ransom the Moon", "United States", "By Malibu Moon - Pleasant Acres Stallions, FL", "Pleasant Acres Stallions", "", "2x G1 Bing Crosby Winner", 0, "Pleasant Acres Roster (FL)"),
-      sire("Valiant Minister", "United States", "By Into Mischief - Pleasant Acres Stallions, FL", "Pleasant Acres Stallions", "", "Florida Stallion Station Roster", 0, "Pleasant Acres Roster (FL)"),
-      sire("First Dude", "United States", "By Stephen Got Even - Journeyman Stud, FL", "Journeyman Stud", "", "G1 Hollywood Gold Cup Winner", 0, "Journeyman Roster (FL)"),
-      sire("Sandman", "United States", "By Tapit - Rockridge Stud, NY", "Rockridge Stud", "$10,000 ('27 Rockridge Stud)", "G1 Arkansas Derby Winner", 0, "New York Roster (NY)"),
-      sire("Simplification", "United States", "By Not This Time - Rockridge Stud, NY", "Rockridge Stud", "$5,000 ('27 Rockridge Stud)", "G2 Fountain of Youth Winner", 0, "New York Roster (NY)"),
-      sire("Honest Mischief", "United States", "By Into Mischief - Waldorf Farm, NY", "Waldorf Farm", "$6,500 ('27 NY Roster)", "Leading NY Sire Line", 0, "New York Roster (NY)"),
-      sire("Central Banker", "United States", "By Speightstown - McMahon of Saratoga Thoroughbreds, NY", "McMahon of Saratoga Thoroughbreds", "", "G2 Churchill Downs Stakes Winner", 0, "New York Roster (NY)"),
-      sire("Americanrevolution", "United States", "By Constitution - Rockridge Stud, NY", "Rockridge Stud", "", "G1 Cigar Mile Handicap Winner", 0, "New York Roster (NY)"),
-      sire("Big Brown", "United States", "By Boundary - Rockridge Stud, NY", "Rockridge Stud", "", "Kentucky Derby & Preakness Winner", 0, "New York Roster (NY)"),
-      sire("Solomini", "United States", "By Curlin - Rockridge Stud, NY", "Rockridge Stud", "", "Multiple Graded Stakes Winner", 0, "New York Roster (NY)"),
-      sire("Freud", "United States", "By Storm Cat - Sequel Stallions New York, NY", "Sequel Stallions New York", "", "Leading NY Sire of Sires", 0, "New York Roster (NY)"),
-      sire("Bustin Stones", "United States", "By City Zip - Sequel Stallions New York, NY", "Sequel Stallions New York", "", "G1 Carter Handicap Winner", 0, "New York Roster (NY)"),
-      sire("Redesdale", "United States", "By Speightstown - McMahon of Saratoga Thoroughbreds, NY", "McMahon of Saratoga Thoroughbreds", "", "New York Stallion Roster", 0, "New York Roster (NY)"),
-      sire("Big Blue Kitten", "United States", "By Kitten's Joy - Irish Hill & Dutchess Views Stallions, NY", "Irish Hill & Dutchess Views Stallions", "", "Grass Champion & 4x G1 Winner", 0, "New York Roster (NY)"),
-      sire("E Dubai", "United States", "By Mr. Prospector - Questroyal North, NY", "Questroyal North", "", "G2 Dwyer & Suburban Winner", 0, "New York Roster (NY)"),
-      sire("Om", "United States", "By Munnings - Legacy Ranch, CA", "Legacy Ranch", "$5,000 ('27 Legacy Ranch)", "Leading California Sire", 0, "California Roster (CA)"),
-      sire("Forbidden Kingdom", "United States", "By American Pharoah - Legacy Ranch, CA", "Legacy Ranch", "$5,000 ('27 Legacy Ranch)", "G2 San Felipe Stakes Winner", 0, "California Roster (CA)"),
-      sire("Brickyard Ride", "United States", "By Clubhouse Ride - Rancho San Miguel, CA", "Rancho San Miguel", "$4,000 ('27 Rancho San Miguel)", "G2 San Carlos Stakes Winner", 0, "California Roster (CA)"),
-      sire("Collected", "United States", "By City Zip - Rancho San Miguel, CA", "Rancho San Miguel", "", "G1 Pacific Classic Winner", 0, "California Roster (CA)"),
-      sire("Grazen", "United States", "By Benchmark - Tommy Town Thoroughbreds, CA", "Tommy Town Thoroughbreds", "", "Proven California Turf & Dirt Sire", 0, "California Roster (CA)"),
-      sire("Acclamation", "United States", "By Unusual Heat - Legacy Ranch, CA", "Legacy Ranch", "", "2x Horse of the Year & 4x G1 Winner", 0, "California Roster (CA)"),
-      sire("Smiling Tiger", "United States", "By Hold That Tiger - Legacy Ranch, CA", "Legacy Ranch", "", "3x G1 Sprint Winner", 0, "California Roster (CA)"),
-      sire("Clubhouse Ride", "United States", "By Candy Ride (ARG) - Harris Farms, CA", "Harris Farms", "", "G1 Santa Anita Handicap Winner", 0, "California Roster (CA)"),
-      sire("Curlin to Mischief", "United States", "By Into Mischief - Harris Farms, CA", "Harris Farms", "", "California Breeding Roster", 0, "California Roster (CA)"),
-      sire("Straight Fire", "United States", "By Dominus - Rancho San Miguel, CA", "Rancho San Miguel", "", "California Stallion Roster", 0, "California Roster (CA)"),
+      sire("Colonel Liam", "United States", "By Liam's Map - Ocala Stud, FL", "Ocala Stud", "", "2x G1 Pegasus World Cup Turf Winner", 0, "Ocala Stud (FL)"),
+      sire("Girvin", "United States", "By Tale of Ekati - Ocala Stud, FL", "Ocala Stud", "", "G1 Haskell Invitational Winner", 0, "Ocala Stud (FL)"),
+      sire("Khozan", "United States", "By Distorted Humor - Journeyman Stud, FL", "Journeyman Stud", "", "Proven Florida Sire", 0, "Journeyman Stud (FL)"),
+      sire("Uncaptured", "United States", "By Lion Heart - Ocala Stud, FL", "Ocala Stud", "", "Canadian Champion 2YO Colt", 0, "Ocala Stud (FL)"),
+      sire("Gormley", "United States", "By Malibu Moon - Pleasant Acres Stallions, FL", "Pleasant Acres Stallions", "", "G1 Santa Anita Derby Winner", 0, "Pleasant Acres Stallions (FL)"),
+      sire("Ransom the Moon", "United States", "By Malibu Moon - Pleasant Acres Stallions, FL", "Pleasant Acres Stallions", "", "2x G1 Bing Crosby Winner", 0, "Pleasant Acres Stallions (FL)"),
+      sire("Valiant Minister", "United States", "By Into Mischief - Pleasant Acres Stallions, FL", "Pleasant Acres Stallions", "", "Florida Stallion Station", 0, "Pleasant Acres Stallions (FL)"),
+      sire("First Dude", "United States", "By Stephen Got Even - Journeyman Stud, FL", "Journeyman Stud", "", "G1 Hollywood Gold Cup Winner", 0, "Journeyman Stud (FL)"),
+      sire("Sandman", "United States", "By Tapit - Rockridge Stud, NY", "Rockridge Stud", "$10,000 ('27 Rockridge Stud)", "G1 Arkansas Derby Winner", 0, "Rockridge Stud (NY)"),
+      sire("Simplification", "United States", "By Not This Time - Rockridge Stud, NY", "Rockridge Stud", "$5,000 ('27 Rockridge Stud)", "G2 Fountain of Youth Winner", 0, "Rockridge Stud (NY)"),
+      sire("Honest Mischief", "United States", "By Into Mischief - Waldorf Farm, NY", "Waldorf Farm", "$6,500 ('27 NY)", "Leading NY Sire Line", 0, "Waldorf Farm (NY)"),
+      sire("Central Banker", "United States", "By Speightstown - McMahon of Saratoga Thoroughbreds, NY", "McMahon of Saratoga Thoroughbreds", "", "G2 Churchill Downs Stakes Winner", 0, "McMahon of Saratoga (NY)"),
+      sire("Americanrevolution", "United States", "By Constitution - Rockridge Stud, NY", "Rockridge Stud", "", "G1 Cigar Mile Handicap Winner", 0, "Rockridge Stud (NY)"),
+      sire("Big Brown", "United States", "By Boundary - Rockridge Stud, NY", "Rockridge Stud", "", "Kentucky Derby & Preakness Winner", 0, "Rockridge Stud (NY)"),
+      sire("Solomini", "United States", "By Curlin - Rockridge Stud, NY", "Rockridge Stud", "", "Multiple Graded Stakes Winner", 0, "Rockridge Stud (NY)"),
+      sire("Freud", "United States", "By Storm Cat - Sequel Stallions New York, NY", "Sequel Stallions New York", "", "Leading NY Sire of Sires", 0, "Sequel Stallions NY (NY)"),
+      sire("Bustin Stones", "United States", "By City Zip - Sequel Stallions New York, NY", "Sequel Stallions New York", "", "G1 Carter Handicap Winner", 0, "Sequel Stallions NY (NY)"),
+      sire("Redesdale", "United States", "By Speightstown - McMahon of Saratoga Thoroughbreds, NY", "McMahon of Saratoga Thoroughbreds", "", "New York Stallion", 0, "McMahon of Saratoga (NY)"),
+      sire("Big Blue Kitten", "United States", "By Kitten's Joy - Irish Hill & Dutchess Views Stallions, NY", "Irish Hill & Dutchess Views Stallions", "", "Grass Champion & 4x G1 Winner", 0, "Irish Hill & Dutchess Views (NY)"),
+      sire("E Dubai", "United States", "By Mr. Prospector - Questroyal North, NY", "Questroyal North", "", "G2 Dwyer & Suburban Winner", 0, "Questroyal North (NY)"),
+      sire("Om", "United States", "By Munnings - Legacy Ranch, CA", "Legacy Ranch", "$5,000 ('27 Legacy Ranch)", "Leading California Sire", 0, "Legacy Ranch (CA)"),
+      sire("Forbidden Kingdom", "United States", "By American Pharoah - Legacy Ranch, CA", "Legacy Ranch", "$5,000 ('27 Legacy Ranch)", "G2 San Felipe Stakes Winner", 0, "Legacy Ranch (CA)"),
+      sire("Brickyard Ride", "United States", "By Clubhouse Ride - Rancho San Miguel, CA", "Rancho San Miguel", "$4,000 ('27 Rancho San Miguel)", "G2 San Carlos Stakes Winner", 0, "Rancho San Miguel (CA)"),
+      sire("Collected", "United States", "By City Zip - Rancho San Miguel, CA", "Rancho San Miguel", "", "G1 Pacific Classic Winner", 0, "Rancho San Miguel (CA)"),
+      sire("Grazen", "United States", "By Benchmark - Tommy Town Thoroughbreds, CA", "Tommy Town Thoroughbreds", "", "Proven California Turf & Dirt Sire", 0, "Tommy Town Thoroughbreds (CA)"),
+      sire("Acclamation", "United States", "By Unusual Heat - Legacy Ranch, CA", "Legacy Ranch", "", "2x Horse of the Year & 4x G1 Winner", 0, "Legacy Ranch (CA)"),
+      sire("Smiling Tiger", "United States", "By Hold That Tiger - Legacy Ranch, CA", "Legacy Ranch", "", "3x G1 Sprint Winner", 0, "Legacy Ranch (CA)"),
+      sire("Clubhouse Ride", "United States", "By Candy Ride (ARG) - Harris Farms, CA", "Harris Farms", "", "G1 Santa Anita Handicap Winner", 0, "Harris Farms (CA)"),
+      sire("Curlin to Mischief", "United States", "By Into Mischief - Harris Farms, CA", "Harris Farms", "", "California Breeding Stud", 0, "Harris Farms (CA)"),
+      sire("Straight Fire", "United States", "By Dominus - Rancho San Miguel, CA", "Rancho San Miguel", "", "California Stallion", 0, "Rancho San Miguel (CA)"),
       sire("No Nay Never", "Ireland", "By Scat Daddy - Coolmore Ireland, IRE", "Coolmore Ireland", "EUR 120,000 ('27 Coolmore)", "Coolmore Sprint & Classic Sire", 0, "EUR 120,000 Fee"),
       sire("Starspangledbanner", "Ireland", "By Choisir - Castlehyde Stud (Coolmore), IRE", "Castlehyde Stud (Coolmore)", "EUR 75,000 ('27 Coolmore)", "Coolmore G1 Sire", 0, "EUR 75,000 Fee"),
       sire("Camelot", "Ireland", "By Montjeu - Coolmore Ireland, IRE", "Coolmore Ireland", "EUR 60,000 ('27 Coolmore)", "Classic & Group Sire", 0, "EUR 60,000 Fee"),
       sire("City Of Troy", "Ireland", "By Justify - Coolmore Ireland, IRE", "Coolmore Ireland", "EUR 60,000 ('27 Coolmore)", "Epsom Derby Champion", 0, "EUR 60,000 Fee"),
-      sire("Delacroix", "Ireland", "By Dubawi - Coolmore Ireland, IRE", "Coolmore Ireland", "EUR 37,500 ('27 Coolmore)", "Coolmore 2027 Roster", 0, "EUR 37,500 Fee"),
+      sire("Delacroix", "Ireland", "By Dubawi - Coolmore Ireland, IRE", "Coolmore Ireland", "EUR 37,500 ('27 Coolmore)", "Coolmore 2027 Stallion", 0, "EUR 37,500 Fee"),
       sire("Camille Pissarro", "Ireland", "By Wootton Bassett - Coolmore Ireland, IRE", "Coolmore Ireland", "EUR 27,500 ('27 Coolmore)", "Classic Winner at Stud", 0, "EUR 27,500 Fee"),
       sire("Auguste Rodin", "Ireland", "By Deep Impact - Coolmore Ireland, IRE", "Coolmore Ireland", "EUR 25,000 ('27 Coolmore)", "Multiple G1 Champion", 0, "EUR 25,000 Fee"),
-      sire("Gstaad", "Ireland", "By Starspangledbanner - Coolmore Ireland, IRE", "Coolmore Ireland", "EUR 25,000 ('27 Coolmore)", "Coolmore 2027 Roster", 0, "EUR 25,000 Fee"),
-      sire("Constitution River", "Ireland", "By Wootton Bassett - Coolmore Ireland, IRE", "Coolmore Ireland", "EUR 25,000 ('27 Coolmore)", "Coolmore 2027 Roster", 0, "EUR 25,000 Fee"),
-      sire("Henri Matisse", "Ireland", "By Wootton Bassett - Castlehyde Stud (Coolmore), IRE", "Castlehyde Stud (Coolmore)", "EUR 17,500 ('27 Coolmore)", "Coolmore 2027 Roster", 0, "EUR 17,500 Fee"),
+      sire("Gstaad", "Ireland", "By Starspangledbanner - Coolmore Ireland, IRE", "Coolmore Ireland", "EUR 25,000 ('27 Coolmore)", "Coolmore 2027 Stallion", 0, "EUR 25,000 Fee"),
+      sire("Constitution River", "Ireland", "By Wootton Bassett - Coolmore Ireland, IRE", "Coolmore Ireland", "EUR 25,000 ('27 Coolmore)", "Coolmore 2027 Stallion", 0, "EUR 25,000 Fee"),
+      sire("Henri Matisse", "Ireland", "By Wootton Bassett - Castlehyde Stud (Coolmore), IRE", "Castlehyde Stud (Coolmore)", "EUR 17,500 ('27 Coolmore)", "Coolmore 2027 Stallion", 0, "EUR 17,500 Fee"),
       sire("Paddington", "Ireland", "By Siyouni - Coolmore Ireland, IRE", "Coolmore Ireland", "EUR 15,000 ('27 Coolmore)", "Multiple G1 Winner", 0, "EUR 15,000 Fee"),
       sire("Gleneagles", "Ireland", "By Galileo - Castlehyde Stud (Coolmore), IRE", "Castlehyde Stud (Coolmore)", "EUR 15,000 ('27 Coolmore)", "2,000 Guineas Winner", 0, "EUR 15,000 Fee"),
       sire("Wootton Bassett", "Ireland", "By Iffraaj - Coolmore Ireland, IRE", "Coolmore Ireland", "", "Champion Sire & Classic Producer", 0, "Coolmore Ireland (IRE)"),
@@ -941,31 +940,31 @@
       sire("Dubawi", "England", "By Dubai Millennium - Dalham Hall Stud (Godolphin / Darley), GB", "Dalham Hall Stud (Godolphin / Darley)", "GBP 350,000 ('27)", "Godolphin / Darley Flagship Sire", 0, "GBP 350,000 Fee", true),
       sire("Kingman (GB)", "England", "By Invincible Spirit - Banstead Manor Stud (Juddmonte), GB", "Banstead Manor Stud (Juddmonte)", "GBP 125,000 ('27 Juddmonte)", "Juddmonte G1 Sire", 0, "GBP 125,000 Fee"),
       sire("Too Darn Hot (GB)", "England", "By Dubawi - Dalham Hall Stud (Godolphin / Darley), GB", "Dalham Hall Stud (Godolphin / Darley)", "GBP 75,000 ('27)", "Godolphin / Darley Champion 2YO & 3YO Sire", 0, "GBP 75,000 Fee"),
-      sire("Bow Echo", "England", "By Dubawi - Dalham Hall Stud (Godolphin / Darley), GB", "Dalham Hall Stud (Godolphin / Darley)", "GBP 65,000 ('27)", "Dalham Hall Roster", 0, "GBP 65,000 Fee"),
+      sire("Bow Echo", "England", "By Dubawi - Dalham Hall Stud (Godolphin / Darley), GB", "Dalham Hall Stud (Godolphin / Darley)", "GBP 65,000 ('27)", "Dalham Hall Stud", 0, "GBP 65,000 Fee"),
       sire("Baaeed", "England", "By Sea The Stars - Beech House Stud (Shadwell), GB", "Beech House Stud (Shadwell)", "GBP 55,000 ('27 Shadwell)", "Shadwell 6x G1 Champion", 0, "GBP 55,000 Fee"),
       sire("Study of Man", "England", "By Deep Impact - Lanwades Stud, GB", "Lanwades Stud", "GBP 35,000 ('27 Lanwades)", "Prix du Jockey Club Winner", 0, "GBP 35,000 Fee"),
       sire("Field Of Gold", "England", "By Kingman - Banstead Manor Stud (Juddmonte), GB", "Banstead Manor Stud (Juddmonte)", "GBP 20,000 SLF ('27 Juddmonte)", "Irish 2,000 Guineas & Solario Winner", 0, "GBP 20,000 Fee"),
       sire("Chaldean", "England", "By Frankel - Banstead Manor Stud (Juddmonte), GB", "Banstead Manor Stud (Juddmonte)", "GBP 20,000 SLF ('27 Juddmonte)", "2,000 Guineas & Dewhurst Winner", 0, "GBP 20,000 Fee"),
       sire("Diego Velazquez", "England", "By Frankel - The National Stud, GB", "The National Stud", "GBP 17,500 ('27 National Stud)", "G1 Prix Jacques le Marois Winner", 0, "GBP 17,500 Fee"),
-      sire("Bated Breath", "England", "By Dansili - Banstead Manor Stud (Juddmonte), GB", "Banstead Manor Stud (Juddmonte)", "GBP 5,000 ('27 Juddmonte)", "Juddmonte Roster", 0, "GBP 5,000 Fee"),
+      sire("Bated Breath", "England", "By Dansili - Banstead Manor Stud (Juddmonte), GB", "Banstead Manor Stud (Juddmonte)", "GBP 5,000 ('27 Juddmonte)", "Banstead Manor Stud", 0, "GBP 5,000 Fee"),
       sire("Havana Grey", "England", "By Havana Gold - Whitsbury Manor Stud, GB", "Whitsbury Manor Stud", "", "G1 Flying Five Winner & Leading Sprint Sire", 0, "Whitsbury Manor (GB)"),
       sire("Showcasing", "England", "By Oasis Dream - Whitsbury Manor Stud, GB", "Whitsbury Manor Stud", "", "G2 Gimcrack Winner & Proven Sire", 0, "Whitsbury Manor (GB)"),
       sire("Pinatubo", "England", "By Shamardal - Dalham Hall Stud (Godolphin / Darley), GB", "Dalham Hall Stud (Godolphin / Darley)", "", "Champion 2YO & G1 Dewhurst Winner", 0, "Dalham Hall (GB)"),
       sire("Space Blues", "England", "By Dubawi - Dalham Hall Stud (Godolphin / Darley), GB", "Dalham Hall Stud (Godolphin / Darley)", "", "3x G1 Winner (Breeders' Cup Mile)", 0, "Dalham Hall (GB)"),
       sire("Tapiture", "Canada", "By Tapit - Highfield Stock Farm, AB", "Highfield Stock Farm", "$6,000 CDN LFSN ('27)", "$50M+ Career Progeny Earnings", 0, "$6,000 CDN (2027)"),
-      sire("Collusion Illusion", "Canada", "By Into Mischief - Ballycroy Bloodstock, ON", "Ballycroy Bloodstock", "", "G1 Bing Crosby Winner", 0, "Ontario Roster (ON)"),
-      sire("Tamarkuz", "Canada", "By Speightstown - Ballycroy Bloodstock, ON", "Ballycroy Bloodstock", "", "G1 Breeders' Cup Dirt Mile Winner", 0, "Ontario Roster (ON)"),
-      sire("Gamble's Exchange", "Canada", "By Exchange Rate - Ballycroy Bloodstock, ON", "Ballycroy Bloodstock", "", "Ontario Stakes Winner", 0, "Ontario Roster (ON)"),
-      sire("Sergei Prokofiev", "Canada", "By Scat Daddy - Ballycroy Bloodstock, ON", "Ballycroy Bloodstock", "", "Leading Ontario Sire", 0, "Ontario Roster (ON)"),
-      sire("Avie's Flatter", "Canada", "By Flatter - Colebrook Farms Stallion Station, ON", "Colebrook Farms Stallion Station", "", "Canadian Champion 2YO Colt", 0, "Ontario Roster (ON)"),
-      sire("Frac Daddy", "Canada", "By Scat Daddy - Colebrook Farms Stallion Station, ON", "Colebrook Farms Stallion Station", "", "G2 National Museum of Racing Hall of Fame Winner", 0, "Ontario Roster (ON)"),
-      sire("Perfect Speighty", "Canada", "By Speightstown - Colebrook Farms Stallion Station, ON", "Colebrook Farms Stallion Station", "", "Ontario Stallion Station Roster", 0, "Ontario Roster (ON)"),
-      sire("Mucho Macho Man", "Canada", "By Macho Uno - Adena Springs North, ON", "Adena Springs North", "", "Breeders' Cup Classic Winner", 0, "Ontario Roster (ON)"),
-      sire("Weyburn", "Canada", "By Pioneerof the Nile - Adena Springs North, ON", "Adena Springs North", "", "G2 Gotham Stakes Winner", 0, "Ontario Roster (ON)"),
-      sire("Point of Entry", "Canada", "By Dynaformer - Adena Springs North, ON", "Adena Springs North", "", "Multiple G1 Turf Winner", 0, "Ontario Roster (ON)"),
-      sire("Shaman Ghost", "Canada", "By Ghostzapper - Adena Springs North, ON", "Adena Springs North", "", "Canadian Champion 3YO Colt", 0, "Ontario Roster (ON)"),
-      sire("Silent Name (JPN)", "Canada", "By Sunday Silence - Adena Springs North, ON", "Adena Springs North", "", "Ontario Breeding Roster", 0, "Ontario Roster (ON)"),
-      sire("Harlocap", "Canada", "By Capote - T. C. Westmeath Stud Farm, ON", "T. C. Westmeath Stud Farm", "", "Ontario Breeding Roster", 0, "Ontario Roster (ON)"),
+      sire("Collusion Illusion", "Canada", "By Into Mischief - Ballycroy Bloodstock, ON", "Ballycroy Bloodstock", "", "G1 Bing Crosby Winner", 0, "Ballycroy Bloodstock (ON)"),
+      sire("Tamarkuz", "Canada", "By Speightstown - Ballycroy Bloodstock, ON", "Ballycroy Bloodstock", "", "G1 Breeders' Cup Dirt Mile Winner", 0, "Ballycroy Bloodstock (ON)"),
+      sire("Gamble's Exchange", "Canada", "By Exchange Rate - Ballycroy Bloodstock, ON", "Ballycroy Bloodstock", "", "Ontario Stakes Winner", 0, "Ballycroy Bloodstock (ON)"),
+      sire("Sergei Prokofiev", "Canada", "By Scat Daddy - Ballycroy Bloodstock, ON", "Ballycroy Bloodstock", "", "Leading Ontario Sire", 0, "Ballycroy Bloodstock (ON)"),
+      sire("Avie's Flatter", "Canada", "By Flatter - Colebrook Farms Stallion Station, ON", "Colebrook Farms Stallion Station", "", "Canadian Champion 2YO Colt", 0, "Colebrook Farms (ON)"),
+      sire("Frac Daddy", "Canada", "By Scat Daddy - Colebrook Farms Stallion Station, ON", "Colebrook Farms Stallion Station", "", "G2 National Museum of Racing Hall of Fame Winner", 0, "Colebrook Farms (ON)"),
+      sire("Perfect Speighty", "Canada", "By Speightstown - Colebrook Farms Stallion Station, ON", "Colebrook Farms Stallion Station", "", "Colebrook Stallion Station", 0, "Colebrook Farms (ON)"),
+      sire("Mucho Macho Man", "Canada", "By Macho Uno - Adena Springs North, ON", "Adena Springs North", "", "Breeders' Cup Classic Winner", 0, "Adena Springs North (ON)"),
+      sire("Weyburn", "Canada", "By Pioneerof the Nile - Adena Springs North, ON", "Adena Springs North", "", "G2 Gotham Stakes Winner", 0, "Adena Springs North (ON)"),
+      sire("Point of Entry", "Canada", "By Dynaformer - Adena Springs North, ON", "Adena Springs North", "", "Multiple G1 Turf Winner", 0, "Adena Springs North (ON)"),
+      sire("Shaman Ghost", "Canada", "By Ghostzapper - Adena Springs North, ON", "Adena Springs North", "", "Canadian Champion 3YO Colt", 0, "Adena Springs North (ON)"),
+      sire("Silent Name (JPN)", "Canada", "By Sunday Silence - Adena Springs North, ON", "Adena Springs North", "", "Adena Springs North (ON)", 0, "Adena Springs North (ON)"),
+      sire("Harlocap", "Canada", "By Capote - T. C. Westmeath Stud Farm, ON", "T. C. Westmeath Stud Farm", "", "T. C. Westmeath Stud Farm (ON)", 0, "T. C. Westmeath (ON)"),
       sire("Dubawi (UAE / Global Line)", "United Arab Emirates", "By Dubai Millennium - Godolphin & UAE Breeding Hub, UAE", "Godolphin & UAE Breeding Hub", "", "Global Godolphin / Darley Sire Line", 0, "UAE Hub (UAE)"),
       sire("Too Darn Hot (UAE / Global Line)", "United Arab Emirates", "By Dubawi - Godolphin & UAE Breeding Hub, UAE", "Godolphin & UAE Breeding Hub", "", "Global Godolphin / Darley Sire Line", 0, "UAE Hub (UAE)"),
       sire("Night of Thunder (UAE / Global Line)", "United Arab Emirates", "By Dubawi - Godolphin & UAE Breeding Hub, UAE", "Godolphin & UAE Breeding Hub", "", "Global Godolphin / Darley Sire Line", 0, "UAE Hub (UAE)"),
@@ -982,126 +981,126 @@
     });
 
     const rawFarms = [
-      makeFarm("Spendthrift Farm", "Lexington, KY, United States", "United States", "Commercial & Classic Sires (Multi-Sire Roster)", ["Into Mischief", "Authentic", "Bolt d'Oro", "Cyberknife", "Goldencents", "Jackie's Warrior", "Omaha Beach", "Ted Noffey", "Vino Rosso", "Yaupon"], true),
-      makeFarm("Taylor Made Farm / Stallions", "Nicholasville, KY, United States", "United States", "Stallions, Sales & Breeding (Multi-Sire Roster)", ["Not This Time", "Instagrand", "Maclean's Music", "Midnight Lute", "Vekoma", "Fierceness", "Maxfield", "Tiz the Law", "California Chrome", "Mshawish"]),
-      makeFarm("Three Chimneys Farm", "Midway, KY, United States", "United States", "Stallion Roster & Bloodstock", ["Gun Runner", "Gun Pilot", "Newgate", "Ottinho", "Funtastic", "Sharp Azteca", "Will Take Charge"]),
-      makeFarm("Ashford Stud (Coolmore)", "Versailles, KY, United States", "United States", "Coolmore North American Stallion Roster", ["Practical Joke", "Justify", "Munnings", "American Pharoah", "Uncle Mo", "Forte", "Golden Pal", "Mendelssohn", "Nysos", "Journalism", "Paladin", "Sierra Leone"], true),
+      makeFarm("Spendthrift Farm", "Lexington, KY, United States", "United States", "Commercial & Classic Sires", ["Into Mischief", "Authentic", "Bolt d'Oro", "Cyberknife", "Goldencents", "Jackie's Warrior", "Omaha Beach", "Ted Noffey", "Vino Rosso", "Yaupon"], true),
+      makeFarm("Taylor Made Farm / Stallions", "Nicholasville, KY, United States", "United States", "Stallions, Sales & Breeding", ["Not This Time", "Instagrand", "Maclean's Music", "Midnight Lute", "Vekoma", "Fierceness", "Maxfield", "Tiz the Law", "California Chrome", "Mshawish"]),
+      makeFarm("Three Chimneys Farm", "Midway, KY, United States", "United States", "Stallions & Bloodstock", ["Gun Runner", "Gun Pilot", "Newgate", "Ottinho", "Funtastic", "Sharp Azteca", "Will Take Charge"]),
+      makeFarm("Ashford Stud (Coolmore)", "Versailles, KY, United States", "United States", "Coolmore North American Sires", ["Practical Joke", "Justify", "Munnings", "American Pharoah", "Uncle Mo", "Forte", "Golden Pal", "Mendelssohn", "Nysos", "Journalism", "Paladin", "Sierra Leone"], true),
       makeFarm("WinStar Farm", "Versailles, KY, United States", "United States", "Stallions & Racing Operation", ["Constitution", "Audible", "Improbable", "Jack Christopher", "Speightstown", "Tappan Street", "Global Campaign", "Yoshida (JPN)"]),
       makeFarm("Hill 'n' Dale Farms", "Lexington, KY, United States", "United States", "Stallions & Broodmare Band", ["Curlin", "Army Mule", "Candy Ride (ARG)", "Good Magic", "Maximus Mischief", "Country Grammer", "Exaggerator"]),
-      makeFarm("Hill 'n' Dale at Xalapa", "Paris, KY, United States", "United States", "Kentucky Stallion & Breeding Division", ["Brant", "Curlin (Roster)", "Good Magic (Roster)", "Maximus Mischief (Roster)"]),
+      makeFarm("Hill 'n' Dale at Xalapa", "Paris, KY, United States", "United States", "Kentucky Stallion & Breeding", ["Brant", "Curlin", "Good Magic", "Maximus Mischief"]),
       makeFarm("Lane's End Farm", "Versailles, KY, United States", "United States", "Stallions, Breeding & Sales", ["Liam's Map", "Quality Road", "Flightline", "City of Light", "Code of Honor", "Connect", "Game Winner", "Hit Show", "Englishman", "Twirling Candy"]),
       makeFarm("Claiborne Farm", "Paris, KY, United States", "United States", "Historic Stallion & Breeding Farm", ["Annapolis", "Magnitude", "War of Will", "Blame", "First Samurai", "Lea", "Mastery", "Runhappy"]),
       makeFarm("Gainesway Farm", "Lexington, KY, United States", "United States", "Stallions & Breeding", ["Tapit", "White Abarrio", "McKinzie", "Karakontie (JPN)", "Afleet Alex", "Mount Nelson (GB)", "Raging Bull (FR)", "Tapwrit"]),
       makeFarm("Airdrie Stud", "Midway, KY, United States", "United States", "Stallions & Breeding", ["Cairo Prince", "Complexity", "Upstart", "Creative Cause", "Divisidero", "Flatter", "Honor Code"]),
-      makeFarm("Darby Dan Farm", "Lexington, KY, United States", "United States", "Stallions & Breeding", ["Dialed In", "Shancelot", "Tapizar", "Mineshaft (Roster)", "Fireball"]),
-      makeFarm("Jonabell Farm (Godolphin / Darley)", "Lexington, KY, United States", "United States", "Godolphin / Darley Kentucky Stallion Farm", ["Nyquist", "Sovereignty", "Knightsbridge", "Medaglia d'Oro", "Street Sense", "Essential Quality", "Cody's Wish", "Frosted", "Hard Spun"], true),
-      makeFarm("Mill Ridge Farm", "Lexington, KY, United States", "United States", "Breeding & Consignment", ["Mill Ridge Kentucky Breeding & Sales Roster", "Tapit (Roster)"]),
-      makeFarm("Crestwood Farm", "Lexington, KY, United States", "United States", "Boarding, Sales & Breeding", ["Crestwood Kentucky Boarding & Sales Roster", "Midnight Lute (Roster)"]),
-      makeFarm("Dixiana Farm", "Lexington, KY, United States", "United States", "Historic Breeding & Racing Operation", ["Dixiana Kentucky Broodmare & Racing Roster", "War Front (Sire Line)"]),
-      makeFarm("Pin Oak Stud", "Versailles, KY, United States", "United States", "Kentucky Breeding & Racing", ["Pin Oak Kentucky Breeding Roster", "Constitution (Roster)"]),
-      makeFarm("Margaux Farm", "Versailles, KY, United States", "United States", "Boarding, Breaking & Sales Prep", ["Margaux Kentucky Boarding & Sales Roster", "Gun Runner (Roster)"]),
-      makeFarm("Stonestreet Thoroughbred Holdings", "Lexington, KY, United States", "United States", "Kentucky Breeding & Racing", ["Stonestreet Kentucky Breeding Roster", "Curlin (Roster)"]),
-      makeFarm("Bluewater Sales & Boarding", "Lexington, KY, United States", "United States", "Bloodstock Sales & Boarding", ["Bluewater Kentucky Boarding & Consignment Roster"]),
-      makeFarm("Cary Bloodstock", "Lexington, KY, United States", "United States", "Bloodstock Agency & Boarding", ["Cary Bloodstock Kentucky Roster"]),
-      makeFarm("Eaton Sales & Boarding", "Lexington, KY, United States", "United States", "Sales Consignment & Boarding", ["Eaton Kentucky Consignment & Boarding Roster"]),
-      makeFarm("Four Star Sales", "Lexington, KY, United States", "United States", "Thoroughbred Sales & Boarding", ["Four Star Kentucky Sales & Boarding Roster"]),
-      makeFarm("Hunter Valley Farm", "Lexington, KY, United States", "United States", "Boarding, Breaking & Sales", ["Hunter Valley Kentucky Boarding & Sales Roster"]),
-      makeFarm("Paramount Sales", "Lexington, KY, United States", "United States", "Sales Agency & Boarding", ["Paramount Kentucky Sales & Boarding Roster"]),
-      makeFarm("Sequel Stallions Kentucky", "Lexington, KY, United States", "United States", "Kentucky Breeding & Sales", ["Sequel Kentucky Breeding & Boarding Roster"]),
-      makeFarm("Summer Wind Farm", "Georgetown, KY, United States", "United States", "Kentucky Breeding & Racing", ["Summer Wind Kentucky Breeding Roster"]),
-      makeFarm("Winstar Training Center", "Versailles, KY, United States", "United States", "Young Horse Conditioning & Training", ["WinStar Conditioning & Training Roster", "Constitution (Roster)"]),
+      makeFarm("Darby Dan Farm", "Lexington, KY, United States", "United States", "Stallions & Breeding", ["Dialed In", "Shancelot", "Tapizar", "Mineshaft", "Fireball"]),
+      makeFarm("Jonabell Farm (Godolphin / Darley)", "Lexington, KY, United States", "United States", "Godolphin / Darley Kentucky Sires", ["Nyquist", "Sovereignty", "Knightsbridge", "Medaglia d'Oro", "Street Sense", "Essential Quality", "Cody's Wish", "Frosted", "Hard Spun"], true),
+      makeFarm("Mill Ridge Farm", "Lexington, KY, United States", "United States", "Breeding & Consignment", ["Mill Ridge Kentucky Breeding & Sales", "Tapit"]),
+      makeFarm("Crestwood Farm", "Lexington, KY, United States", "United States", "Boarding, Sales & Breeding", ["Crestwood Kentucky Boarding & Sales", "Midnight Lute"]),
+      makeFarm("Dixiana Farm", "Lexington, KY, United States", "United States", "Historic Breeding & Racing Operation", ["Dixiana Kentucky Broodmare & Racing", "War Front"]),
+      makeFarm("Pin Oak Stud", "Versailles, KY, United States", "United States", "Kentucky Breeding & Racing", ["Pin Oak Kentucky Breeding", "Constitution"]),
+      makeFarm("Margaux Farm", "Versailles, KY, United States", "United States", "Boarding, Breaking & Sales Prep", ["Margaux Kentucky Boarding & Sales", "Gun Runner"]),
+      makeFarm("Stonestreet Thoroughbred Holdings", "Lexington, KY, United States", "United States", "Kentucky Breeding & Racing", ["Stonestreet Kentucky Breeding", "Curlin"]),
+      makeFarm("Bluewater Sales & Boarding", "Lexington, KY, United States", "United States", "Bloodstock Sales & Boarding", ["Bluewater Kentucky Boarding & Consignment"]),
+      makeFarm("Cary Bloodstock", "Lexington, KY, United States", "United States", "Bloodstock Agency & Boarding", ["Cary Bloodstock Kentucky"]),
+      makeFarm("Eaton Sales & Boarding", "Lexington, KY, United States", "United States", "Sales Consignment & Boarding", ["Eaton Kentucky Consignment & Boarding"]),
+      makeFarm("Four Star Sales", "Lexington, KY, United States", "United States", "Thoroughbred Sales & Boarding", ["Four Star Kentucky Sales & Boarding"]),
+      makeFarm("Hunter Valley Farm", "Lexington, KY, United States", "United States", "Boarding, Breaking & Sales", ["Hunter Valley Kentucky Boarding & Sales"]),
+      makeFarm("Paramount Sales", "Lexington, KY, United States", "United States", "Sales Agency & Boarding", ["Paramount Kentucky Sales & Boarding"]),
+      makeFarm("Sequel Stallions Kentucky", "Lexington, KY, United States", "United States", "Kentucky Breeding & Sales", ["Sequel Kentucky Breeding & Boarding"]),
+      makeFarm("Summer Wind Farm", "Georgetown, KY, United States", "United States", "Kentucky Breeding & Racing", ["Summer Wind Kentucky Breeding"]),
+      makeFarm("Winstar Training Center", "Versailles, KY, United States", "United States", "Young Horse Conditioning & Training", ["WinStar Conditioning & Training", "Constitution"]),
       makeFarm("Ocala Stud", "Ocala, FL, United States", "United States", "Florida Stallions, Training & Sales", ["Kantharos", "Awesome Slew", "Win Win Win", "Bucchero", "Colonel Liam", "Girvin", "Uncaptured", "Adios Charlie", "High Cotton", "Neolithic"]),
       makeFarm("Journeyman Stud", "Ocala, FL, United States", "United States", "Florida Stallions & Breeding", ["Khozan", "First Dude", "Chitu", "He's Had Enough", "Jess's Dream", "St Patrick's Day"]),
       makeFarm("Pleasant Acres Stallions", "Morriston, FL, United States", "United States", "Florida Stallion Station & Boarding", ["Gormley", "Ransom the Moon", "Valiant Minister", "Amira's Prince (IRE)", "Curlin's Honor", "Double Medal", "Force the Pass", "Long On Value", "Noble Bird"]),
-      makeFarm("Bridlewood Farm", "Ocala, FL, United States", "United States", "Breeding, Foaling & Sales Prep", ["Bridlewood Florida Breeding & Foaling Roster", "Kantharos (Roster)"]),
-      makeFarm("Hidden Brook Farm (Florida)", "Williston, FL, United States", "United States", "Breaking, Training & Consignment", ["Hidden Brook Florida Training & Consignment Roster"]),
-      makeFarm("AbraCadabra Farms", "Ocala, FL, United States", "United States", "Florida Breeding, Training & Sales", ["AbraCadabra Florida Breeding & Training Roster"]),
-      makeFarm("Hartley / De Renzo Thoroughbreds", "Ocala, FL, United States", "United States", "Florida 2YO Sales & Training", ["Hartley / De Renzo Florida 2YO Roster"]),
-      makeFarm("Wavertree Stables", "Ocala, FL, United States", "United States", "Florida 2YO Breaking & Sales Prep", ["Wavertree Florida 2YO Sales Prep Roster"]),
-      makeFarm("De Meric Stables", "Ocala, FL, United States", "United States", "Florida 2YO Training & Consignment", ["De Meric Florida 2YO Consignment Roster"]),
-      makeFarm("Eddie Woods Stables", "Ocala, FL, United States", "United States", "Florida Breaking & 2YO Training", ["Eddie Woods Florida Breaking & Training Roster"]),
-      makeFarm("Niall Brennan Stables", "Ocala, FL, United States", "United States", "Florida Breaking, Training & Sales", ["Niall Brennan Florida Sales & Training Roster"]),
-      makeFarm("Silver Oaks Farm", "Ocala, FL, United States", "United States", "Florida Breeding & Boarding", ["Silver Oaks Florida Breeding & Boarding Roster"]),
-      makeFarm("Woodford Thoroughbreds (Florida)", "Reddick, FL, United States", "United States", "Florida Breeding, Training & Sales", ["Woodford Florida Breeding & Training Roster"]),
-      makeFarm("Just For Fun Stable", "Ocala, FL, United States", "United States", "Florida Racing & Breeding", ["Just For Fun Florida Stable Roster"]),
-      makeFarm("Arindel Farm", "Ocala, FL, United States", "United States", "Florida Breeding & Racing", ["Arindel Florida Breeding Roster"]),
+      makeFarm("Bridlewood Farm", "Ocala, FL, United States", "United States", "Breeding, Foaling & Sales Prep", ["Bridlewood Florida Breeding & Foaling", "Kantharos"]),
+      makeFarm("Hidden Brook Farm (Florida)", "Williston, FL, United States", "United States", "Breaking, Training & Consignment", ["Hidden Brook Florida Training & Consignment"]),
+      makeFarm("AbraCadabra Farms", "Ocala, FL, United States", "United States", "Florida Breeding, Training & Sales", ["AbraCadabra Florida Breeding & Training"]),
+      makeFarm("Hartley / De Renzo Thoroughbreds", "Ocala, FL, United States", "United States", "Florida 2YO Sales & Training", ["Hartley / De Renzo Florida 2YO"]),
+      makeFarm("Wavertree Stables", "Ocala, FL, United States", "United States", "Florida 2YO Breaking & Sales Prep", ["Wavertree Florida 2YO Sales Prep"]),
+      makeFarm("De Meric Stables", "Ocala, FL, United States", "United States", "Florida 2YO Training & Consignment", ["De Meric Florida 2YO Consignment"]),
+      makeFarm("Eddie Woods Stables", "Ocala, FL, United States", "United States", "Florida Breaking & 2YO Training", ["Eddie Woods Florida Breaking & Training"]),
+      makeFarm("Niall Brennan Stables", "Ocala, FL, United States", "United States", "Florida Breaking, Training & Sales", ["Niall Brennan Florida Sales & Training"]),
+      makeFarm("Silver Oaks Farm", "Ocala, FL, United States", "United States", "Florida Breeding & Boarding", ["Silver Oaks Florida Breeding & Boarding"]),
+      makeFarm("Woodford Thoroughbreds (Florida)", "Reddick, FL, United States", "United States", "Florida Breeding, Training & Sales", ["Woodford Florida Breeding & Training"]),
+      makeFarm("Just For Fun Stable", "Ocala, FL, United States", "United States", "Florida Racing & Breeding", ["Just For Fun Florida Stable"]),
+      makeFarm("Arindel Farm", "Ocala, FL, United States", "United States", "Florida Breeding & Racing", ["Arindel Florida Breeding"]),
       makeFarm("Rockridge Stud", "Hudson, NY, United States", "United States", "New York Stallions & Breeding", ["Sandman", "Simplification", "Americanrevolution", "Big Brown", "Solomini", "Bourbon Courage", "Disco Partner", "D'funnyfunny"]),
       makeFarm("Sequel Stallions New York", "Hudson, NY, United States", "United States", "New York Stallions, Sales & Boarding", ["Freud", "Bustin Stones", "Dads Caps", "Mission Impazible", "Soaring Empire"]),
       makeFarm("Waldorf Farm", "North Chatham, NY, United States", "United States", "New York Stallions & Boarding", ["Honest Mischief", "Bellamy Road", "Desert Party", "Frost Giant"]),
       makeFarm("McMahon of Saratoga Thoroughbreds", "Saratoga Springs, NY, United States", "United States", "New York Stallions & Breeding", ["Central Banker", "Redesdale", "A Shin Forward (JPN)", "Boys At Tosconova", "Destin", "Honorable Dillon", "Lone Star Special", "Teuflesberg", "Zivo"]),
       makeFarm("Irish Hill & Dutchess Views Stallions", "Stillwater, NY, United States", "United States", "New York Stallions & Breeding", ["Big Blue Kitten", "Bank Heist", "Frank Conversation", "Noble's Promise", "Silver Max"]),
       makeFarm("Questroyal North", "Stillwater, NY, United States", "United States", "New York Stallions & Breeding", ["E Dubai", "Court Vision", "Finestity", "Hold Me Back", "King for a Day", "Mutakddim"]),
-      makeFarm("Dutchess Views Farm", "Pine Plains, NY, United States", "United States", "New York Breeding & Boarding", ["Dutchess Views New York Breeding & Boarding Roster"]),
-      makeFarm("Keane Stud", "Amenia, NY, United States", "United States", "New York Breeding & Boarding", ["Keane Stud New York Broodmare & Boarding Roster"]),
-      makeFarm("Hidden Lake Farm", "Stillwater, NY, United States", "United States", "New York Stallions & Breeding", ["Courageous Cat", "E Dubai (Roster)", "Teuflesberg (Roster)"]),
-      makeFarm("Song Hill Thoroughbreds", "Hudson, NY, United States", "United States", "New York Breeding & Boarding", ["Song Hill New York Breeding Roster"]),
-      makeFarm("Vinery New York", "Hudson, NY, United States", "United States", "New York Breeding & Boarding", ["Vinery New York Breeding & Boarding Roster"]),
-      makeFarm("Pinebourne Farm", "Fort Edward, NY, United States", "United States", "New York Boarding & Breeding", ["Pinebourne New York Boarding Roster"]),
-      makeFarm("Highland Thoroughbreds", "Hudson Valley, NY, United States", "United States", "New York Breeding & Boarding", ["Highland New York Breeding Roster"]),
-      makeFarm("Saratoga Glen Farm", "Saratoga Springs, NY, United States", "United States", "New York Boarding & Foaling", ["Saratoga Glen New York Foaling & Boarding Roster"]),
+      makeFarm("Dutchess Views Farm", "Pine Plains, NY, United States", "United States", "New York Breeding & Boarding", ["Dutchess Views New York Breeding & Boarding"]),
+      makeFarm("Keane Stud", "Amenia, NY, United States", "United States", "New York Breeding & Boarding", ["Keane Stud New York Broodmare & Boarding"]),
+      makeFarm("Hidden Lake Farm", "Stillwater, NY, United States", "United States", "New York Stallions & Breeding", ["Courageous Cat", "E Dubai", "Teuflesberg"]),
+      makeFarm("Song Hill Thoroughbreds", "Hudson, NY, United States", "United States", "New York Breeding & Boarding", ["Song Hill New York Breeding"]),
+      makeFarm("Vinery New York", "Hudson, NY, United States", "United States", "New York Breeding & Boarding", ["Vinery New York Breeding & Boarding"]),
+      makeFarm("Pinebourne Farm", "Fort Edward, NY, United States", "United States", "New York Boarding & Breeding", ["Pinebourne New York Boarding"]),
+      makeFarm("Highland Thoroughbreds", "Hudson Valley, NY, United States", "United States", "New York Breeding & Boarding", ["Highland New York Breeding"]),
+      makeFarm("Saratoga Glen Farm", "Saratoga Springs, NY, United States", "United States", "New York Boarding & Foaling", ["Saratoga Glen New York Foaling & Boarding"]),
       makeFarm("Legacy Ranch", "Clements, CA, United States", "United States", "California Stallions, Training & Foaling", ["Om", "Forbidden Kingdom", "Acclamation", "Smiling Tiger", "Boisterous", "Carramba", "Danzing Candy", "Mr. Big", "Stay Thirsty", "Square Eddie", "Slew's Tiznow", "Vronsky"]),
       makeFarm("Harris Farms", "Coalinga, CA, United States", "United States", "California Stallions, Breeding & Racing", ["Clubhouse Ride", "Curlin to Mischief", "Desert Code", "Idiot Proof", "Lucky Pulpit", "Minister Eric", "Prospect Park", "Special Rate"]),
       makeFarm("Rancho San Miguel", "San Miguel, CA, United States", "United States", "California Stallions & Boarding", ["Brickyard Ride", "Collected", "Straight Fire", "Cibrian", "Conquest Fappiano", "Eddington", "Govenor Charlie", "Ministers Wild Cat", "Richard's Kid", "Rousing Sermon"]),
       makeFarm("Tommy Town Thoroughbreds", "Santa Ynez, CA, United States", "United States", "California Breeding & Racing", ["Grazen", "Bold Chieftain", "Cyclotron", "Gig Harbor", "Jeranimo", "Misremembered", "Paddy O'Prado", "Papa Clem", "Sky Mesa"]),
       makeFarm("Barton Thoroughbreds", "Santa Ynez, CA, United States", "United States", "California Stallions & Sales Prep", ["Allied Air Raid", "Benchmark", "Bertrando", "Cee's Tizzy", "Coordinated", "Heat Shield", "Ruler's Court"]),
       makeFarm("Lovacres Ranch", "Warner Springs, CA, United States", "United States", "California Stallions & Breeding", ["Bronco Jim", "California Flag", "Dr. Camp", "Ennis", "Lakerville", "Mojave Moon", "Tizbud", "Trojan Nation", "Wilburn"]),
-      makeFarm("Ocean Breeze Ranch", "Santa Ynez, CA, United States", "United States", "California Breeding & Boarding", ["Ocean Breeze California Breeding & Boarding Roster"]),
-      makeFarm("Milky Way Farm", "Temecula, CA, United States", "United States", "California Breeding & Boarding", ["Milky Way California Breeding & Boarding Roster"]),
-      makeFarm("Hanson's River Ranch", "Clements, CA, United States", "United States", "California Breeding & Boarding", ["Hanson's River Ranch California Roster"]),
-      makeFarm("BG Thoroughbred Farm", "California, CA, United States", "United States", "California Breeding & Boarding", ["BG Thoroughbred California Roster"]),
-      makeFarm("Victory Rose Thoroughbreds", "Vacaville, CA, United States", "United States", "California Breeding & Stallions", ["Victory Rose California Breeding & Foaling Roster"]),
-      makeFarm("Old English Rancho", "Sanger, CA, United States", "United States", "California Breeding & Racing", ["Old English Rancho California Breeding Roster"]),
-      makeFarm("Red Baron's Barn & Rancho Temescal", "Corona, CA, United States", "United States", "California Racing & Breeding", ["Rancho Temescal California Racing & Breeding Roster"]),
-      makeFarm("Liberty Road Stables", "Santa Ynez, CA, United States", "United States", "California Training & Boarding", ["Liberty Road California Training & Boarding Roster"]),
-      makeFarm("Eaton Sales West", "Santa Ynez, CA, United States", "United States", "California Bloodstock Sales & Boarding", ["Eaton West California Bloodstock Roster"]),
-      makeFarm("Coolmore Ireland", "Fethard, Co. Tipperary, Ireland", "Ireland", "Classic & Group Stallion Roster (Multi-Sire Roster)", ["No Nay Never", "Camelot", "City Of Troy", "Delacroix", "Camille Pissarro", "Auguste Rodin", "Gstaad", "Constitution River", "Paddington", "Wootton Bassett", "Australia", "Churchill", "Calyx", "Saxon Warrior", "Ten Sovereigns"], true),
+      makeFarm("Ocean Breeze Ranch", "Santa Ynez, CA, United States", "United States", "California Breeding & Boarding", ["Ocean Breeze California Breeding & Boarding"]),
+      makeFarm("Milky Way Farm", "Temecula, CA, United States", "United States", "California Breeding & Boarding", ["Milky Way California Breeding & Boarding"]),
+      makeFarm("Hanson's River Ranch", "Clements, CA, United States", "United States", "California Breeding & Boarding", ["Hanson's River Ranch California"]),
+      makeFarm("BG Thoroughbred Farm", "California, CA, United States", "United States", "California Breeding & Boarding", ["BG Thoroughbred California"]),
+      makeFarm("Victory Rose Thoroughbreds", "Vacaville, CA, United States", "United States", "California Breeding & Stallions", ["Victory Rose California Breeding & Foaling"]),
+      makeFarm("Old English Rancho", "Sanger, CA, United States", "United States", "California Breeding & Racing", ["Old English Rancho California Breeding"]),
+      makeFarm("Red Baron's Barn & Rancho Temescal", "Corona, CA, United States", "United States", "California Racing & Breeding", ["Rancho Temescal California Racing & Breeding"]),
+      makeFarm("Liberty Road Stables", "Santa Ynez, CA, United States", "United States", "California Training & Boarding", ["Liberty Road California Training & Boarding"]),
+      makeFarm("Eaton Sales West", "Santa Ynez, CA, United States", "United States", "California Bloodstock Sales & Boarding", ["Eaton West California Bloodstock"]),
+      makeFarm("Coolmore Ireland", "Fethard, Co. Tipperary, Ireland", "Ireland", "Classic & Group Sires", ["No Nay Never", "Camelot", "City Of Troy", "Delacroix", "Camille Pissarro", "Auguste Rodin", "Gstaad", "Constitution River", "Paddington", "Wootton Bassett", "Australia", "Churchill", "Calyx", "Saxon Warrior", "Ten Sovereigns"], true),
       makeFarm("Castlehyde Stud (Coolmore)", "Fermoy, Co. Cork, Ireland", "Ireland", "Coolmore Stallion & Breeding Hub", ["Starspangledbanner", "Henri Matisse", "Gleneagles", "Air Force Blue", "Fastnet Rock", "Imperial Monarch", "Order of Australia", "Power", "St Mark's Basilica"]),
-      makeFarm("Kildangan Stud (Godolphin / Darley)", "Kildare, Ireland", "Ireland", "Godolphin / Darley Irish Stallion Hub", ["Night of Thunder (IRE)", "Blue Point", "Ghaiyyath", "Teofilo", "Belardo", "Clodovil", "Dawn Approach", "Earthlight", "Exceed And Excel", "Farhh", "Harry Angel", "New Approach", "Profitable", "Ribchester"], true),
+      makeFarm("Kildangan Stud (Godolphin / Darley)", "Kildare, Ireland", "Ireland", "Godolphin / Darley Irish Sires", ["Night of Thunder (IRE)", "Blue Point", "Ghaiyyath", "Teofilo", "Belardo", "Clodovil", "Dawn Approach", "Earthlight", "Exceed And Excel", "Farhh", "Harry Angel", "New Approach", "Profitable", "Ribchester"], true),
       makeFarm("Gilltown Stud (Aga Khan Studs)", "Kilcullen, Co. Kildare, Ireland", "Ireland", "Public Stud & Pre-Training", ["Sea The Stars", "Zarak", "Awtaad", "Born To Sea", "Harzand", "Sinndar", "Tamayuz"]),
       makeFarm("Ballylinch Stud", "Thomastown, Co. Kilkenny, Ireland", "Ireland", "Stallions, Foaling & Sales", ["Lope de Vega (IRE)", "New Bay", "Crystal Ocean", "Dream Ahead", "Fascinating Rock", "Make Believe", "Prince of Lir", "Waldgeist"]),
-      makeFarm("Yeomanstown Stud", "Naas, Co. Kildare, Ireland", "Ireland", "Commercial & Sprint Sires", ["Dark Angel", "Yeomanstown Irish Stallion Roster"]),
+      makeFarm("Yeomanstown Stud", "Naas, Co. Kildare, Ireland", "Ireland", "Commercial & Sprint Sires", ["Dark Angel", "Yeomanstown Irish Stallions"]),
       makeFarm("Tally Ho Stud", "Mullingar, Co. Westmeath, Ireland", "Ireland", "Commercial & Sprint Sires", ["Mehmas", "Cotai Glory", "Elzaam", "Epaulette", "Gregorian", "Kessaar", "Moohaajim", "Morpheus", "Sir Prancealot"]),
       makeFarm("Irish National Stud", "Tully, Co. Kildare, Ireland", "Ireland", "Stallions, Breeding & Heritage", ["Aclaim", "Decorated Knight", "Dragon Pulse", "Free Eagle", "Invincible Army", "Phoenix of Spain", "Vadamos"]),
-      makeFarm("Castlemartin Stud", "Kilcullen, Co. Kildare, Ireland", "Ireland", "Irish Breeding & Broodmare Operation", ["Castlemartin Irish Broodmare & Breeding Roster"]),
-      makeFarm("Derrinstown Stud", "Maynooth, Co. Kildare, Ireland", "Ireland", "Stallions & Breeding", ["Bahamian Bounty", "Haatef", "Derrinstown Irish Breeding Roster"]),
-      makeFarm("Moyglare Stud Farm", "Maynooth, Co. Kildare, Ireland", "Ireland", "Historic Irish Breeding Operation", ["Moyglare Irish Broodmare & Breeding Roster"]),
-      makeFarm("Baroda Stud", "Newbridge, Co. Kildare, Ireland", "Ireland", "Irish Sales Consignment & Boarding", ["Baroda Stud Ireland Consignment & Boarding Roster"]),
-      makeFarm("Brownstown Stud", "The Curragh, Co. Kildare, Ireland", "Ireland", "Irish Breeding & Boarding", ["Brownstown Stud Ireland Breeding Roster"]),
-      makeFarm("Croom House Stud", "Croom, Co. Limerick, Ireland", "Ireland", "Irish Breeding & Sales Prep", ["Croom House Stud Ireland Sales & Boarding Roster"]),
-      makeFarm("Dalham Hall Stud (Godolphin / Darley)", "Newmarket, England", "England", "Godolphin / Darley Newmarket Stallion Roster", ["Dubawi", "Too Darn Hot (GB)", "Bow Echo", "Pinatubo", "Space Blues", "Almanzor", "Cable Bay", "Cracksman", "Muhaarar", "Roaring Lion", "Territories", "Zoustar"], true),
+      makeFarm("Castlemartin Stud", "Kilcullen, Co. Kildare, Ireland", "Ireland", "Irish Breeding & Broodmare Operation", ["Castlemartin Irish Broodmare & Breeding"]),
+      makeFarm("Derrinstown Stud", "Maynooth, Co. Kildare, Ireland", "Ireland", "Stallions & Breeding", ["Bahamian Bounty", "Haatef", "Derrinstown Irish Breeding"]),
+      makeFarm("Moyglare Stud Farm", "Maynooth, Co. Kildare, Ireland", "Ireland", "Historic Irish Breeding Operation", ["Moyglare Irish Broodmare & Breeding"]),
+      makeFarm("Baroda Stud", "Newbridge, Co. Kildare, Ireland", "Ireland", "Irish Sales Consignment & Boarding", ["Baroda Stud Ireland Consignment & Boarding"]),
+      makeFarm("Brownstown Stud", "The Curragh, Co. Kildare, Ireland", "Ireland", "Irish Breeding & Boarding", ["Brownstown Stud Ireland Breeding"]),
+      makeFarm("Croom House Stud", "Croom, Co. Limerick, Ireland", "Ireland", "Irish Breeding & Sales Prep", ["Croom House Stud Ireland Sales & Boarding"]),
+      makeFarm("Dalham Hall Stud (Godolphin / Darley)", "Newmarket, England", "England", "Godolphin / Darley Newmarket Sires", ["Dubawi", "Too Darn Hot (GB)", "Bow Echo", "Pinatubo", "Space Blues", "Almanzor", "Cable Bay", "Cracksman", "Muhaarar", "Roaring Lion", "Territories", "Zoustar"], true),
       makeFarm("Banstead Manor Stud (Juddmonte)", "Cheveley / Newmarket, England", "England", "Juddmonte Stallion & Breeding Hub", ["Frankel (GB)", "Kingman (GB)", "Field Of Gold", "Chaldean", "Bated Breath", "Expert Eye", "Oasis Dream", "Time Test"]),
-      makeFarm("Juddmonte Farms", "Newmarket, England", "England", "Global Breeding & Racing", ["Frankel (GB)", "Kingman (GB)", "Bated Breath", "Juddmonte Newmarket Breeding Roster"]),
-      makeFarm("Beech House Stud (Shadwell)", "Newmarket, England", "England", "Shadwell Stallion Roster", ["Baaeed", "Eqtidaar", "Haaqib", "Mohaather", "Mukhadram", "Rakan", "Tasleet"]),
+      makeFarm("Juddmonte Farms", "Newmarket, England", "England", "Global Breeding & Racing", ["Frankel (GB)", "Kingman (GB)", "Bated Breath", "Juddmonte Newmarket Breeding"]),
+      makeFarm("Beech House Stud (Shadwell)", "Newmarket, England", "England", "Shadwell Stallions", ["Baaeed", "Eqtidaar", "Haaqib", "Mohaather", "Mukhadram", "Rakan", "Tasleet"]),
       makeFarm("The National Stud", "Newmarket, England", "England", "Stallions, Breeding & Education", ["Diego Velazquez", "Adaay", "Due Diligence", "Garswood", "Norseman", "Pearl Secret", "Swiss Spirit"]),
       makeFarm("Lanwades Stud", "Newmarket, England", "England", "Stallions & Breeding", ["Study of Man", "Captain Gerrard", "Lawman", "Monsieur Chevalier", "Sir Percy", "Sixties Icon"]),
-      makeFarm("Whitsbury Manor Stud", "Fordingbridge, Hampshire, England", "England", "Commercial & Sprint Sires", ["Havana Grey", "Showcasing", "Kyllachy", "Whitsbury Manor Sprint Roster"]),
+      makeFarm("Whitsbury Manor Stud", "Fordingbridge, Hampshire, England", "England", "Commercial & Sprint Sires", ["Havana Grey", "Showcasing", "Kyllachy", "Whitsbury Manor Sprint Sires"]),
       makeFarm("Tweenhills Stud", "Gloucestershire, England", "England", "Stallions & Breeding", ["Blue Bresil", "Dink", "Kamsin", "Pether's Moon", "Rocket Man", "Schiaschi", "Walk In The Park"]),
       makeFarm("Bearstone Stud", "Market Drayton, Shropshire, England", "England", "Stallions & Breeding", ["Black Sam Bellamy", "Brazen Beau", "Fountain of Youth", "Geordieland", "Kayf Tara", "Passionate", "Telecaster"]),
-      makeFarm("Newsells Park Stud", "Royston, Hertfordshire, England", "England", "Breeding & Sales", ["Equiano", "Nathaniel", "Newsells Park Breeding & Sales Roster"]),
-      makeFarm("Overbury Stud", "Tewkesbury, Gloucestershire, England", "England", "Stallions & Breeding", ["Ardad", "Cannock Chase", "Celtic Swing", "Cityscape", "Overbury Stud Roster"]),
+      makeFarm("Newsells Park Stud", "Royston, Hertfordshire, England", "England", "Breeding & Sales", ["Equiano", "Nathaniel", "Newsells Park Breeding & Sales"]),
+      makeFarm("Overbury Stud", "Tewkesbury, Gloucestershire, England", "England", "Stallions & Breeding", ["Ardad", "Cannock Chase", "Celtic Swing", "Cityscape", "Overbury Stud Sires"]),
       makeFarm("Chapel Stud", "Lincolnshire, England", "England", "Stallions & Breeding", ["Charm Spirit", "Helmet", "Medicean", "Poet's Voice", "Sepoy"]),
-      makeFarm("Batsford Stud", "Moreton-in-Marsh, Gloucestershire, England", "England", "English Breeding & Boarding", ["Batsford Stud Gloucestershire Breeding Roster"]),
-      makeFarm("Hascombe & Valiant Studs", "Great Missenden, Buckinghamshire, England", "England", "English Breeding & Racing", ["Hascombe & Valiant Breeding Roster"]),
-      makeFarm("Kildangan / Dalham Newmarket Office", "Newmarket, England", "England", "Bloodstock & Nomination Operations", ["Godolphin / Darley UK Nomination & Bloodstock Roster"]),
-      makeFarm("Cheveley Park Stud", "Newmarket, England", "England", "Historic English Breeding & Racing", ["Cheveley Park Stud Newmarket Roster", "Pivotal (Sire Line)"]),
+      makeFarm("Batsford Stud", "Moreton-in-Marsh, Gloucestershire, England", "England", "English Breeding & Boarding", ["Batsford Stud Gloucestershire Breeding"]),
+      makeFarm("Hascombe & Valiant Studs", "Great Missenden, Buckinghamshire, England", "England", "English Breeding & Racing", ["Hascombe & Valiant Breeding"]),
+      makeFarm("Kildangan / Dalham Newmarket Office", "Newmarket, England", "England", "Bloodstock & Nomination Operations", ["Godolphin / Darley UK Nomination & Bloodstock"]),
+      makeFarm("Cheveley Park Stud", "Newmarket, England", "England", "Historic English Breeding & Racing", ["Cheveley Park Stud Newmarket", "Pivotal"]),
       makeFarm("Highfield Stock Farm", "Alberta, Canada", "Canada", "Alberta Stallions, Breeding & Training", ["Tapiture", "Astrology", "Bakken", "Big Bad Bob", "Cape Canaveral", "Carpe Diem", "Exhi", "Force de la Nature", "Giant Gizmo", "Harbor the Gold", "Kerwyn", "Liaison", "Magician", "Point Given", "Roi Charmant", "Rosberg", "Society's Chairman", "Sungold", "Teide", "Underwood", "Wando"]),
       makeFarm("Ballycroy Bloodstock", "Loretto, ON, Canada", "Canada", "Ontario Stallions & Bloodstock", ["Collusion Illusion", "Tamarkuz", "Gamble's Exchange", "Sergei Prokofiev", "Ami's Flatter", "Amis Gizmo", "Aurelius Maximus", "Danish Dynaformer", "Eyjur", "Reload", "Signature Red", "Singing Saint", "Souper Speedy", "Tethra"]),
       makeFarm("Colebrook Farms Stallion Station", "Uxbridge, ON, Canada", "Canada", "Ontario Stallion Station", ["Avie's Flatter", "Frac Daddy", "Perfect Speighty", "Big Screen", "Executiveprivilege", "Golden Years", "Hiding in Plain Sight", "Kinshasa no Kiseki", "Le Grand Senateur", "Marchfield", "Micromanage", "Old Forester", "Philanthropist", "Ruler On Ice", "Title Contender", "We Miss Artie", "Where's the Ring"]),
       makeFarm("Adena Springs North", "Aurora, ON, Canada", "Canada", "Ontario Breeding & Stallions", ["Mucho Macho Man", "Weyburn", "Point of Entry", "Shaman Ghost", "Silent Name (JPN)", "Awesome Again", "Bwana Charlie", "Eye of the Leopard", "Ghostzapper", "Milwaukee Brew", "North Light (IRE)", "Pool Play", "Quaker Ridge", "Red Giant", "Wilko"]),
-      makeFarm("T. C. Westmeath Stud Farm", "Mulmur, ON, Canada", "Canada", "Ontario Breeding & Stallions", ["Harlocap", "T. C. Westmeath Ontario Breeding Roster"]),
-      makeFarm("Tara Horse Farm", "Niagara-on-the-Lake, ON, Canada", "Canada", "Ontario Breeding & Stallions", ["Tara Horse Farm Ontario Breeding Roster"]),
-      makeFarm("Spring Farm", "Ontario, Canada", "Canada", "Ontario Thoroughbred Breeding", ["Spring Farm Ontario Breeding & Foaling Roster"]),
-      makeFarm("Shannondoe Farm", "Caledon, ON, Canada", "Canada", "Ontario Thoroughbred Breeding", ["Shannondoe Farm Ontario Breeding & Foaling Roster"]),
-      makeFarm("WorkWize Stables", "Acme, AB, Canada", "Canada", "Alberta Thoroughbred Breeding & Stables", ["WorkWize Stables Alberta Breeding Roster"]),
-      makeFarm("Emerald Acres", "Aldergrove, BC, Canada", "Canada", "British Columbia Thoroughbreds", ["Emerald Acres British Columbia Breeding Roster"]),
-      makeFarm("Mapleton Thoroughbred Farm", "Mapleton, ON, Canada", "Canada", "Ontario Breeding & Boarding", ["Mapleton Thoroughbred Ontario Boarding Roster"]),
-      makeFarm("Paradox Farm", "Orangeville, ON, Canada", "Canada", "Ontario Breeding & Sales Prep", ["Paradox Farm Ontario Breeding & Sales Roster"]),
-      makeFarm("Hillsbrook Nurseries", "British Columbia, Canada", "Canada", "British Columbia Breeding & Sales", ["Hillsbrook Nurseries British Columbia Roster"]),
-      makeFarm("Canvasback Farms", "British Columbia, Canada", "Canada", "British Columbia Breeding & Boarding", ["Canvasback Farms British Columbia Breeding Roster"]),
+      makeFarm("T. C. Westmeath Stud Farm", "Mulmur, ON, Canada", "Canada", "Ontario Breeding & Stallions", ["Harlocap", "T. C. Westmeath Ontario Breeding"]),
+      makeFarm("Tara Horse Farm", "Niagara-on-the-Lake, ON, Canada", "Canada", "Ontario Breeding & Stallions", ["Tara Horse Farm Ontario Breeding"]),
+      makeFarm("Spring Farm", "Ontario, Canada", "Canada", "Ontario Thoroughbred Breeding", ["Spring Farm Ontario Breeding & Foaling"]),
+      makeFarm("Shannondoe Farm", "Caledon, ON, Canada", "Canada", "Ontario Thoroughbred Breeding", ["Shannondoe Farm Ontario Breeding & Foaling"]),
+      makeFarm("WorkWize Stables", "Acme, AB, Canada", "Canada", "Alberta Thoroughbred Breeding & Stables", ["WorkWize Stables Alberta Breeding"]),
+      makeFarm("Emerald Acres", "Aldergrove, BC, Canada", "Canada", "British Columbia Thoroughbreds", ["Emerald Acres British Columbia Breeding"]),
+      makeFarm("Mapleton Thoroughbred Farm", "Mapleton, ON, Canada", "Canada", "Ontario Breeding & Boarding", ["Mapleton Thoroughbred Ontario Boarding"]),
+      makeFarm("Paradox Farm", "Orangeville, ON, Canada", "Canada", "Ontario Breeding & Sales Prep", ["Paradox Farm Ontario Breeding & Sales"]),
+      makeFarm("Hillsbrook Nurseries", "British Columbia, Canada", "Canada", "British Columbia Breeding & Sales", ["Hillsbrook Nurseries British Columbia"]),
+      makeFarm("Canvasback Farms", "British Columbia, Canada", "Canada", "British Columbia Breeding & Boarding", ["Canvasback Farms British Columbia Breeding"]),
       makeFarm("Godolphin & UAE Breeding Hub", "Dubai / UAE, United Arab Emirates", "United Arab Emirates", "Godolphin & UAE Breeding / Bloodstock Operations", ["Dubawi (UAE / Global Line)", "Too Darn Hot (UAE / Global Line)", "Night of Thunder (UAE / Global Line)", "Blue Point (UAE / Global Line)", "Shamardal (UAE / Global Line)"]),
-      makeFarm("Al Adiya Stud", "Dubai, United Arab Emirates", "United Arab Emirates", "UAE Thoroughbred Breeding & Racing", ["Al Adiya Stud UAE Breeding Roster"]),
-      makeFarm("Shadwell Dubai / Emirates Hub", "Dubai, United Arab Emirates", "United Arab Emirates", "UAE Bloodstock & Breeding Operations", ["Shadwell Emirates Breeding & Bloodstock Roster"]),
-      makeFarm("Jebel Ali & Zabeel Breeding Hub", "Dubai, United Arab Emirates", "United Arab Emirates", "UAE Thoroughbred Racing & Breeding", ["Zabeel & Jebel Ali UAE Bloodstock Roster"])
+      makeFarm("Al Adiya Stud", "Dubai, United Arab Emirates", "United Arab Emirates", "UAE Thoroughbred Breeding & Racing", ["Al Adiya Stud UAE Breeding"]),
+      makeFarm("Shadwell Dubai / Emirates Hub", "Dubai, United Arab Emirates", "United Arab Emirates", "UAE Bloodstock & Breeding Operations", ["Shadwell Emirates Breeding & Bloodstock"]),
+      makeFarm("Jebel Ali & Zabeel Breeding Hub", "Dubai, United Arab Emirates", "United Arab Emirates", "UAE Thoroughbred Racing & Breeding", ["Zabeel & Jebel Ali UAE Bloodstock"])
     ];
 
     const seenFarmKeys = new Set();
@@ -1231,7 +1230,7 @@
       const rosterEl = document.getElementById("modalRoster");
       rosterEl.innerHTML = standing.length
         ? `<strong>Standing Stallions (${standing.length}):</strong> ${escapeHtml(standing.join(", "))}`
-        : `<strong>Standing Stallions:</strong> Roster inquiries welcome.`;
+        : `<strong>Standing Stallions:</strong> Inquiries welcome.`;
       rosterEl.style.display = "block";
       document.getElementById("modalDetail").textContent = `Primary Focus: ${f.focus} | Country: ${f.region}`;
       document.getElementById("modalInquireBtn").onclick = () => {
@@ -1268,7 +1267,7 @@
         strip.innerHTML = `
           <span class="stats-item">${stallions.length} Active Sires</span>
           <span class="stats-item">${farms.length} Stud Farms</span>
-          <span class="stats-item">5 Jurisdictions (USA · IRE · GB · CAN · UAE)</span>
+          <span class="stats-item">5 Countries (USA · IRE · GB · CAN · UAE)</span>
         `;
       }
       const sireBtn = document.getElementById("heroBrowseSiresBtn");
