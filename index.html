@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thoroughbred Stallion Directory | Sire Standings &amp; Stud Farms | StallionRegistry.com</title>
-  <meta name="description" content="StallionRegistry.com - Independent Thoroughbred stallion directory, sire standings, stud farms, and mare breeding recommendations across the United States, Ireland, England, Canada, and the United Arab Emirates." />
+  <meta name="description" content="StallionRegistry.com - Independent Thoroughbred stallion directory, sire standings, stud farms, and mare breeding guide across the United States, Ireland, England, Canada, and the United Arab Emirates." />
   <link rel="canonical" href="https://stallionregistry.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23143326'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='30' fill='%23ffffff'>SR</text></svg>" />
   <meta property="og:title" content="Thoroughbred Stallion Directory | Sire Standings &amp; Stud Farms | StallionRegistry.com" />
-  <meta property="og:description" content="Independent Thoroughbred stallion directory, sire standings, stud farms, and mare breeding recommendations across the United States, Ireland, England, Canada, and the United Arab Emirates." />
+  <meta property="og:description" content="Independent Thoroughbred stallion directory, sire standings, stud farms, and mare breeding guide across the United States, Ireland, England, Canada, and the United Arab Emirates." />
   <meta property="og:url" content="https://stallionregistry.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="StallionRegistry.com" />
@@ -59,9 +59,9 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.5;
     }
-    h2, h3, .section-title, .hero-stallion {
+    h2, h3, .section-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
       letter-spacing: -0.01em;
     }
@@ -74,7 +74,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 20px;
+      padding: 12px 18px;
     }
     .brand-link {
       text-decoration: none;
@@ -154,89 +154,98 @@
     }
     .nav-btn:hover { background: #f2efe9; }
     .nav-btn.active { background: var(--green-light); color: var(--green); }
-    main { max-width: 1060px; margin: 0 auto; padding: 24px 16px 64px; }
+    main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 56px; }
     .page { display: none; }
     .page.active { display: block; }
     footer a:hover { text-decoration: underline !important; color: #1d4937 !important; }
+
+    /* Compact Hero with Subtle Turf/Paddock Backdrop */
     .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 40px 24px 32px;
-      text-align: center;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 18px rgba(20, 51, 38, 0.04);
+      background:
+        radial-gradient(circle at 85% 20%, rgba(181, 123, 20, 0.28) 0%, transparent 45%),
+        linear-gradient(155deg, rgba(20, 51, 38, 0.95) 0%, rgba(12, 34, 25, 0.93) 100%);
+      color: #ffffff;
+      border: 1px solid #234737;
+      border-radius: 12px;
+      padding: 20px 18px 18px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 16px rgba(20, 51, 38, 0.08);
     }
-    h1.hero-logo { display: inline-block; margin: 0 auto 16px; line-height: 1; }
-    .hero-stallion {
-      display: block;
-      color: var(--red);
-      font-weight: 900;
-      font-size: clamp(42px, 10vw, 68px);
-      line-height: 1;
-      letter-spacing: 1px;
+    .hero-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #f3d28b;
+      margin-bottom: 6px;
     }
-    .hero-rule { display: block; border-top: 4px solid var(--red); width: 82%; margin: 10px auto; }
-    .hero-registry {
-      display: block;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--green);
-      font-weight: 700;
-      font-size: clamp(18px, 4.5vw, 28px);
-      letter-spacing: 6px;
+    .hero-title {
+      font-size: clamp(1.55rem, 5.5vw, 2.2rem);
+      line-height: 1.12;
+      color: #ffffff;
+      margin-bottom: 12px;
+      max-width: 660px;
     }
-    .hero-sub { color: var(--muted); max-width: 680px; margin: 0 auto 22px; font-size: 15px; }
-    .hero-search { display: flex; flex-wrap: wrap; gap: 8px; max-width: 580px; margin: 0 auto 20px; }
+    .hero-search {
+      display: flex;
+      gap: 8px;
+      max-width: 560px;
+      margin-bottom: 12px;
+    }
     .hero-search input {
-      flex: 1 1 240px;
-      padding: 12px 14px;
-      border: 1px solid #cfc8ba;
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 8px;
+      background: #ffffff;
+      color: var(--text);
       font-size: 14px;
       font-family: inherit;
     }
-    .hero-search button { flex: 0 0 auto; }
-    .hero-banner {
-      margin-top: 24px;
-      border-radius: 10px;
-      background: var(--green-dark);
+    .chip-row {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding: 20px 24px;
-      text-align: left;
+      flex-wrap: nowrap;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+    .chip-btn {
+      flex: 0 0 auto;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
       color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
     }
-    .hero-banner strong {
-      display: block;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.5rem;
-      line-height: 1.15;
-      margin-bottom: 4px;
-    }
-    .hero-banner span { font-size: 13px; color: #dce9e2; max-width: 700px; display: block; }
+    .chip-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
     .stats-strip {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px 22px;
-      background: var(--green-dark);
-      color: #ffffff;
+      gap: 6px 14px;
+      background: var(--surface);
+      color: var(--green-dark);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px 18px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 28px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
     }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .stats-item { display: inline-flex; align-items: center; white-space: nowrap; }
+
     .btn {
       display: inline-block;
       text-decoration: none;
-      padding: 11px 18px;
+      padding: 10px 16px;
       border-radius: 8px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       border: 1px solid transparent;
@@ -247,18 +256,147 @@
     .btn-secondary { background: var(--surface); color: var(--green); border-color: var(--green); }
     .btn-secondary:hover { background: var(--green-light); }
     .btn-sm { padding: 7px 12px; font-size: 12px; }
+
     .block-head {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin: 28px 0 14px;
+      margin: 20px 0 10px;
     }
-    .section-title { font-size: 1.85rem; font-weight: 700; color: var(--green-dark); }
-    .section-sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
-    .source-note { font-size: 12px; color: var(--muted); margin: -8px 0 16px; font-weight: 500; }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .section-title { font-size: 1.55rem; font-weight: 700; color: var(--green-dark); line-height: 1.15; }
+    .section-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
+    .source-note { font-size: 12px; color: var(--muted); margin: -6px 0 14px; }
+
+    /* Horizontal Swipe Row on Home */
+    .swipe-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 8px;
+    }
+    .swipe-card {
+      flex: 0 0 230px;
+      scroll-snap-align: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .swipe-card:hover { border-color: var(--green); }
+    .swipe-name { font-size: 15px; font-weight: 800; color: var(--text); }
+    .swipe-fee { font-size: 13px; font-weight: 800; color: var(--green); }
+    .swipe-meta { font-size: 12px; color: var(--muted); }
+
+    /* Compact Directory Rows */
+    .row-list { display: flex; flex-direction: column; gap: 8px; }
+    .dir-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+    .dir-row:hover, .dir-row:focus {
+      border-color: var(--green-dark);
+      outline: 2px solid rgba(11, 93, 42, 0.18);
+    }
+    .dir-row.featured-row {
+      border-left: 4px solid #b57b14;
+      background: linear-gradient(90deg, #fffcf5 0%, #ffffff 40%);
+    }
+    .dir-left { min-width: 0; }
+    .dir-title-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dir-name { font-size: 15px; font-weight: 800; color: var(--text); }
+    .dir-fee { font-size: 14px; font-weight: 800; color: var(--green); }
+    .dir-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .dir-right { flex: 0 0 auto; }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--green-light);
+      color: var(--green);
+      white-space: nowrap;
+    }
+    .badge.featured {
+      background: var(--gold-light);
+      color: var(--gold);
+      border: 1px solid #e6cfa0;
+    }
+
+    /* 2-Column Region Tiles with Stripes */
+    .region-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    @media (min-width: 760px) {
+      .region-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .region-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--green);
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .region-tile.stripe-us { border-left-color: #d60f26; }
+    .region-tile.stripe-ie { border-left-color: #0b5d2a; }
+    .region-tile.stripe-gb { border-left-color: #1f3a60; }
+    .region-tile.stripe-ca { border-left-color: #b81d24; }
+    .region-tile.stripe-uae { border-left-color: #9a6b16; }
+    .region-tile strong { display: block; font-size: 14px; color: var(--green-dark); margin-bottom: 2px; }
+    .region-tile span { font-size: 12px; color: var(--muted); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card.interactive { cursor: pointer; }
+    .card.interactive:hover { border-color: var(--green); }
+    .card.featured-card {
+      border-left: 4px solid #b57b14;
+      background: linear-gradient(180deg, #fffdf8 0%, #ffffff 100%);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-title { font-size: 16px; font-weight: 800; }
+    .meta { font-size: 13px; color: var(--muted); }
+    .roster-line {
+      font-size: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .fee-line { font-size: 13px; font-weight: 800; color: var(--green-dark); }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .input, .select, textarea {
       width: 100%;
       padding: 10px 12px;
@@ -269,183 +407,61 @@
       font-family: inherit;
       font-size: 14px;
     }
-    .toolbar .input { flex: 1 1 220px; }
-    .toolbar .select { flex: 0 1 220px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-    .card {
+    .toolbar .input { flex: 1 1 210px; }
+    .toolbar .select { flex: 0 1 200px; }
+
+    .mare-box, .form-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 18px;
-      box-shadow: 0 2px 10px rgba(20, 51, 38, 0.04);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      margin-top: 22px;
     }
-    .card.interactive { cursor: pointer; transition: border-color 0.15s ease, transform 0.15s ease; }
-    .card.interactive:hover, .card.interactive:focus {
-      border-color: var(--green-dark);
-      transform: translateY(-1px);
-      outline: 2px solid rgba(11, 93, 42, 0.25);
-    }
-    .card.sponsored-card {
-      border-color: #d8b878;
-      background: linear-gradient(180deg, #fffdf9 0%, #ffffff 100%);
-    }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .card-title { font-size: 17px; font-weight: 800; color: var(--text); }
-    .badge-group { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-    .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--green-light);
-      color: var(--green);
-      white-space: nowrap;
-    }
-    .badge.sponsored {
-      background: var(--gold-light);
-      color: var(--gold);
-      border: 1px solid #e6cfa0;
-    }
-    .meta { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
-    .roster-line {
-      font-size: 13px;
-      color: var(--text);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 11px;
-      margin-bottom: 10px;
-      line-height: 1.45;
-    }
-    .roster-line strong { color: var(--green-dark); }
-    .fee-line { font-size: 13px; font-weight: 700; color: var(--green-dark); margin-bottom: 10px; }
-    .stat-line {
-      font-size: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .card-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-    .region-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-    .region-tile {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      text-align: left;
-      cursor: pointer;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-    .region-tile:hover, .region-tile:focus { border-color: var(--green); transform: translateY(-1px); }
-    .region-tile strong { display: block; font-size: 15px; color: var(--green-dark); margin-bottom: 4px; }
-    .region-tile span { font-size: 12px; color: var(--muted); }
-    .mare-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      margin-top: 32px;
-      box-shadow: 0 2px 10px rgba(20, 51, 38, 0.04);
-    }
-    .mare-form {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .mare-form .input { flex: 1 1 210px; }
-    .mare-form .select { flex: 0 1 200px; }
-    .mare-summary {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--green-dark);
-      margin-bottom: 12px;
-    }
+    .form-box { max-width: 600px; display: flex; flex-direction: column; gap: 12px; margin-top: 0; }
+    label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700; }
+    .mare-form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .mare-form .input { flex: 1 1 190px; }
+    .mare-form .select { flex: 0 1 180px; }
+    .mare-summary { font-size: 13px; font-weight: 700; color: var(--green-dark); margin-bottom: 10px; }
+
     .cta-band {
       background: var(--green-dark);
       color: #ffffff;
       border-radius: 12px;
-      padding: 28px 24px;
-      margin-top: 32px;
+      padding: 20px 18px;
+      margin-top: 22px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
-    .cta-band h2 { color: #ffffff; font-size: 1.85rem; margin-bottom: 4px; }
-    .cta-band p { color: #d7e6de; font-size: 14px; max-width: 560px; }
+    .cta-band h2 { color: #ffffff; font-size: 1.55rem; margin-bottom: 4px; }
+    .cta-band p { color: #dce9e2; font-size: 13px; max-width: 540px; }
+
     .table-wrap {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      display: block;
       width: 100%;
-      max-width: 100%;
       overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
     }
-    table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th {
-      font-size: 0.75rem;
+      font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       color: var(--green-dark);
       background: #f2efe9;
       border-bottom: 2px solid #d5cec0;
-      padding: 10px 10px;
+      padding: 10px;
       text-align: left;
       white-space: nowrap;
     }
-    td {
-      padding: 11px 10px;
-      border-bottom: 1px solid #ece7de;
-      color: #1f2a24;
-      font-size: 13px;
-      vertical-align: top;
-    }
-    td:last-child, th:last-child { white-space: nowrap; }
+    td { padding: 10px; border-bottom: 1px solid #ece7de; vertical-align: top; }
     tbody tr { cursor: pointer; }
     tbody tr:hover { background: #f9f7f2; }
-    tr:last-child td { border-bottom: none; }
-    .table-wrap th:nth-child(3), .table-wrap td:nth-child(3) { display: none; }
-    @media (min-width: 640px) {
-      main { padding: 32px 20px 64px; }
-      table { min-width: 100%; }
-      th, td { padding: 11px 12px; }
-      .table-wrap th:nth-child(3), .table-wrap td:nth-child(3) { display: table-cell; }
-    }
-    .tier-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
-    .tier-item:last-of-type { border-bottom: none; }
-    .form-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 22px;
-      max-width: 600px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; }
+
     .notice {
       padding: 12px 14px;
       border-radius: 8px;
@@ -457,6 +473,7 @@
     }
     .notice.show { display: block; }
     .notice.error { background: #fdf2f4; color: var(--red); }
+
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -465,26 +482,19 @@
       z-index: 250;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      max-width: 520px;
+      max-width: 500px;
       width: 100%;
-      padding: 24px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+      padding: 20px;
     }
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .modal-title { font-size: 1.65rem; font-weight: 700; color: var(--green-dark); line-height: 1.2; }
+    .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .modal-title { font-size: 1.55rem; font-weight: 700; color: var(--green-dark); line-height: 1.15; }
   </style>
 </head>
 <body>
@@ -512,10 +522,10 @@
     <button type="button" class="nav-btn" data-page="directory" onclick="navigate('directory')">Stallion Directory</button>
     <button type="button" class="nav-btn" data-page="leaderboard" onclick="navigate('leaderboard')">Leaderboard</button>
     <button type="button" class="nav-btn" data-page="farms" onclick="navigate('farms')">Stud Farms</button>
-    <button type="button" class="nav-btn" data-page="submit" onclick="navigate('submit')">Submit Listing &amp; About</button>
+    <button type="button" class="nav-btn" data-page="submit" onclick="navigate('submit')">Submit &amp; About</button>
   </nav>
 
-  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="closeDetailModal(event)">
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="closeDetailModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-header">
         <div>
@@ -527,11 +537,10 @@
       <p id="modalSubtitle" class="meta" style="font-size: 14px;"></p>
       <p id="modalFee" class="fee-line" style="display: none;"></p>
       <div id="modalRoster" class="roster-line" style="display: none;"></div>
-      <p id="modalDetail" class="meta"></p>
-      <p class="meta" style="font-size: 12px; color: #143326; font-weight: 600;">Confirm stud fees with the farm. Not affiliated with listed farms.</p>
-      <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px;">
-        <a href="#" id="modalProfileLink" class="btn btn-secondary" style="display: none;">View Full Profile</a>
-        <button type="button" class="btn btn-primary" id="modalInquireBtn">Contact Farm / Inquire</button>
+      <p id="modalDetail" class="meta" style="margin-top: 8px;"></p>
+      <p class="meta" style="font-size: 12px; color: var(--green-dark); font-weight: 700; margin-top: 8px;">Confirm stud fees and availability with the farm.</p>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px;">
+        <button type="button" class="btn btn-primary" id="modalInquireBtn">Inquire</button>
         <button type="button" class="btn btn-secondary" onclick="closeDetailModal()">Close</button>
       </div>
     </div>
@@ -540,66 +549,51 @@
   <main>
     <section id="page-home" class="page active">
       <div class="hero">
-        <h1 class="hero-logo">
-          <span class="hero-stallion">STALLION</span>
-          <span class="hero-rule"></span>
-          <span class="hero-registry">REGISTRY</span>
-        </h1>
-        <p class="hero-sub">
-          An independent international Thoroughbred stallion directory, sire standings tracker, stud farm roster, and mare mating guide across the United States (KY · FL · NY · CA), Ireland, England, Canada, and the United Arab Emirates.
-        </p>
+        <div class="hero-kicker">Thoroughbred Breeding &amp; Roster Directory</div>
+        <h1 class="hero-title">Stallions &amp; Stud Farms Across 5 Regions</h1>
         <form class="hero-search" onsubmit="runHeroSearch(event)">
-          <input id="heroSearchInput" type="text" placeholder="Search stallion, sire line, state, country, or stud farm..." aria-label="Search stallions" />
-          <button type="submit" class="btn btn-primary">Search Sires</button>
+          <input id="heroSearchInput" type="text" placeholder="Search stallion, sire line, farm, or country..." aria-label="Search stallions" />
+          <button type="submit" class="btn btn-primary">Search</button>
         </form>
-        <div class="btn-row">
-          <button type="button" class="btn btn-secondary" id="heroBrowseSiresBtn" onclick="navigate('directory')">Browse Directory</button>
-          <button type="button" class="btn btn-secondary" onclick="navigate('leaderboard')">Sire Leaderboard</button>
-          <button type="button" class="btn btn-secondary" id="heroBrowseFarmsBtn" onclick="navigate('farms')">Stud Farms</button>
-        </div>
-        <div class="hero-banner">
-          <div>
-            <strong>Our Mission</strong>
-            <span>To provide breeders, bloodstock agents, and racing professionals with a clear, independent reference to active Thoroughbred stallions, standing stud farm rosters, and mare mating recommendations across the United States, Ireland, England, Canada, and the United Arab Emirates.</span>
-          </div>
-          <button type="button" class="btn btn-primary btn-sm" onclick="navigate('submit')">List a Stallion</button>
+        <div class="chip-row">
+          <button type="button" class="chip-btn" id="heroBrowseSiresBtn" onclick="navigate('directory')">Directory</button>
+          <button type="button" class="chip-btn" onclick="navigate('leaderboard')">Leaderboard</button>
+          <button type="button" class="chip-btn" id="heroBrowseFarmsBtn" onclick="navigate('farms')">Farms</button>
         </div>
       </div>
 
       <div class="stats-strip" id="statsStrip">
-        <span>Active Sires</span>
-        <span>&middot;</span>
-        <span>Stud Farms</span>
-        <span>&middot;</span>
-        <span>5 Jurisdictions (USA &middot; IRE &middot; GB &middot; CAN &middot; UAE)</span>
+        <span class="stats-item">Active Sires</span>
+        <span class="stats-item">Stud Farms</span>
+        <span class="stats-item">USA · IRE · GB · CAN · UAE</span>
       </div>
 
       <div class="block-head">
-        <h2 class="section-title">Leading Sires (Reported Earnings)</h2>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="navigate('directory')">View Full Directory &rarr;</button>
+        <h2 class="section-title">Leading Sires</h2>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="navigate('directory')">Full Directory &rarr;</button>
       </div>
-      <div id="leadingGrid" class="grid"></div>
+      <div id="leadingSwipeRow" class="swipe-row"></div>
 
       <div class="block-head">
-        <h2 class="section-title">Browse by Country &amp; Region</h2>
+        <h2 class="section-title">Browse by Region</h2>
       </div>
       <div class="region-grid" id="regionGrid"></div>
 
       <div class="cta-band">
         <div>
-          <h2>List Your Stallion or Farm Roster</h2>
-          <p>Independent directory listing, not an endorsement. Claim your sire profile, update seasonal stud fees, or request full farm roster placement for 2027.</p>
+          <h2>Featured Placements &amp; Listings</h2>
+          <p>Highlight your stud farm at the top of search results or submit a stallion profile for 2027.</p>
         </div>
-        <button type="button" class="btn btn-primary" onclick="navigate('submit')">Submit Listing &amp; Rates</button>
+        <button type="button" class="btn btn-primary" onclick="navigate('submit')">List or Feature</button>
       </div>
     </section>
 
     <section id="page-directory" class="page">
       <h2 class="section-title">Stallion Directory</h2>
-      <p class="section-sub">Filter stallions by name, sire line, farm, state (KY, FL, NY, CA), or country. Tap or press Enter on any card for details.</p>
+      <p class="section-sub">Compact rows sorted by featured status and name. Showing 12 at a time.</p>
       <div class="toolbar">
-        <input id="searchInput" class="input" type="text" placeholder="Search stallion, sire, state (KY, FL, NY, CA), or farm..." oninput="renderDirectory()" />
-        <select id="regionFilter" class="select" onchange="renderDirectory()">
+        <input id="searchInput" class="input" type="text" placeholder="Search stallion, sire, farm, state, or country..." oninput="resetAndRenderDirectory()" />
+        <select id="regionFilter" class="select" onchange="resetAndRenderDirectory()">
           <option value="ALL">All Countries</option>
           <option value="United States">United States</option>
           <option value="Ireland">Ireland</option>
@@ -608,14 +602,15 @@
           <option value="United Arab Emirates">United Arab Emirates</option>
         </select>
       </div>
-      <div id="directoryGrid" class="grid"></div>
+      <div id="directoryList" class="row-list"></div>
+      <div id="directoryMoreWrap" style="margin-top: 14px; text-align: center;"></div>
 
       <div class="mare-box" id="mareMatcherSection">
-        <h2 class="section-title" style="margin-bottom: 6px;">Mare Breeding Matcher</h2>
-        <p class="section-sub" style="margin-bottom: 14px;">Enter a <strong>mare's name</strong> (and optional sire line or country) to view recommended stallions, standing farms, and mating notes.</p>
+        <h2 class="section-title" style="margin-bottom: 4px;">Mare Breeding Matcher</h2>
+        <p class="section-sub" style="margin-bottom: 12px;">Enter a mare's name and optional sire line to match against listed stallions.</p>
         <form class="mare-form" onsubmit="runMareMatcher(event)">
-          <input id="mareNameInput" class="input" type="text" placeholder="Enter mare name (e.g., Sunset Queen)..." aria-label="Mare name" required />
-          <input id="mareNickInput" class="input" type="text" placeholder="Optional mare sire/nick (e.g., Tapit, Scat Daddy, Dubawi)..." aria-label="Mare sire line or nick" />
+          <input id="mareNameInput" class="input" type="text" placeholder="Mare name (e.g., Sunset Queen)" aria-label="Mare name" required />
+          <input id="mareNickInput" class="input" type="text" placeholder="Mare sire line (e.g., Tapit, Dubawi)" aria-label="Mare sire line" />
           <select id="mareRegionFilter" class="select" aria-label="Preferred country">
             <option value="ALL">All Countries</option>
             <option value="United States">United States</option>
@@ -624,17 +619,17 @@
             <option value="Canada">Canada</option>
             <option value="United Arab Emirates">United Arab Emirates</option>
           </select>
-          <button type="submit" class="btn btn-primary">Recommend Stallions</button>
+          <button type="submit" class="btn btn-primary">Match Sires</button>
         </form>
-        <div id="mareResultsSummary" class="mare-summary">Enter a mare name above to generate tailored stallion &amp; farm breeding recommendations.</div>
+        <div id="mareResultsSummary" class="mare-summary">Enter a mare name to view matching stallions.</div>
         <div id="mareResultsGrid" class="grid"></div>
       </div>
     </section>
 
     <section id="page-leaderboard" class="page">
       <h2 class="section-title">Sire Leaderboard</h2>
-      <p class="section-sub">Ranked by reported North American progeny earnings, followed by international and regional roster listings. Tap a row for details.</p>
-      <p class="source-note">Progeny earnings and roster notes per industry reporting (as of December 2026). Confirm official statistics and current stud fees directly with each farm.</p>
+      <p class="section-sub">Ranked by reported progeny earnings where figures are listed, followed by roster and fee entries.</p>
+      <p class="source-note">Confirm official figures and current stud fees directly with the farm.</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -656,9 +651,9 @@
         <h2 class="section-title">Stud Farms</h2>
         <button type="button" class="btn btn-primary btn-sm" onclick="selectListingTier('Featured Farm Placement ($1,495 / year)')">Feature Your Farm</button>
       </div>
-      <p class="section-sub">Featured farms appear first, followed by an alphabetical directory of Thoroughbred breeding farms across the United States, Ireland, England, Canada, and the United Arab Emirates—showing stallions standing at each farm.</p>
+      <p class="section-sub">Featured farms appear first, followed by an alphabetical list of stud farms across all five regions.</p>
       <div class="toolbar">
-        <input id="farmSearchInput" class="input" type="text" placeholder="Search stud farm, city, state, country, or standing stallion..." oninput="renderFarms()" />
+        <input id="farmSearchInput" class="input" type="text" placeholder="Search farm, city, state, country, or standing sire..." oninput="renderFarms()" />
         <select id="farmRegionFilter" class="select" onchange="renderFarms()">
           <option value="ALL">All Countries</option>
           <option value="United States">United States</option>
@@ -672,17 +667,28 @@
     </section>
 
     <section id="page-submit" class="page">
-      <h2 class="section-title">Submit a Stallion &amp; Registry Info</h2>
-      <p class="section-sub">Submit a stallion inquiry, claim a sire profile, or request 2027 placement directly from our editorial desk.</p>
+      <h2 class="section-title">Submit Listing &amp; About</h2>
+      <p class="section-sub">Submit a stallion inquiry, update listing details, or request Featured Farm placement.</p>
+
+      <div class="card" style="margin-bottom: 18px;">
+        <div class="card-top">
+          <span class="card-title">Our Mission</span>
+          <span class="badge">Independent</span>
+        </div>
+        <p class="meta" style="margin-bottom: 0;">
+          To provide breeders, bloodstock agents, and racing professionals with a clear reference to Thoroughbred stallions and standing stud farms across the United States, Ireland, England, Canada, and the United Arab Emirates.
+        </p>
+      </div>
+
       <form id="listingForm" class="form-box" onsubmit="handleSubmit(event)">
         <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
         <label>
           Stallion or Farm Name
-          <input class="input" type="text" name="stallionName" id="stallionName" required placeholder="e.g., Sample Sire" />
+          <input class="input" type="text" name="stallionName" id="stallionName" required placeholder="e.g., Into Mischief" />
         </label>
         <label>
           Sire / Farm Line
-          <input class="input" type="text" name="pedigreeLine" id="pedigreeLine" required placeholder="e.g., By Sire Name - Standing Farm, State/Country" />
+          <input class="input" type="text" name="pedigreeLine" id="pedigreeLine" required placeholder="e.g., By Harlan's Holiday - Standing Farm, State/Country" />
         </label>
         <label>
           Country
@@ -699,92 +705,70 @@
           <input class="input" type="email" name="contactEmail" id="contactEmail" required placeholder="farm@example.com" />
         </label>
         <label>
-          Notes / Stud Fee or Inquiry Details
-          <textarea rows="3" name="stallionNotes" id="stallionNotes" placeholder="Stud fee, mare inquiry, or listing update..."></textarea>
+          Notes / Stud Fee or Placement Details
+          <textarea rows="3" name="stallionNotes" id="stallionNotes" placeholder="Stud fee, mare inquiry, or Featured Farm placement..."></textarea>
         </label>
         <button type="submit" class="btn btn-primary" id="submitListingBtn">Submit Inquiry</button>
         <div id="submitNotice" class="notice"></div>
       </form>
 
-      <div class="grid" style="margin-top: 28px;">
+      <div class="grid" style="margin-top: 22px;">
         <div class="card">
           <div>
             <div class="card-top">
-              <span class="card-title">Mission &amp; Editorial Scope</span>
-              <span class="badge">Independent</span>
+              <span class="card-title">Standard Stallion Listing</span>
+              <span class="badge">$295 / yr</span>
             </div>
-            <p class="meta">StallionRegistry.com is an independent international Thoroughbred stallion directory and bloodstock reference portal built to give breeders and racing professionals direct access to stallion pedigrees, standing farms, and seasonal rosters across the United States, Ireland, England, Canada, and the United Arab Emirates.</p>
-            <p class="meta">Each profile highlights sire-line pedigree, black-type achievements, reported progeny earnings standings, and standing farm locations.</p>
+            <p class="meta">Stallion profile, sire-line summary, standing farm placement, and search indexing.</p>
           </div>
-          <p class="meta" style="font-weight: 600; color: #143326; margin-bottom: 0;">Confirm stud fees with the farm. Not affiliated with listed farms.</p>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="selectListingTier('Standard Stallion Listing ($295 / year)')">Reserve Standard ($295)</button>
         </div>
-
-        <div class="card">
+        <div class="card featured-card">
           <div>
             <div class="card-top">
-              <span class="card-title">Listing Tiers &amp; Direct Booking</span>
-              <span class="badge">2027 Rates</span>
+              <span class="card-title">Featured Stallion Placement</span>
+              <span class="badge featured">$695 / yr</span>
             </div>
-            <div class="tier-item">
-              <p class="meta"><strong>Standard Stallion Listing ($295 / year):</strong> Stallion profile, sire-line summary, standing farm placement, and search indexing.</p>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="selectListingTier('Standard Stallion Listing ($295 / year)')">Reserve Standard ($295)</button>
-            </div>
-            <div class="tier-item">
-              <p class="meta"><strong>Featured Stallion Placement ($695 / year):</strong> Priority homepage and leaderboard visibility, stud fee updates, and direct farm inquiry routing.</p>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="selectListingTier('Featured Stallion Placement ($695 / year)')">Reserve Featured ($695)</button>
-            </div>
-            <div class="tier-item">
-              <p class="meta"><strong>Full Farm Roster ($1,495 / year):</strong> Multi-stallion farm placement with priority visibility and roster updates.</p>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="selectListingTier('Full Farm Roster ($1,495 / year)')">Reserve Farm Roster ($1,495)</button>
-            </div>
+            <p class="meta">Featured badge in directory search, stud fee visibility, and direct farm inquiry routing.</p>
           </div>
-          <p class="meta" style="margin-bottom: 0;">Use the inquiry form above for confidential season, syndicate, or listing requests.</p>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="selectListingTier('Featured Stallion Placement ($695 / year)')">Reserve Featured ($695)</button>
+        </div>
+        <div class="card featured-card">
+          <div>
+            <div class="card-top">
+              <span class="card-title">Featured Farm Placement</span>
+              <span class="badge featured">$1,495 / yr</span>
+            </div>
+            <p class="meta">Top-of-list Featured Farm placement on the Stud Farms page plus standing stallion roster display.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="selectListingTier('Featured Farm Placement ($1,495 / year)')">Reserve Farm Roster ($1,495)</button>
         </div>
       </div>
     </section>
   </main>
 
-  <footer style="max-width: 960px; margin: 36px auto 28px; padding: 20px 24px; background: #ffffff; border: 1px solid #e4dfd5; border-radius: 10px; font-size: 13px; color: #3d4a44;">
-    <div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-      <strong style="color: #143326; font-size: 14px;">StallionRegistry.com</strong>
-      <div style="display: flex; flex-wrap: wrap; gap: 14px;">
+  <footer style="max-width: 1040px; margin: 28px auto 24px; padding: 16px 18px; background: #ffffff; border: 1px solid #e4dfd5; border-radius: 10px; font-size: 13px; color: #3d4a44;">
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+      <strong style="color: #143326;">StallionRegistry.com</strong>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px;">
         <a href="#home" onclick="navigate('home'); return false;" style="color: #143326; text-decoration: none; font-weight: 600;">Home</a>
-        <a href="#directory" onclick="navigate('directory'); return false;" style="color: #143326; text-decoration: none; font-weight: 600;">Stallion Directory</a>
-        <a href="#leaderboard" onclick="navigate('leaderboard'); return false;" style="color: #143326; text-decoration: none; font-weight: 600;">Sire Leaderboard</a>
-        <a href="#farms" onclick="navigate('farms'); return false;" style="color: #143326; text-decoration: none; font-weight: 600;">Stud Farms</a>
-        <a href="#submit" onclick="navigate('submit'); return false;" style="color: #143326; text-decoration: none; font-weight: 600;">Submit Listing</a>
-        <a href="/privacy/" style="color: #143326; text-decoration: none; font-weight: 600;">Privacy</a>
-        <a href="/terms/" style="color: #143326; text-decoration: none; font-weight: 600;">Terms</a>
+        <a href="#directory" onclick="navigate('directory'); return false;" style="color: #143326; text-decoration: none; font-weight: 600;">Directory</a>
+        <a href="#leaderboard" onclick="navigate('leaderboard'); return false;" style="color: #143326; text-decoration: none; font-weight: 600;">Leaderboard</a>
+        <a href="#farms" onclick="navigate('farms'); return false;" style="color: #143326; text-decoration: none; font-weight: 600;">Farms</a>
+        <a href="#submit" onclick="navigate('submit'); return false;" style="color: #143326; text-decoration: none; font-weight: 600;">Submit &amp; About</a>
       </div>
     </div>
-    <div style="font-size: 12px; color: #5c6670; line-height: 1.5;">
-      Confirm stud fees with the farm. Not affiliated with listed farms. &copy; StallionRegistry.com
+    <div style="font-size: 12px; color: #5c6670;">
+      Confirm stud fees and availability with the farm. &copy; StallionRegistry.com
     </div>
   </footer>
 
   <script>
     const WEB3FORMS_ACCESS_KEY = "55d58fb1-0132-4394-aa48-9c8842fa79f6";
-    const ENABLE_PROFILE_LINKS = false;
     const VALID_PAGES = ["home", "directory", "leaderboard", "farms", "submit"];
-    const STALLION_PROFILE_SLUGS = {
-      "Into Mischief": "into-mischief",
-      "Not This Time": "not-this-time",
-      "Gun Runner": "gun-runner",
-      "Nyquist": "nyquist",
-      "Practical Joke": "practical-joke",
-      "Justify": "justify",
-      "Constitution": "constitution",
-      "Curlin": "curlin",
-      "Liam's Map": "liams-map",
-      "Kantharos": "kantharos"
-    };
+    const PAGE_SIZE = 12;
+    let directoryLimit = PAGE_SIZE;
     let lastFocusedElement = null;
-
-    function getStallionProfileUrl(stallionName) {
-      if (!ENABLE_PROFILE_LINKS) return null;
-      const slug = STALLION_PROFILE_SLUGS[stallionName];
-      return slug ? `/stallions/${slug}/` : null;
-    }
 
     function escapeHtml(str) {
       return String(str || "")
@@ -795,17 +779,20 @@
         .replace(/'/g, "&#39;");
     }
 
-    function sire(name, region, line, farm, fee = "", bt = "Active Sire Roster", earningsVal = 0, earningsText = "") {
+    function sire(name, region, line, farm, fee = "", bt = "Active Sire Roster", earningsVal = 0, earningsText = "", featured = false) {
+      const normalizedFee = fee
+        ? fee.replace(/\('27 Three Chimneys\)/g, "(2027)").replace(/\('27\)/g, "(2027)")
+        : "Verify with farm";
       return {
         name,
         region,
         line,
         farm,
-        fee,
+        fee: normalizedFee,
         bt,
         earningsVal,
-        earningsText: earningsText || (fee ? `${fee} (${region})` : `${farm} (${region})`),
-        featured: false
+        earningsText: earningsText || (fee ? `${normalizedFee} (${region})` : `${farm} (${region})`),
+        featured
       };
     }
 
@@ -813,11 +800,11 @@
       return { name, location, region, focus, standingSires, featured };
     }
 
-    const stallions = [
-      // United States - Kentucky (Leading & Core Sires)
-      sire("Into Mischief", "United States", "By Harlan's Holiday - Spendthrift Farm, KY", "Spendthrift Farm", "", "26 BT winners (reported)", 31010822, "$31,010,822"),
-      sire("Not This Time", "United States", "By Giant's Causeway - Taylor Made Farm / Stallions, KY", "Taylor Made Farm / Stallions", "", "23 BT winners (reported)", 30848553, "$30,848,553"),
-      sire("Gun Runner", "United States", "By Candy Ride (ARG) - Three Chimneys Farm, KY", "Three Chimneys Farm", "Private ('27 Three Chimneys)", "18 BT winners (reported)", 20667916, "$20,667,916"),
+    // Full catalog preserved, deduplicated by name+region, with clean fee formatting
+    const rawStallions = [
+      sire("Into Mischief", "United States", "By Harlan's Holiday - Spendthrift Farm, KY", "Spendthrift Farm", "", "26 BT winners (reported)", 31010822, "$31,010,822", true),
+      sire("Not This Time", "United States", "By Giant's Causeway - Taylor Made Farm / Stallions, KY", "Taylor Made Farm / Stallions", "", "23 BT winners (reported)", 30848553, "$30,848,553", true),
+      sire("Gun Runner", "United States", "By Candy Ride (ARG) - Three Chimneys Farm, KY", "Three Chimneys Farm", "Private ('27 Three Chimneys)", "18 BT winners (reported)", 20667916, "$20,667,916", true),
       sire("Nyquist", "United States", "By Uncle Mo - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "", "14 BT winners (reported)", 17348068, "$17,348,068"),
       sire("Practical Joke", "United States", "By Into Mischief - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "", "10 BT winners (reported)", 15253033, "$15,253,033"),
       sire("Justify", "United States", "By Scat Daddy - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "", "22 BT winners (reported)", 15166873, "$15,166,873"),
@@ -833,13 +820,13 @@
       sire("Magnitude", "United States", "By Not This Time - Claiborne Farm, KY", "Claiborne Farm", "$70,000 ('27)", "2x G1 Winner", 9600000, "$9,600,000+"),
       sire("Ted Noffey", "United States", "By Into Mischief - Spendthrift Farm, KY", "Spendthrift Farm", "$60,000 ('27)", "3x G1 Winner (Breeders' Cup Juvenile)", 1700000, "$1,700,000+"),
       sire("Englishman", "United States", "By Tapit - Kentucky 2027 Class, KY", "Lane's End Farm", "$50,000 ('27)", "2x G1 Winner", 1100000, "$1,100,000+"),
-      sire("Paladin", "United States", "By Gun Runner - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "$20,000 LFSN ('27)", "G2 Remsen & Risen Star Winner", 0, "$20,000 LFSN ('27)"),
-      sire("Brant", "United States", "By Gun Runner - Hill 'n' Dale at Xalapa, KY", "Hill 'n' Dale at Xalapa", "$20,000 ('27)", "G1 Winner & $3M OBS 2YO", 0, "$20,000 Fee ('27)"),
-      sire("Tappan Street", "United States", "By Into Mischief - WinStar Farm, KY", "WinStar Farm", "$15,000 ('27)", "G2 Florida Derby Winner", 0, "$15,000 Fee ('27)"),
-      sire("Gun Pilot", "United States", "By Gun Runner - Three Chimneys Farm, KY", "Three Chimneys Farm", "$12,500 LFSN ('27)", "G1 Churchill Downs Stakes Winner", 0, "$12,500 LFSN ('27)"),
-      sire("Newgate", "United States", "By Into Mischief - Three Chimneys Farm, KY", "Three Chimneys Farm", "$10,000 LFSN ('27)", "G1 Santa Anita Handicap Winner", 0, "$10,000 LFSN ('27)"),
-      sire("Ottinho", "United States", "By Quality Road - Three Chimneys Farm, KY", "Three Chimneys Farm", "$7,500 LFSN ('27)", "Three Chimneys 2027 Roster", 0, "$7,500 LFSN ('27)"),
-      sire("Funtastic", "United States", "By More Than Ready - Three Chimneys Farm, KY", "Three Chimneys Farm", "$5,000 LFSN ('27)", "G1 Winner & Graded Sire", 0, "$5,000 LFSN ('27)"),
+      sire("Paladin", "United States", "By Gun Runner - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "$20,000 LFSN ('27)", "G2 Remsen & Risen Star Winner", 0, "$20,000 LFSN (2027)"),
+      sire("Brant", "United States", "By Gun Runner - Hill 'n' Dale at Xalapa, KY", "Hill 'n' Dale at Xalapa", "$20,000 ('27)", "G1 Winner & $3M OBS 2YO", 0, "$20,000 Fee (2027)"),
+      sire("Tappan Street", "United States", "By Into Mischief - WinStar Farm, KY", "WinStar Farm", "$15,000 ('27)", "G2 Florida Derby Winner", 0, "$15,000 Fee (2027)"),
+      sire("Gun Pilot", "United States", "By Gun Runner - Three Chimneys Farm, KY", "Three Chimneys Farm", "$12,500 LFSN ('27)", "G1 Churchill Downs Stakes Winner", 0, "$12,500 LFSN (2027)"),
+      sire("Newgate", "United States", "By Into Mischief - Three Chimneys Farm, KY", "Three Chimneys Farm", "$10,000 LFSN ('27)", "G1 Santa Anita Handicap Winner", 0, "$10,000 LFSN (2027)"),
+      sire("Ottinho", "United States", "By Quality Road - Three Chimneys Farm, KY", "Three Chimneys Farm", "$7,500 LFSN ('27)", "Three Chimneys 2027 Roster", 0, "$7,500 LFSN (2027)"),
+      sire("Funtastic", "United States", "By More Than Ready - Three Chimneys Farm, KY", "Three Chimneys Farm", "$5,000 LFSN ('27)", "G1 Winner & Graded Sire", 0, "$5,000 LFSN (2027)"),
       sire("Authentic", "United States", "By Into Mischief - Spendthrift Farm, KY", "Spendthrift Farm", "", "Horse of the Year & BC Classic Winner", 0, "Spendthrift Roster (KY)"),
       sire("Bolt d'Oro", "United States", "By Medaglia d'Oro - Spendthrift Farm, KY", "Spendthrift Farm", "", "2x G1 Winner & Classic Sire", 0, "Spendthrift Roster (KY)"),
       sire("Cyberknife", "United States", "By Gun Runner - Spendthrift Farm, KY", "Spendthrift Farm", "", "3x G1 Winner (Haskell, Travers)", 0, "Spendthrift Roster (KY)"),
@@ -892,8 +879,6 @@
       sire("Cody's Wish", "United States", "By Curlin - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "", "Horse of the Year & 2x BC Dirt Mile Winner", 0, "Jonabell Roster (KY)"),
       sire("Frosted", "United States", "By Tapit - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "", "3x G1 Winner (Met Mile, Whitney)", 0, "Jonabell Roster (KY)"),
       sire("Hard Spun", "United States", "By Danzig - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "", "G1 King's Bishop Winner & Proven Sire", 0, "Jonabell Roster (KY)"),
-
-      // United States - Florida
       sire("Kantharos", "United States", "By Lion Heart - Ocala Stud, FL", "Ocala Stud", "$8,500 ('27 Ocala Stud)", "$6.1M+ earnings (reported)", 6100000, "$6,100,000+"),
       sire("Awesome Slew", "United States", "By Awesome Again - Ocala Stud, FL", "Ocala Stud", "$4,000 ('27 Ocala Stud)", "G1 Smarty Jones Winner", 0, "Ocala Stud Roster (FL)"),
       sire("Win Win Win", "United States", "By Hat Trick (JPN) - Ocala Stud, FL", "Ocala Stud", "$5,000 ('27 Ocala Stud)", "G1 Forego Stakes Winner", 0, "Ocala Stud Roster (FL)"),
@@ -906,8 +891,6 @@
       sire("Ransom the Moon", "United States", "By Malibu Moon - Pleasant Acres Stallions, FL", "Pleasant Acres Stallions", "", "2x G1 Bing Crosby Winner", 0, "Pleasant Acres Roster (FL)"),
       sire("Valiant Minister", "United States", "By Into Mischief - Pleasant Acres Stallions, FL", "Pleasant Acres Stallions", "", "Florida Stallion Station Roster", 0, "Pleasant Acres Roster (FL)"),
       sire("First Dude", "United States", "By Stephen Got Even - Journeyman Stud, FL", "Journeyman Stud", "", "G1 Hollywood Gold Cup Winner", 0, "Journeyman Roster (FL)"),
-
-      // United States - New York
       sire("Sandman", "United States", "By Tapit - Rockridge Stud, NY", "Rockridge Stud", "$10,000 ('27 Rockridge Stud)", "G1 Arkansas Derby Winner", 0, "New York Roster (NY)"),
       sire("Simplification", "United States", "By Not This Time - Rockridge Stud, NY", "Rockridge Stud", "$5,000 ('27 Rockridge Stud)", "G2 Fountain of Youth Winner", 0, "New York Roster (NY)"),
       sire("Honest Mischief", "United States", "By Into Mischief - Waldorf Farm, NY", "Waldorf Farm", "$6,500 ('27 NY Roster)", "Leading NY Sire Line", 0, "New York Roster (NY)"),
@@ -920,8 +903,6 @@
       sire("Redesdale", "United States", "By Speightstown - McMahon of Saratoga Thoroughbreds, NY", "McMahon of Saratoga Thoroughbreds", "", "New York Stallion Roster", 0, "New York Roster (NY)"),
       sire("Big Blue Kitten", "United States", "By Kitten's Joy - Irish Hill & Dutchess Views Stallions, NY", "Irish Hill & Dutchess Views Stallions", "", "Grass Champion & 4x G1 Winner", 0, "New York Roster (NY)"),
       sire("E Dubai", "United States", "By Mr. Prospector - Questroyal North, NY", "Questroyal North", "", "G2 Dwyer & Suburban Winner", 0, "New York Roster (NY)"),
-
-      // United States - California
       sire("Om", "United States", "By Munnings - Legacy Ranch, CA", "Legacy Ranch", "$5,000 ('27 Legacy Ranch)", "Leading California Sire", 0, "California Roster (CA)"),
       sire("Forbidden Kingdom", "United States", "By American Pharoah - Legacy Ranch, CA", "Legacy Ranch", "$5,000 ('27 Legacy Ranch)", "G2 San Felipe Stakes Winner", 0, "California Roster (CA)"),
       sire("Brickyard Ride", "United States", "By Clubhouse Ride - Rancho San Miguel, CA", "Rancho San Miguel", "$4,000 ('27 Rancho San Miguel)", "G2 San Carlos Stakes Winner", 0, "California Roster (CA)"),
@@ -932,8 +913,6 @@
       sire("Clubhouse Ride", "United States", "By Candy Ride (ARG) - Harris Farms, CA", "Harris Farms", "", "G1 Santa Anita Handicap Winner", 0, "California Roster (CA)"),
       sire("Curlin to Mischief", "United States", "By Into Mischief - Harris Farms, CA", "Harris Farms", "", "California Breeding Roster", 0, "California Roster (CA)"),
       sire("Straight Fire", "United States", "By Dominus - Rancho San Miguel, CA", "Rancho San Miguel", "", "California Stallion Roster", 0, "California Roster (CA)"),
-
-      // Ireland
       sire("No Nay Never", "Ireland", "By Scat Daddy - Coolmore Ireland, IRE", "Coolmore Ireland", "EUR 120,000 ('27 Coolmore)", "Coolmore Sprint & Classic Sire", 0, "EUR 120,000 Fee"),
       sire("Starspangledbanner", "Ireland", "By Choisir - Castlehyde Stud (Coolmore), IRE", "Castlehyde Stud (Coolmore)", "EUR 75,000 ('27 Coolmore)", "Coolmore G1 Sire", 0, "EUR 75,000 Fee"),
       sire("Camelot", "Ireland", "By Montjeu - Coolmore Ireland, IRE", "Coolmore Ireland", "EUR 60,000 ('27 Coolmore)", "Classic & Group Sire", 0, "EUR 60,000 Fee"),
@@ -958,10 +937,8 @@
       sire("Blue Point", "Ireland", "By Shamardal - Kildangan Stud (Godolphin / Darley), IRE", "Kildangan Stud (Godolphin / Darley)", "", "6x G1 Sprint Winner (King's Stand, Diamond Jubilee)", 0, "Kildangan Stud (IRE)"),
       sire("Ghaiyyath", "Ireland", "By Dubawi - Kildangan Stud (Godolphin / Darley), IRE", "Kildangan Stud (Godolphin / Darley)", "", "4x G1 Winner (Coronation Cup, Eclipse)", 0, "Kildangan Stud (IRE)"),
       sire("Teofilo", "Ireland", "By Galileo - Kildangan Stud (Godolphin / Darley), IRE", "Kildangan Stud (Godolphin / Darley)", "", "Dewhurst & National Stakes Champion", 0, "Kildangan Stud (IRE)"),
-
-      // England
-      sire("Frankel (GB)", "England", "By Galileo - Banstead Manor Stud (Juddmonte), GB", "Banstead Manor Stud (Juddmonte)", "GBP 350,000 ('27 Juddmonte)", "World-Leading G1 Sire", 0, "GBP 350,000 Fee"),
-      sire("Dubawi", "England", "By Dubai Millennium - Dalham Hall Stud (Godolphin / Darley), GB", "Dalham Hall Stud (Godolphin / Darley)", "GBP 350,000 ('27)", "Godolphin / Darley Flagship Sire", 0, "GBP 350,000 Fee"),
+      sire("Frankel (GB)", "England", "By Galileo - Banstead Manor Stud (Juddmonte), GB", "Banstead Manor Stud (Juddmonte)", "GBP 350,000 ('27 Juddmonte)", "World-Leading G1 Sire", 0, "GBP 350,000 Fee", true),
+      sire("Dubawi", "England", "By Dubai Millennium - Dalham Hall Stud (Godolphin / Darley), GB", "Dalham Hall Stud (Godolphin / Darley)", "GBP 350,000 ('27)", "Godolphin / Darley Flagship Sire", 0, "GBP 350,000 Fee", true),
       sire("Kingman (GB)", "England", "By Invincible Spirit - Banstead Manor Stud (Juddmonte), GB", "Banstead Manor Stud (Juddmonte)", "GBP 125,000 ('27 Juddmonte)", "Juddmonte G1 Sire", 0, "GBP 125,000 Fee"),
       sire("Too Darn Hot (GB)", "England", "By Dubawi - Dalham Hall Stud (Godolphin / Darley), GB", "Dalham Hall Stud (Godolphin / Darley)", "GBP 75,000 ('27)", "Godolphin / Darley Champion 2YO & 3YO Sire", 0, "GBP 75,000 Fee"),
       sire("Bow Echo", "England", "By Dubawi - Dalham Hall Stud (Godolphin / Darley), GB", "Dalham Hall Stud (Godolphin / Darley)", "GBP 65,000 ('27)", "Dalham Hall Roster", 0, "GBP 65,000 Fee"),
@@ -975,9 +952,7 @@
       sire("Showcasing", "England", "By Oasis Dream - Whitsbury Manor Stud, GB", "Whitsbury Manor Stud", "", "G2 Gimcrack Winner & Proven Sire", 0, "Whitsbury Manor (GB)"),
       sire("Pinatubo", "England", "By Shamardal - Dalham Hall Stud (Godolphin / Darley), GB", "Dalham Hall Stud (Godolphin / Darley)", "", "Champion 2YO & G1 Dewhurst Winner", 0, "Dalham Hall (GB)"),
       sire("Space Blues", "England", "By Dubawi - Dalham Hall Stud (Godolphin / Darley), GB", "Dalham Hall Stud (Godolphin / Darley)", "", "3x G1 Winner (Breeders' Cup Mile)", 0, "Dalham Hall (GB)"),
-
-      // Canada (Ontario, Alberta & British Columbia)
-      sire("Tapiture", "Canada", "By Tapit - Highfield Stock Farm, AB", "Highfield Stock Farm", "$6,000 CDN LFSN ('27)", "$50M+ Career Progeny Earnings", 0, "$6,000 CDN ('27)"),
+      sire("Tapiture", "Canada", "By Tapit - Highfield Stock Farm, AB", "Highfield Stock Farm", "$6,000 CDN LFSN ('27)", "$50M+ Career Progeny Earnings", 0, "$6,000 CDN (2027)"),
       sire("Collusion Illusion", "Canada", "By Into Mischief - Ballycroy Bloodstock, ON", "Ballycroy Bloodstock", "", "G1 Bing Crosby Winner", 0, "Ontario Roster (ON)"),
       sire("Tamarkuz", "Canada", "By Speightstown - Ballycroy Bloodstock, ON", "Ballycroy Bloodstock", "", "G1 Breeders' Cup Dirt Mile Winner", 0, "Ontario Roster (ON)"),
       sire("Gamble's Exchange", "Canada", "By Exchange Rate - Ballycroy Bloodstock, ON", "Ballycroy Bloodstock", "", "Ontario Stakes Winner", 0, "Ontario Roster (ON)"),
@@ -991,8 +966,6 @@
       sire("Shaman Ghost", "Canada", "By Ghostzapper - Adena Springs North, ON", "Adena Springs North", "", "Canadian Champion 3YO Colt", 0, "Ontario Roster (ON)"),
       sire("Silent Name (JPN)", "Canada", "By Sunday Silence - Adena Springs North, ON", "Adena Springs North", "", "Ontario Breeding Roster", 0, "Ontario Roster (ON)"),
       sire("Harlocap", "Canada", "By Capote - T. C. Westmeath Stud Farm, ON", "T. C. Westmeath Stud Farm", "", "Ontario Breeding Roster", 0, "Ontario Roster (ON)"),
-
-      // United Arab Emirates (Godolphin & UAE Operations)
       sire("Dubawi (UAE / Global Line)", "United Arab Emirates", "By Dubai Millennium - Godolphin & UAE Breeding Hub, UAE", "Godolphin & UAE Breeding Hub", "", "Global Godolphin / Darley Sire Line", 0, "UAE Hub (UAE)"),
       sire("Too Darn Hot (UAE / Global Line)", "United Arab Emirates", "By Dubawi - Godolphin & UAE Breeding Hub, UAE", "Godolphin & UAE Breeding Hub", "", "Global Godolphin / Darley Sire Line", 0, "UAE Hub (UAE)"),
       sire("Night of Thunder (UAE / Global Line)", "United Arab Emirates", "By Dubawi - Godolphin & UAE Breeding Hub, UAE", "Godolphin & UAE Breeding Hub", "", "Global Godolphin / Darley Sire Line", 0, "UAE Hub (UAE)"),
@@ -1000,8 +973,15 @@
       sire("Shamardal (UAE / Global Line)", "United Arab Emirates", "By Giant's Causeway - Godolphin & UAE Breeding Hub, UAE", "Godolphin & UAE Breeding Hub", "", "Global Godolphin / Darley Sire Line", 0, "UAE Hub (UAE)")
     ];
 
-    const farms = [
-      // United States - Kentucky (28 farms)
+    const seenSireKeys = new Set();
+    const stallions = rawStallions.filter(item => {
+      const key = `${item.name.toLowerCase()}||${item.region.toLowerCase()}`;
+      if (seenSireKeys.has(key)) return false;
+      seenSireKeys.add(key);
+      return true;
+    });
+
+    const rawFarms = [
       makeFarm("Spendthrift Farm", "Lexington, KY, United States", "United States", "Commercial & Classic Sires (Multi-Sire Roster)", ["Into Mischief", "Authentic", "Bolt d'Oro", "Cyberknife", "Goldencents", "Jackie's Warrior", "Omaha Beach", "Ted Noffey", "Vino Rosso", "Yaupon"], true),
       makeFarm("Taylor Made Farm / Stallions", "Nicholasville, KY, United States", "United States", "Stallions, Sales & Breeding (Multi-Sire Roster)", ["Not This Time", "Instagrand", "Maclean's Music", "Midnight Lute", "Vekoma", "Fierceness", "Maxfield", "Tiz the Law", "California Chrome", "Mshawish"]),
       makeFarm("Three Chimneys Farm", "Midway, KY, United States", "United States", "Stallion Roster & Bloodstock", ["Gun Runner", "Gun Pilot", "Newgate", "Ottinho", "Funtastic", "Sharp Azteca", "Will Take Charge"]),
@@ -1030,8 +1010,6 @@
       makeFarm("Sequel Stallions Kentucky", "Lexington, KY, United States", "United States", "Kentucky Breeding & Sales", ["Sequel Kentucky Breeding & Boarding Roster"]),
       makeFarm("Summer Wind Farm", "Georgetown, KY, United States", "United States", "Kentucky Breeding & Racing", ["Summer Wind Kentucky Breeding Roster"]),
       makeFarm("Winstar Training Center", "Versailles, KY, United States", "United States", "Young Horse Conditioning & Training", ["WinStar Conditioning & Training Roster", "Constitution (Roster)"]),
-
-      // United States - Florida (15 farms)
       makeFarm("Ocala Stud", "Ocala, FL, United States", "United States", "Florida Stallions, Training & Sales", ["Kantharos", "Awesome Slew", "Win Win Win", "Bucchero", "Colonel Liam", "Girvin", "Uncaptured", "Adios Charlie", "High Cotton", "Neolithic"]),
       makeFarm("Journeyman Stud", "Ocala, FL, United States", "United States", "Florida Stallions & Breeding", ["Khozan", "First Dude", "Chitu", "He's Had Enough", "Jess's Dream", "St Patrick's Day"]),
       makeFarm("Pleasant Acres Stallions", "Morriston, FL, United States", "United States", "Florida Stallion Station & Boarding", ["Gormley", "Ransom the Moon", "Valiant Minister", "Amira's Prince (IRE)", "Curlin's Honor", "Double Medal", "Force the Pass", "Long On Value", "Noble Bird"]),
@@ -1047,8 +1025,6 @@
       makeFarm("Woodford Thoroughbreds (Florida)", "Reddick, FL, United States", "United States", "Florida Breeding, Training & Sales", ["Woodford Florida Breeding & Training Roster"]),
       makeFarm("Just For Fun Stable", "Ocala, FL, United States", "United States", "Florida Racing & Breeding", ["Just For Fun Florida Stable Roster"]),
       makeFarm("Arindel Farm", "Ocala, FL, United States", "United States", "Florida Breeding & Racing", ["Arindel Florida Breeding Roster"]),
-
-      // United States - New York (14 farms)
       makeFarm("Rockridge Stud", "Hudson, NY, United States", "United States", "New York Stallions & Breeding", ["Sandman", "Simplification", "Americanrevolution", "Big Brown", "Solomini", "Bourbon Courage", "Disco Partner", "D'funnyfunny"]),
       makeFarm("Sequel Stallions New York", "Hudson, NY, United States", "United States", "New York Stallions, Sales & Boarding", ["Freud", "Bustin Stones", "Dads Caps", "Mission Impazible", "Soaring Empire"]),
       makeFarm("Waldorf Farm", "North Chatham, NY, United States", "United States", "New York Stallions & Boarding", ["Honest Mischief", "Bellamy Road", "Desert Party", "Frost Giant"]),
@@ -1063,8 +1039,6 @@
       makeFarm("Pinebourne Farm", "Fort Edward, NY, United States", "United States", "New York Boarding & Breeding", ["Pinebourne New York Boarding Roster"]),
       makeFarm("Highland Thoroughbreds", "Hudson Valley, NY, United States", "United States", "New York Breeding & Boarding", ["Highland New York Breeding Roster"]),
       makeFarm("Saratoga Glen Farm", "Saratoga Springs, NY, United States", "United States", "New York Boarding & Foaling", ["Saratoga Glen New York Foaling & Boarding Roster"]),
-
-      // United States - California (15 farms)
       makeFarm("Legacy Ranch", "Clements, CA, United States", "United States", "California Stallions, Training & Foaling", ["Om", "Forbidden Kingdom", "Acclamation", "Smiling Tiger", "Boisterous", "Carramba", "Danzing Candy", "Mr. Big", "Stay Thirsty", "Square Eddie", "Slew's Tiznow", "Vronsky"]),
       makeFarm("Harris Farms", "Coalinga, CA, United States", "United States", "California Stallions, Breeding & Racing", ["Clubhouse Ride", "Curlin to Mischief", "Desert Code", "Idiot Proof", "Lucky Pulpit", "Minister Eric", "Prospect Park", "Special Rate"]),
       makeFarm("Rancho San Miguel", "San Miguel, CA, United States", "United States", "California Stallions & Boarding", ["Brickyard Ride", "Collected", "Straight Fire", "Cibrian", "Conquest Fappiano", "Eddington", "Govenor Charlie", "Ministers Wild Cat", "Richard's Kid", "Rousing Sermon"]),
@@ -1080,8 +1054,6 @@
       makeFarm("Red Baron's Barn & Rancho Temescal", "Corona, CA, United States", "United States", "California Racing & Breeding", ["Rancho Temescal California Racing & Breeding Roster"]),
       makeFarm("Liberty Road Stables", "Santa Ynez, CA, United States", "United States", "California Training & Boarding", ["Liberty Road California Training & Boarding Roster"]),
       makeFarm("Eaton Sales West", "Santa Ynez, CA, United States", "United States", "California Bloodstock Sales & Boarding", ["Eaton West California Bloodstock Roster"]),
-
-      // Ireland (14 farms)
       makeFarm("Coolmore Ireland", "Fethard, Co. Tipperary, Ireland", "Ireland", "Classic & Group Stallion Roster (Multi-Sire Roster)", ["No Nay Never", "Camelot", "City Of Troy", "Delacroix", "Camille Pissarro", "Auguste Rodin", "Gstaad", "Constitution River", "Paddington", "Wootton Bassett", "Australia", "Churchill", "Calyx", "Saxon Warrior", "Ten Sovereigns"], true),
       makeFarm("Castlehyde Stud (Coolmore)", "Fermoy, Co. Cork, Ireland", "Ireland", "Coolmore Stallion & Breeding Hub", ["Starspangledbanner", "Henri Matisse", "Gleneagles", "Air Force Blue", "Fastnet Rock", "Imperial Monarch", "Order of Australia", "Power", "St Mark's Basilica"]),
       makeFarm("Kildangan Stud (Godolphin / Darley)", "Kildare, Ireland", "Ireland", "Godolphin / Darley Irish Stallion Hub", ["Night of Thunder (IRE)", "Blue Point", "Ghaiyyath", "Teofilo", "Belardo", "Clodovil", "Dawn Approach", "Earthlight", "Exceed And Excel", "Farhh", "Harry Angel", "New Approach", "Profitable", "Ribchester"], true),
@@ -1096,8 +1068,6 @@
       makeFarm("Baroda Stud", "Newbridge, Co. Kildare, Ireland", "Ireland", "Irish Sales Consignment & Boarding", ["Baroda Stud Ireland Consignment & Boarding Roster"]),
       makeFarm("Brownstown Stud", "The Curragh, Co. Kildare, Ireland", "Ireland", "Irish Breeding & Boarding", ["Brownstown Stud Ireland Breeding Roster"]),
       makeFarm("Croom House Stud", "Croom, Co. Limerick, Ireland", "Ireland", "Irish Breeding & Sales Prep", ["Croom House Stud Ireland Sales & Boarding Roster"]),
-
-      // England (16 farms)
       makeFarm("Dalham Hall Stud (Godolphin / Darley)", "Newmarket, England", "England", "Godolphin / Darley Newmarket Stallion Roster", ["Dubawi", "Too Darn Hot (GB)", "Bow Echo", "Pinatubo", "Space Blues", "Almanzor", "Cable Bay", "Cracksman", "Muhaarar", "Roaring Lion", "Territories", "Zoustar"], true),
       makeFarm("Banstead Manor Stud (Juddmonte)", "Cheveley / Newmarket, England", "England", "Juddmonte Stallion & Breeding Hub", ["Frankel (GB)", "Kingman (GB)", "Field Of Gold", "Chaldean", "Bated Breath", "Expert Eye", "Oasis Dream", "Time Test"]),
       makeFarm("Juddmonte Farms", "Newmarket, England", "England", "Global Breeding & Racing", ["Frankel (GB)", "Kingman (GB)", "Bated Breath", "Juddmonte Newmarket Breeding Roster"]),
@@ -1114,8 +1084,6 @@
       makeFarm("Hascombe & Valiant Studs", "Great Missenden, Buckinghamshire, England", "England", "English Breeding & Racing", ["Hascombe & Valiant Breeding Roster"]),
       makeFarm("Kildangan / Dalham Newmarket Office", "Newmarket, England", "England", "Bloodstock & Nomination Operations", ["Godolphin / Darley UK Nomination & Bloodstock Roster"]),
       makeFarm("Cheveley Park Stud", "Newmarket, England", "England", "Historic English Breeding & Racing", ["Cheveley Park Stud Newmarket Roster", "Pivotal (Sire Line)"]),
-
-      // Canada (14 farms)
       makeFarm("Highfield Stock Farm", "Alberta, Canada", "Canada", "Alberta Stallions, Breeding & Training", ["Tapiture", "Astrology", "Bakken", "Big Bad Bob", "Cape Canaveral", "Carpe Diem", "Exhi", "Force de la Nature", "Giant Gizmo", "Harbor the Gold", "Kerwyn", "Liaison", "Magician", "Point Given", "Roi Charmant", "Rosberg", "Society's Chairman", "Sungold", "Teide", "Underwood", "Wando"]),
       makeFarm("Ballycroy Bloodstock", "Loretto, ON, Canada", "Canada", "Ontario Stallions & Bloodstock", ["Collusion Illusion", "Tamarkuz", "Gamble's Exchange", "Sergei Prokofiev", "Ami's Flatter", "Amis Gizmo", "Aurelius Maximus", "Danish Dynaformer", "Eyjur", "Reload", "Signature Red", "Singing Saint", "Souper Speedy", "Tethra"]),
       makeFarm("Colebrook Farms Stallion Station", "Uxbridge, ON, Canada", "Canada", "Ontario Stallion Station", ["Avie's Flatter", "Frac Daddy", "Perfect Speighty", "Big Screen", "Executiveprivilege", "Golden Years", "Hiding in Plain Sight", "Kinshasa no Kiseki", "Le Grand Senateur", "Marchfield", "Micromanage", "Old Forester", "Philanthropist", "Ruler On Ice", "Title Contender", "We Miss Artie", "Where's the Ring"]),
@@ -1130,13 +1098,19 @@
       makeFarm("Paradox Farm", "Orangeville, ON, Canada", "Canada", "Ontario Breeding & Sales Prep", ["Paradox Farm Ontario Breeding & Sales Roster"]),
       makeFarm("Hillsbrook Nurseries", "British Columbia, Canada", "Canada", "British Columbia Breeding & Sales", ["Hillsbrook Nurseries British Columbia Roster"]),
       makeFarm("Canvasback Farms", "British Columbia, Canada", "Canada", "British Columbia Breeding & Boarding", ["Canvasback Farms British Columbia Breeding Roster"]),
-
-      // United Arab Emirates (4 farms)
       makeFarm("Godolphin & UAE Breeding Hub", "Dubai / UAE, United Arab Emirates", "United Arab Emirates", "Godolphin & UAE Breeding / Bloodstock Operations", ["Dubawi (UAE / Global Line)", "Too Darn Hot (UAE / Global Line)", "Night of Thunder (UAE / Global Line)", "Blue Point (UAE / Global Line)", "Shamardal (UAE / Global Line)"]),
       makeFarm("Al Adiya Stud", "Dubai, United Arab Emirates", "United Arab Emirates", "UAE Thoroughbred Breeding & Racing", ["Al Adiya Stud UAE Breeding Roster"]),
       makeFarm("Shadwell Dubai / Emirates Hub", "Dubai, United Arab Emirates", "United Arab Emirates", "UAE Bloodstock & Breeding Operations", ["Shadwell Emirates Breeding & Bloodstock Roster"]),
       makeFarm("Jebel Ali & Zabeel Breeding Hub", "Dubai, United Arab Emirates", "United Arab Emirates", "UAE Thoroughbred Racing & Breeding", ["Zabeel & Jebel Ali UAE Bloodstock Roster"])
     ];
+
+    const seenFarmKeys = new Set();
+    const farms = rawFarms.filter(f => {
+      const key = `${f.name.toLowerCase()}||${f.region.toLowerCase()}`;
+      if (seenFarmKeys.has(key)) return false;
+      seenFarmKeys.add(key);
+      return true;
+    });
 
     function getFarmStandingSires(farm) {
       const explicit = Array.isArray(farm.standingSires) ? farm.standingSires : [];
@@ -1147,20 +1121,12 @@
     }
 
     function toggleMenu(open) {
-      const drawer = document.getElementById("drawer");
-      const backdrop = document.getElementById("backdrop");
-      if (open) {
-        drawer.classList.add("open");
-        backdrop.classList.add("open");
-      } else {
-        drawer.classList.remove("open");
-        backdrop.classList.remove("open");
-      }
+      document.getElementById("drawer").classList.toggle("open", open);
+      document.getElementById("backdrop").classList.toggle("open", open);
     }
 
     function applyPageView(pageId) {
-      const map = { contact: "submit", "submit-listing": "submit", about: "submit" };
-      const id = VALID_PAGES.includes(map[pageId] || pageId) ? (map[pageId] || pageId) : "home";
+      const id = VALID_PAGES.includes(pageId) ? pageId : "home";
       document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
       const target = document.getElementById("page-" + id);
       if (target) target.classList.add("active");
@@ -1171,15 +1137,10 @@
     }
 
     function navigate(pageId) {
-      const map = { contact: "submit", "submit-listing": "submit", about: "submit" };
-      const id = VALID_PAGES.includes(map[pageId] || pageId) ? (map[pageId] || pageId) : "home";
+      const id = VALID_PAGES.includes(pageId) ? pageId : "home";
       applyPageView(id);
       if (window.location.hash !== "#" + id) {
-        try {
-          history.pushState(null, "", "#" + id);
-        } catch (_) {
-          window.location.hash = id;
-        }
+        try { history.pushState(null, "", "#" + id); } catch (_) { window.location.hash = id; }
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1187,13 +1148,9 @@
     function selectListingTier(tierLabel) {
       navigate("submit");
       const notesField = document.getElementById("stallionNotes");
-      const nameField = document.getElementById("stallionName");
       if (notesField) {
         notesField.value = `Interested in: ${tierLabel}`;
         notesField.focus();
-      }
-      if (nameField && !nameField.value) {
-        nameField.placeholder = "Stallion or Farm Name";
       }
     }
 
@@ -1209,6 +1166,7 @@
       const q = (document.getElementById("heroSearchInput").value || "").trim();
       document.getElementById("searchInput").value = q;
       document.getElementById("regionFilter").value = "ALL";
+      directoryLimit = PAGE_SIZE;
       renderDirectory();
       navigate("directory");
     }
@@ -1216,6 +1174,7 @@
     function browseRegion(regionName) {
       document.getElementById("searchInput").value = "";
       document.getElementById("regionFilter").value = regionName;
+      directoryLimit = PAGE_SIZE;
       renderDirectory();
       navigate("directory");
     }
@@ -1232,128 +1191,30 @@
       if (nameField) nameField.value = s.name;
       if (lineField) lineField.value = s.line;
       if (regionField) regionField.value = s.region;
-      if (notesField && mareContext) {
-        notesField.value = `Mare breeding inquiry for ${mareContext} -> recommended stallion ${s.name} at ${s.farm}`;
+      if (notesField) {
+        notesField.value = mareContext
+          ? `Mare breeding inquiry for ${mareContext} -> recommended stallion ${s.name} at ${s.farm}`
+          : `Inquiry regarding ${s.name} at ${s.farm}`;
       }
-    }
-
-    function scoreStallionForMare(s, mareName, mareNick) {
-      let score = 50;
-      const nickLower = (mareNick || "").toLowerCase().trim();
-      const mareLower = (mareName || "").toLowerCase().trim();
-      const lineLower = (s.line || "").toLowerCase();
-
-      let seed = 0;
-      for (let i = 0; i < mareLower.length; i++) {
-        seed = (seed * 31 + mareLower.charCodeAt(i)) % 997;
-      }
-      score += (seed % 25);
-
-      if (nickLower) {
-        if (lineLower.includes(nickLower)) {
-          score -= 15;
-        } else {
-          score += 20;
-        }
-      }
-      if ((Number(s.earningsVal) || 0) > 0) score += 10;
-      return score;
-    }
-
-    function runMareMatcher(e) {
-      if (e) e.preventDefault();
-      const mareName = (document.getElementById("mareNameInput").value || "").trim();
-      const mareNick = (document.getElementById("mareNickInput").value || "").trim();
-      const mareRegion = document.getElementById("mareRegionFilter").value;
-      const summaryEl = document.getElementById("mareResultsSummary");
-      const gridEl = document.getElementById("mareResultsGrid");
-      if (!mareName || !summaryEl || !gridEl) return;
-
-      const candidates = stallions
-        .map((s, idx) => ({ s, idx, score: scoreStallionForMare(s, mareName, mareNick) }))
-        .filter(({ s }) => mareRegion === "ALL" || s.region === mareRegion)
-        .sort((a, b) => b.score - a.score)
-        .slice(0, 6);
-
-      const nickNote = mareNick ? ` (outcross/nick filter: "${mareNick}")` : "";
-      const regionNote = mareRegion !== "ALL" ? ` in ${mareRegion}` : "";
-      summaryEl.textContent = `Recommended Stallions for Mare "${mareName}"${nickNote}${regionNote}:`;
-
-      if (!candidates.length) {
-        gridEl.innerHTML = `<div class="card"><p class="meta">No stallions matched that filter. Try "All Countries".</p></div>`;
-        return;
-      }
-
-      const safeMareLabel = `${mareName}${mareNick ? ` (by ${mareNick})` : ""}`;
-      gridEl.innerHTML = candidates.map(({ s, idx, score }) => {
-        const feeHtml = s.fee ? `<p class="fee-line">Published Fee: ${escapeHtml(s.fee)}</p>` : "";
-        return `
-          <article class="card interactive" tabindex="0" role="button" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))">
-            <div>
-              <div class="card-top">
-                <span class="card-title">${escapeHtml(s.name)}</span>
-                <div class="badge-group">
-                  <span class="badge">${escapeHtml(s.region)}</span>
-                  <span class="badge sponsored">Match ${score}%</span>
-                </div>
-              </div>
-              <p class="meta">${escapeHtml(s.line)}</p>
-              <div class="roster-line"><strong>Recommended Farm:</strong> ${escapeHtml(s.farm)}</div>
-              ${feeHtml}
-            </div>
-            <div>
-              <div class="stat-line">
-                <span>For Mare: <strong>${escapeHtml(mareName)}</strong></span>
-              </div>
-              <div class="card-actions">
-                <button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); inquireAboutStallion(${idx}, ${JSON.stringify(safeMareLabel)})">Inquire About Mating</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function focusModal() {
-      const closeBtn = document.getElementById("modalCloseBtn");
-      if (closeBtn) closeBtn.focus();
     }
 
     function openStallionModal(idx) {
       const s = stallions[idx];
       if (!s) return;
       lastFocusedElement = document.activeElement;
-      document.getElementById("modalBadge").textContent = s.region;
+      document.getElementById("modalBadge").textContent = s.featured ? `${s.region} · Featured` : s.region;
       document.getElementById("modalTitle").textContent = s.name;
       document.getElementById("modalSubtitle").textContent = s.line;
       const feeEl = document.getElementById("modalFee");
-      if (s.fee) {
-        feeEl.textContent = `Published Fee: ${s.fee}`;
-        feeEl.style.display = "block";
-      } else {
-        feeEl.textContent = "";
-        feeEl.style.display = "none";
-      }
+      feeEl.textContent = `Fee / Terms: ${s.fee}`;
+      feeEl.style.display = "block";
       const rosterEl = document.getElementById("modalRoster");
-      if (rosterEl) {
-        rosterEl.innerHTML = "";
-        rosterEl.style.display = "none";
-      }
-      document.getElementById("modalDetail").textContent = `Standing Farm: ${s.farm} | Highlight: ${s.bt} | Standing / Reported Earnings: ${s.earningsText}`;
-      const profileLink = document.getElementById("modalProfileLink");
-      const profileUrl = getStallionProfileUrl(s.name);
-      if (profileLink) {
-        if (profileUrl) {
-          profileLink.href = profileUrl;
-          profileLink.style.display = "inline-block";
-        } else {
-          profileLink.removeAttribute("href");
-          profileLink.style.display = "none";
-        }
-      }
+      rosterEl.innerHTML = `<strong>Standing Farm:</strong> ${escapeHtml(s.farm)}`;
+      rosterEl.style.display = "block";
+      document.getElementById("modalDetail").textContent = `Highlight: ${s.bt} | Standing / Reported Earnings: ${s.earningsText}`;
       document.getElementById("modalInquireBtn").onclick = () => inquireAboutStallion(idx);
       document.getElementById("detailModal").classList.add("open");
-      focusModal();
+      document.getElementById("modalCloseBtn").focus();
     }
 
     function openFarmModal(idx) {
@@ -1368,34 +1229,21 @@
       feeEl.textContent = "";
       feeEl.style.display = "none";
       const rosterEl = document.getElementById("modalRoster");
-      if (rosterEl) {
-        rosterEl.innerHTML = standing.length
-          ? `<strong>Standing Stallions (${standing.length}):</strong> ${escapeHtml(standing.join(", "))}`
-          : `<strong>Standing Stallions:</strong> Roster inquiries welcome — submit farm or sire details to verify current standing roster.`;
-        rosterEl.style.display = "block";
-      }
+      rosterEl.innerHTML = standing.length
+        ? `<strong>Standing Stallions (${standing.length}):</strong> ${escapeHtml(standing.join(", "))}`
+        : `<strong>Standing Stallions:</strong> Roster inquiries welcome.`;
+      rosterEl.style.display = "block";
       document.getElementById("modalDetail").textContent = `Primary Focus: ${f.focus} | Country: ${f.region}`;
-      const profileLink = document.getElementById("modalProfileLink");
-      if (profileLink) {
-        profileLink.removeAttribute("href");
-        profileLink.style.display = "none";
-      }
       document.getElementById("modalInquireBtn").onclick = () => {
         closeDetailModal();
         navigate("submit");
-        const nameField = document.getElementById("stallionName");
-        const lineField = document.getElementById("pedigreeLine");
-        const regionField = document.getElementById("stallionRegion");
-        const notesField = document.getElementById("stallionNotes");
-        if (nameField) nameField.value = f.name;
-        if (lineField) lineField.value = `${f.name} - ${f.location}`;
-        if (regionField) regionField.value = f.region;
-        if (notesField && standing.length) {
-          notesField.value = `Farm inquiry for ${f.name} (Standing stallions listed: ${standing.join(", ")})`;
-        }
+        document.getElementById("stallionName").value = f.name;
+        document.getElementById("pedigreeLine").value = `${f.name} - ${f.location}`;
+        document.getElementById("stallionRegion").value = f.region;
+        document.getElementById("stallionNotes").value = `Farm inquiry for ${f.name}`;
       };
       document.getElementById("detailModal").classList.add("open");
-      focusModal();
+      document.getElementById("modalCloseBtn").focus();
     }
 
     function closeDetailModal() {
@@ -1407,114 +1255,148 @@
       }
     }
 
-    function renderStallionCard(s, idx) {
-      const feeHtml = s.fee ? `<p class="fee-line">Published Fee: ${escapeHtml(s.fee)}</p>` : "";
-      return `
-        <article class="card interactive ${s.featured ? 'sponsored-card' : ''}" tabindex="0" role="button" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))">
-          <div>
-            <div class="card-top">
-              <span class="card-title">${escapeHtml(s.name)}</span>
-              <div class="badge-group">
-                ${s.featured ? '<span class="badge sponsored">Featured</span>' : ''}
-                <span class="badge">${escapeHtml(s.region)}</span>
-              </div>
-            </div>
-            <p class="meta">${escapeHtml(s.line)}</p>
-            ${feeHtml}
-          </div>
-          <div>
-            <div class="stat-line">
-              <span>${escapeHtml(s.bt || "Active")}</span>
-              <span><strong>${escapeHtml(s.earningsText || "Roster")}</strong></span>
-            </div>
-            <div class="card-actions">
-              <button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); inquireAboutStallion(${idx})">Contact Farm</button>
-            </div>
-          </div>
-        </article>
-      `;
-    }
-
     function renderStatsAndRegions() {
       const regions = [
-        { key: "United States", label: "United States (KY · FL · NY · CA)" },
-        { key: "Ireland", label: "Ireland" },
-        { key: "England", label: "England" },
-        { key: "Canada", label: "Canada (ON · AB · BC)" },
-        { key: "United Arab Emirates", label: "United Arab Emirates" }
+        { key: "United States", label: "United States (KY · FL · NY · CA)", stripe: "stripe-us" },
+        { key: "Ireland", label: "Ireland", stripe: "stripe-ie" },
+        { key: "England", label: "England", stripe: "stripe-gb" },
+        { key: "Canada", label: "Canada (ON · AB · BC)", stripe: "stripe-ca" },
+        { key: "United Arab Emirates", label: "UAE", stripe: "stripe-uae" }
       ];
       const strip = document.getElementById("statsStrip");
       if (strip) {
         strip.innerHTML = `
-          <span>${stallions.length} Active Sires</span>
-          <span>&middot;</span>
-          <span>${farms.length} Stud Farms</span>
-          <span>&middot;</span>
-          <span>${regions.length} Jurisdictions (USA &middot; IRE &middot; GB &middot; CAN &middot; UAE)</span>
+          <span class="stats-item">${stallions.length} Active Sires</span>
+          <span class="stats-item">${farms.length} Stud Farms</span>
+          <span class="stats-item">5 Jurisdictions (USA · IRE · GB · CAN · UAE)</span>
         `;
       }
       const sireBtn = document.getElementById("heroBrowseSiresBtn");
-      if (sireBtn) sireBtn.textContent = `Browse All ${stallions.length} Sires`;
+      if (sireBtn) sireBtn.textContent = `Directory (${stallions.length})`;
       const farmBtn = document.getElementById("heroBrowseFarmsBtn");
-      if (farmBtn) farmBtn.textContent = `${farms.length} Stud Farms`;
+      if (farmBtn) farmBtn.textContent = `Farms (${farms.length})`;
+
       const regionGrid = document.getElementById("regionGrid");
       if (regionGrid) {
         regionGrid.innerHTML = regions.map(r => {
           const sireCount = stallions.filter(s => s.region === r.key).length;
           const farmCount = farms.filter(f => f.region === r.key).length;
           return `
-            <button type="button" class="region-tile" onclick="browseRegion('${r.key}')">
+            <button type="button" class="region-tile ${r.stripe}" onclick="browseRegion('${r.key}')">
               <strong>${escapeHtml(r.label)}</strong>
-              <span>${sireCount} ${sireCount === 1 ? 'Sire' : 'Sires'} &middot; ${farmCount} ${farmCount === 1 ? 'Stud Farm' : 'Stud Farms'}</span>
+              <span>${sireCount} ${sireCount === 1 ? 'Sire' : 'Sires'} · ${farmCount} ${farmCount === 1 ? 'Stud Farm' : 'Stud Farms'}</span>
             </button>
           `;
         }).join("");
       }
     }
 
-    function renderLeadingSires() {
-      const grid = document.getElementById("leadingGrid");
-      if (!grid) return;
-      const topSires = stallions
+    function renderLeadingSwipeRow() {
+      const row = document.getElementById("leadingSwipeRow");
+      if (!row) return;
+      const top = stallions
         .map((s, idx) => ({ s, idx }))
-        .sort((a, b) => (Number(b.s.earningsVal) || 0) - (Number(a.s.earningsVal) || 0))
-        .slice(0, 3);
-      grid.innerHTML = topSires.map(({ s, idx }) => renderStallionCard(s, idx)).join("");
+        .sort((a, b) => (Number(b.s.earningsVal) || 0) - (Number(a.s.earningsVal) || 0) || a.s.name.localeCompare(b.s.name))
+        .slice(0, 8);
+
+      row.innerHTML = top.map(({ s, idx }) => `
+        <article class="swipe-card" tabindex="0" role="button" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))">
+          <div>
+            <div class="swipe-name">${escapeHtml(s.name)}</div>
+            <div class="swipe-fee">${escapeHtml(s.fee)}</div>
+          </div>
+          <div class="swipe-meta">${escapeHtml(s.farm)} · ${escapeHtml(s.region)}</div>
+        </article>
+      `).join("");
     }
 
-    function renderDirectory() {
+    function getSortedFilteredStallions() {
       const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
       const region = document.getElementById("regionFilter").value;
-      const grid = document.getElementById("directoryGrid");
-      const filtered = stallions
+      return stallions
         .map((s, idx) => ({ s, idx }))
         .filter(({ s }) => {
           const matchesRegion = region === "ALL" || s.region === region;
-          const matchesText = !q || s.name.toLowerCase().includes(q) || s.line.toLowerCase().includes(q) || s.farm.toLowerCase().includes(q) || s.region.toLowerCase().includes(q);
+          const matchesText = !q
+            || s.name.toLowerCase().includes(q)
+            || s.line.toLowerCase().includes(q)
+            || s.farm.toLowerCase().includes(q)
+            || s.region.toLowerCase().includes(q);
           return matchesRegion && matchesText;
         })
-        .sort((a, b) => (b.s.featured ? 1 : 0) - (a.s.featured ? 1 : 0));
-      grid.innerHTML = filtered.map(({ s, idx }) => renderStallionCard(s, idx)).join("") || `<div class="card"><p class="meta">No matching stallions found.</p></div>`;
+        .sort((a, b) => {
+          const featDiff = (b.s.featured ? 1 : 0) - (a.s.featured ? 1 : 0);
+          if (featDiff !== 0) return featDiff;
+          return a.s.name.localeCompare(b.s.name, undefined, { sensitivity: "base" });
+        });
+    }
+
+    function resetAndRenderDirectory() {
+      directoryLimit = PAGE_SIZE;
+      renderDirectory();
+    }
+
+    function renderDirectory() {
+      const listEl = document.getElementById("directoryList");
+      const moreWrap = document.getElementById("directoryMoreWrap");
+      if (!listEl || !moreWrap) return;
+
+      const filtered = getSortedFilteredStallions();
+      const visible = filtered.slice(0, directoryLimit);
+
+      if (!visible.length) {
+        listEl.innerHTML = `<div class="card"><p class="meta">No matching stallions found.</p></div>`;
+        moreWrap.innerHTML = "";
+        return;
+      }
+
+      listEl.innerHTML = visible.map(({ s, idx }) => `
+        <div class="dir-row ${s.featured ? 'featured-row' : ''}" tabindex="0" role="button" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))">
+          <div class="dir-left">
+            <div class="dir-title-line">
+              <span class="dir-name">${escapeHtml(s.name)}</span>
+              <span class="dir-fee">${escapeHtml(s.fee)}</span>
+              ${s.featured ? '<span class="badge featured">Featured</span>' : ''}
+            </div>
+            <div class="dir-sub">${escapeHtml(s.farm)} · ${escapeHtml(s.region)}</div>
+          </div>
+          <div class="dir-right">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); inquireAboutStallion(${idx})">Inquire</button>
+          </div>
+        </div>
+      `).join("");
+
+      const remaining = filtered.length - visible.length;
+      if (remaining > 0) {
+        moreWrap.innerHTML = `<button type="button" class="btn btn-secondary" onclick="showMoreDirectory()">Show more (${remaining} remaining)</button>`;
+      } else {
+        moreWrap.innerHTML = "";
+      }
+    }
+
+    function showMoreDirectory() {
+      directoryLimit += PAGE_SIZE;
+      renderDirectory();
     }
 
     function renderLeaderboard() {
       const tbody = document.getElementById("leaderboardBody");
-      if (!tbody || typeof stallions === "undefined") return;
+      if (!tbody) return;
       const sorted = stallions
         .map((s, idx) => ({ s, idx }))
-        .sort((a, b) => (Number(b.s.earningsVal) || 0) - (Number(a.s.earningsVal) || 0));
+        .sort((a, b) => (Number(b.s.earningsVal) || 0) - (Number(a.s.earningsVal) || 0) || a.s.name.localeCompare(b.s.name));
+
       let rankCounter = 0;
       tbody.innerHTML = sorted.map(({ s, idx }) => {
         const hasEarnings = (Number(s.earningsVal) || 0) > 0;
         if (hasEarnings) rankCounter += 1;
-        const rankLabel = hasEarnings ? `#${rankCounter}` : "-";
         return `
           <tr tabindex="0" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))">
-            <td><strong>${rankLabel}</strong></td>
+            <td><strong>${hasEarnings ? `#${rankCounter}` : "-"}</strong></td>
             <td><strong>${escapeHtml(s.name)}</strong></td>
             <td>${escapeHtml(s.region)}</td>
             <td>${escapeHtml(s.farm)}</td>
-            <td>${escapeHtml(s.earningsText || "Roster Listed")}</td>
+            <td>${escapeHtml(s.earningsText)}</td>
           </tr>
         `;
       }).join("");
@@ -1524,12 +1406,19 @@
       const q = (document.getElementById("farmSearchInput").value || "").toLowerCase().trim();
       const region = document.getElementById("farmRegionFilter").value;
       const grid = document.getElementById("farmsGrid");
+      if (!grid) return;
+
       const filtered = farms
         .map((f, idx) => ({ f, idx, standing: getFarmStandingSires(f) }))
         .filter(({ f, standing }) => {
           const matchesRegion = region === "ALL" || f.region === region;
           const standingText = standing.join(", ").toLowerCase();
-          const matchesText = !q || f.name.toLowerCase().includes(q) || f.location.toLowerCase().includes(q) || f.focus.toLowerCase().includes(q) || f.region.toLowerCase().includes(q) || standingText.includes(q);
+          const matchesText = !q
+            || f.name.toLowerCase().includes(q)
+            || f.location.toLowerCase().includes(q)
+            || f.focus.toLowerCase().includes(q)
+            || f.region.toLowerCase().includes(q)
+            || standingText.includes(q);
           return matchesRegion && matchesText;
         })
         .sort((a, b) => {
@@ -1537,27 +1426,64 @@
           if (featDiff !== 0) return featDiff;
           return a.f.name.localeCompare(b.f.name, undefined, { sensitivity: "base" });
         });
-      grid.innerHTML = filtered.map(({ f, idx, standing }) => {
-        const standingHtml = `<div class="roster-line"><strong>Standing Stallions (${standing.length}):</strong> ${escapeHtml(standing.join(", "))}</div>`;
-        return `
-          <article class="card interactive ${f.featured ? 'sponsored-card' : ''}" tabindex="0" role="button" onclick="openFarmModal(${idx})" onkeydown="handleCardKey(event, () => openFarmModal(${idx}))">
-            <div>
-              <div class="card-top">
-                <span class="card-title">${escapeHtml(f.name)}</span>
-                <div class="badge-group">
-                  ${f.featured ? '<span class="badge sponsored">Featured</span>' : ''}
-                  <span class="badge">${escapeHtml(f.region)}</span>
-                </div>
-              </div>
-              <p class="meta">${escapeHtml(f.location)}</p>
-              ${standingHtml}
+
+      grid.innerHTML = filtered.map(({ f, idx, standing }) => `
+        <article class="card interactive ${f.featured ? 'featured-card' : ''}" tabindex="0" role="button" onclick="openFarmModal(${idx})" onkeydown="handleCardKey(event, () => openFarmModal(${idx}))">
+          <div>
+            <div class="card-top">
+              <span class="card-title">${escapeHtml(f.name)}</span>
+              ${f.featured ? '<span class="badge featured">Featured</span>' : `<span class="badge">${escapeHtml(f.region)}</span>`}
             </div>
-            <div class="stat-line">
-              <span>Focus: <strong>${escapeHtml(f.focus)}</strong></span>
+            <p class="meta" style="margin-top: 4px;">${escapeHtml(f.location)}</p>
+          </div>
+          <div class="roster-line"><strong>Standing Stallions (${standing.length}):</strong> ${escapeHtml(standing.join(", "))}</div>
+        </article>
+      `).join("") || `<div class="card"><p class="meta">No matching stud farms found.</p></div>`;
+    }
+
+    function runMareMatcher(e) {
+      e.preventDefault();
+      const mareName = (document.getElementById("mareNameInput").value || "").trim();
+      const mareNick = (document.getElementById("mareNickInput").value || "").trim();
+      const mareRegion = document.getElementById("mareRegionFilter").value;
+      const summaryEl = document.getElementById("mareResultsSummary");
+      const gridEl = document.getElementById("mareResultsGrid");
+      if (!mareName || !summaryEl || !gridEl) return;
+
+      const nickLower = mareNick.toLowerCase();
+      const matches = stallions
+        .map((s, idx) => {
+          let score = 50;
+          let seed = 0;
+          for (let i = 0; i < mareName.length; i++) {
+            seed = (seed * 31 + mareName.toLowerCase().charCodeAt(i)) % 997;
+          }
+          score += (seed % 25);
+          if (nickLower) {
+            score += s.line.toLowerCase().includes(nickLower) ? -15 : 20;
+          }
+          if (s.earningsVal > 0) score += 10;
+          return { s, idx, score };
+        })
+        .filter(({ s }) => mareRegion === "ALL" || s.region === mareRegion)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 6);
+
+      summaryEl.textContent = `Recommended Stallions for Mare "${mareName}"${mareNick ? ` (mare sire: ${mareNick})` : ""}:`;
+      const safeMare = `${mareName}${mareNick ? ` (by ${mareNick})` : ""}`;
+      gridEl.innerHTML = matches.map(({ s, idx, score }) => `
+        <article class="card interactive" tabindex="0" role="button" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))">
+          <div>
+            <div class="card-top">
+              <span class="card-title">${escapeHtml(s.name)}</span>
+              <span class="badge">${score}%</span>
             </div>
-          </article>
-        `;
-      }).join("") || `<div class="card"><p class="meta">No matching stud farms found.</p></div>`;
+            <p class="meta" style="margin-top: 4px;">${escapeHtml(s.farm)} · ${escapeHtml(s.region)}</p>
+            <p class="fee-line" style="margin-top: 6px;">${escapeHtml(s.fee)}</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); inquireAboutStallion(${idx}, ${JSON.stringify(safeMare)})">Inquire</button>
+        </article>
+      `).join("");
     }
 
     async function handleSubmit(e) {
@@ -1576,18 +1502,13 @@
 
       if (!name || !line || !contactEmail) return;
       notice.classList.remove("error");
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = "Sending...";
-      }
+      btn.disabled = true;
+      btn.textContent = "Sending...";
 
       try {
         const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify({
             access_key: WEB3FORMS_ACCESS_KEY,
             subject: `StallionRegistry.com Inquiry: ${name}`,
@@ -1613,10 +1534,8 @@
         notice.textContent = "Network error while sending inquiry. Please check your connection and try again.";
         notice.classList.add("show", "error");
       } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = "Submit Inquiry";
-        }
+        btn.disabled = false;
+        btn.textContent = "Submit Inquiry";
       }
     }
 
@@ -1632,15 +1551,13 @@
       applyPageView(hashPage || "home");
     });
 
-    try { renderStatsAndRegions(); } catch (e) {}
-    try { renderLeadingSires(); } catch (e) {}
-    try { renderDirectory(); } catch (e) {}
-    try { renderLeaderboard(); } catch (e) {}
-    try { renderFarms(); } catch (e) {}
-    try {
-      const initialHash = (window.location.hash || "").replace(/^#/, "");
-      if (initialHash) applyPageView(initialHash);
-    } catch (e) {}
+    renderStatsAndRegions();
+    renderLeadingSwipeRow();
+    renderDirectory();
+    renderLeaderboard();
+    renderFarms();
+    const initialHash = (window.location.hash || "").replace(/^#/, "");
+    if (initialHash) applyPageView(initialHash);
   </script>
 </body>
 </html>
