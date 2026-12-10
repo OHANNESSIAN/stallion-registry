@@ -560,7 +560,7 @@
         <div class="hero-banner">
           <div>
             <strong>Our Mission</strong>
-            <span>To provide breeders, bloodstock agents, and racing enthusiasts with a clear, independent reference to active Thoroughbred stallions, standing stud farm rosters, and mare mating recommendations across the United States, Ireland, England, Canada, and the United Arab Emirates.</span>
+            <span>To provide breeders, bloodstock agents, and racing professionals with a clear, independent reference to active Thoroughbred stallions, standing stud farm rosters, and mare mating recommendations across the United States, Ireland, England, Canada, and the United Arab Emirates.</span>
           </div>
           <button type="button" class="btn btn-primary btn-sm" onclick="navigate('submit')">List a Stallion</button>
         </div>
@@ -652,8 +652,11 @@
     </section>
 
     <section id="page-farms" class="page">
-      <h2 class="section-title">Stud Farms</h2>
-      <p class="section-sub">Thoroughbred breeding operations across the United States, Ireland, England, Canada, and the United Arab Emirates—showing stallions standing at each farm. Tap any farm for details.</p>
+      <div class="block-head" style="margin-top: 0;">
+        <h2 class="section-title">Stud Farms</h2>
+        <button type="button" class="btn btn-primary btn-sm" onclick="selectListingTier('Featured Farm Placement ($1,495 / year)')">Feature Your Farm</button>
+      </div>
+      <p class="section-sub">Featured farms appear first, followed by an alphabetical directory of Thoroughbred breeding farms across the United States, Ireland, England, Canada, and the United Arab Emirates—showing stallions standing at each farm.</p>
       <div class="toolbar">
         <input id="farmSearchInput" class="input" type="text" placeholder="Search stud farm, city, state, country, or standing stallion..." oninput="renderFarms()" />
         <select id="farmRegionFilter" class="select" onchange="renderFarms()">
@@ -806,8 +809,8 @@
       };
     }
 
-    function makeFarm(name, location, region, focus, standingSires) {
-      return { name, location, region, focus, standingSires, featured: false };
+    function makeFarm(name, location, region, focus, standingSires, featured = false) {
+      return { name, location, region, focus, standingSires, featured };
     }
 
     const stallions = [
@@ -999,10 +1002,10 @@
 
     const farms = [
       // United States - Kentucky (28 farms)
-      makeFarm("Spendthrift Farm", "Lexington, KY, United States", "United States", "Commercial & Classic Sires (Multi-Sire Roster)", ["Into Mischief", "Authentic", "Bolt d'Oro", "Cyberknife", "Goldencents", "Jackie's Warrior", "Omaha Beach", "Ted Noffey", "Vino Rosso", "Yaupon"]),
+      makeFarm("Spendthrift Farm", "Lexington, KY, United States", "United States", "Commercial & Classic Sires (Multi-Sire Roster)", ["Into Mischief", "Authentic", "Bolt d'Oro", "Cyberknife", "Goldencents", "Jackie's Warrior", "Omaha Beach", "Ted Noffey", "Vino Rosso", "Yaupon"], true),
       makeFarm("Taylor Made Farm / Stallions", "Nicholasville, KY, United States", "United States", "Stallions, Sales & Breeding (Multi-Sire Roster)", ["Not This Time", "Instagrand", "Maclean's Music", "Midnight Lute", "Vekoma", "Fierceness", "Maxfield", "Tiz the Law", "California Chrome", "Mshawish"]),
       makeFarm("Three Chimneys Farm", "Midway, KY, United States", "United States", "Stallion Roster & Bloodstock", ["Gun Runner", "Gun Pilot", "Newgate", "Ottinho", "Funtastic", "Sharp Azteca", "Will Take Charge"]),
-      makeFarm("Ashford Stud (Coolmore)", "Versailles, KY, United States", "United States", "Coolmore North American Stallion Roster", ["Practical Joke", "Justify", "Munnings", "American Pharoah", "Uncle Mo", "Forte", "Golden Pal", "Mendelssohn", "Nysos", "Journalism", "Paladin", "Sierra Leone"]),
+      makeFarm("Ashford Stud (Coolmore)", "Versailles, KY, United States", "United States", "Coolmore North American Stallion Roster", ["Practical Joke", "Justify", "Munnings", "American Pharoah", "Uncle Mo", "Forte", "Golden Pal", "Mendelssohn", "Nysos", "Journalism", "Paladin", "Sierra Leone"], true),
       makeFarm("WinStar Farm", "Versailles, KY, United States", "United States", "Stallions & Racing Operation", ["Constitution", "Audible", "Improbable", "Jack Christopher", "Speightstown", "Tappan Street", "Global Campaign", "Yoshida (JPN)"]),
       makeFarm("Hill 'n' Dale Farms", "Lexington, KY, United States", "United States", "Stallions & Broodmare Band", ["Curlin", "Army Mule", "Candy Ride (ARG)", "Good Magic", "Maximus Mischief", "Country Grammer", "Exaggerator"]),
       makeFarm("Hill 'n' Dale at Xalapa", "Paris, KY, United States", "United States", "Kentucky Stallion & Breeding Division", ["Brant", "Curlin (Roster)", "Good Magic (Roster)", "Maximus Mischief (Roster)"]),
@@ -1011,7 +1014,7 @@
       makeFarm("Gainesway Farm", "Lexington, KY, United States", "United States", "Stallions & Breeding", ["Tapit", "White Abarrio", "McKinzie", "Karakontie (JPN)", "Afleet Alex", "Mount Nelson (GB)", "Raging Bull (FR)", "Tapwrit"]),
       makeFarm("Airdrie Stud", "Midway, KY, United States", "United States", "Stallions & Breeding", ["Cairo Prince", "Complexity", "Upstart", "Creative Cause", "Divisidero", "Flatter", "Honor Code"]),
       makeFarm("Darby Dan Farm", "Lexington, KY, United States", "United States", "Stallions & Breeding", ["Dialed In", "Shancelot", "Tapizar", "Mineshaft (Roster)", "Fireball"]),
-      makeFarm("Jonabell Farm (Godolphin / Darley)", "Lexington, KY, United States", "United States", "Godolphin / Darley Kentucky Stallion Farm", ["Nyquist", "Sovereignty", "Knightsbridge", "Medaglia d'Oro", "Street Sense", "Essential Quality", "Cody's Wish", "Frosted", "Hard Spun"]),
+      makeFarm("Jonabell Farm (Godolphin / Darley)", "Lexington, KY, United States", "United States", "Godolphin / Darley Kentucky Stallion Farm", ["Nyquist", "Sovereignty", "Knightsbridge", "Medaglia d'Oro", "Street Sense", "Essential Quality", "Cody's Wish", "Frosted", "Hard Spun"], true),
       makeFarm("Mill Ridge Farm", "Lexington, KY, United States", "United States", "Breeding & Consignment", ["Mill Ridge Kentucky Breeding & Sales Roster", "Tapit (Roster)"]),
       makeFarm("Crestwood Farm", "Lexington, KY, United States", "United States", "Boarding, Sales & Breeding", ["Crestwood Kentucky Boarding & Sales Roster", "Midnight Lute (Roster)"]),
       makeFarm("Dixiana Farm", "Lexington, KY, United States", "United States", "Historic Breeding & Racing Operation", ["Dixiana Kentucky Broodmare & Racing Roster", "War Front (Sire Line)"]),
@@ -1079,9 +1082,9 @@
       makeFarm("Eaton Sales West", "Santa Ynez, CA, United States", "United States", "California Bloodstock Sales & Boarding", ["Eaton West California Bloodstock Roster"]),
 
       // Ireland (14 farms)
-      makeFarm("Coolmore Ireland", "Fethard, Co. Tipperary, Ireland", "Ireland", "Classic & Group Stallion Roster (Multi-Sire Roster)", ["No Nay Never", "Camelot", "City Of Troy", "Delacroix", "Camille Pissarro", "Auguste Rodin", "Gstaad", "Constitution River", "Paddington", "Wootton Bassett", "Australia", "Churchill", "Calyx", "Saxon Warrior", "Ten Sovereigns"]),
+      makeFarm("Coolmore Ireland", "Fethard, Co. Tipperary, Ireland", "Ireland", "Classic & Group Stallion Roster (Multi-Sire Roster)", ["No Nay Never", "Camelot", "City Of Troy", "Delacroix", "Camille Pissarro", "Auguste Rodin", "Gstaad", "Constitution River", "Paddington", "Wootton Bassett", "Australia", "Churchill", "Calyx", "Saxon Warrior", "Ten Sovereigns"], true),
       makeFarm("Castlehyde Stud (Coolmore)", "Fermoy, Co. Cork, Ireland", "Ireland", "Coolmore Stallion & Breeding Hub", ["Starspangledbanner", "Henri Matisse", "Gleneagles", "Air Force Blue", "Fastnet Rock", "Imperial Monarch", "Order of Australia", "Power", "St Mark's Basilica"]),
-      makeFarm("Kildangan Stud (Godolphin / Darley)", "Kildare, Ireland", "Ireland", "Godolphin / Darley Irish Stallion Hub", ["Night of Thunder (IRE)", "Blue Point", "Ghaiyyath", "Teofilo", "Belardo", "Clodovil", "Dawn Approach", "Earthlight", "Exceed And Excel", "Farhh", "Harry Angel", "New Approach", "Profitable", "Ribchester"]),
+      makeFarm("Kildangan Stud (Godolphin / Darley)", "Kildare, Ireland", "Ireland", "Godolphin / Darley Irish Stallion Hub", ["Night of Thunder (IRE)", "Blue Point", "Ghaiyyath", "Teofilo", "Belardo", "Clodovil", "Dawn Approach", "Earthlight", "Exceed And Excel", "Farhh", "Harry Angel", "New Approach", "Profitable", "Ribchester"], true),
       makeFarm("Gilltown Stud (Aga Khan Studs)", "Kilcullen, Co. Kildare, Ireland", "Ireland", "Public Stud & Pre-Training", ["Sea The Stars", "Zarak", "Awtaad", "Born To Sea", "Harzand", "Sinndar", "Tamayuz"]),
       makeFarm("Ballylinch Stud", "Thomastown, Co. Kilkenny, Ireland", "Ireland", "Stallions, Foaling & Sales", ["Lope de Vega (IRE)", "New Bay", "Crystal Ocean", "Dream Ahead", "Fascinating Rock", "Make Believe", "Prince of Lir", "Waldgeist"]),
       makeFarm("Yeomanstown Stud", "Naas, Co. Kildare, Ireland", "Ireland", "Commercial & Sprint Sires", ["Dark Angel", "Yeomanstown Irish Stallion Roster"]),
@@ -1095,7 +1098,7 @@
       makeFarm("Croom House Stud", "Croom, Co. Limerick, Ireland", "Ireland", "Irish Breeding & Sales Prep", ["Croom House Stud Ireland Sales & Boarding Roster"]),
 
       // England (16 farms)
-      makeFarm("Dalham Hall Stud (Godolphin / Darley)", "Newmarket, England", "England", "Godolphin / Darley Newmarket Stallion Roster", ["Dubawi", "Too Darn Hot (GB)", "Bow Echo", "Pinatubo", "Space Blues", "Almanzor", "Cable Bay", "Cracksman", "Muhaarar", "Roaring Lion", "Territories", "Zoustar"]),
+      makeFarm("Dalham Hall Stud (Godolphin / Darley)", "Newmarket, England", "England", "Godolphin / Darley Newmarket Stallion Roster", ["Dubawi", "Too Darn Hot (GB)", "Bow Echo", "Pinatubo", "Space Blues", "Almanzor", "Cable Bay", "Cracksman", "Muhaarar", "Roaring Lion", "Territories", "Zoustar"], true),
       makeFarm("Banstead Manor Stud (Juddmonte)", "Cheveley / Newmarket, England", "England", "Juddmonte Stallion & Breeding Hub", ["Frankel (GB)", "Kingman (GB)", "Field Of Gold", "Chaldean", "Bated Breath", "Expert Eye", "Oasis Dream", "Time Test"]),
       makeFarm("Juddmonte Farms", "Newmarket, England", "England", "Global Breeding & Racing", ["Frankel (GB)", "Kingman (GB)", "Bated Breath", "Juddmonte Newmarket Breeding Roster"]),
       makeFarm("Beech House Stud (Shadwell)", "Newmarket, England", "England", "Shadwell Stallion Roster", ["Baaeed", "Eqtidaar", "Haaqib", "Mohaather", "Mukhadram", "Rakan", "Tasleet"]),
@@ -1358,7 +1361,7 @@
       if (!f) return;
       const standing = getFarmStandingSires(f);
       lastFocusedElement = document.activeElement;
-      document.getElementById("modalBadge").textContent = f.region;
+      document.getElementById("modalBadge").textContent = f.featured ? `${f.region} · Featured` : f.region;
       document.getElementById("modalTitle").textContent = f.name;
       document.getElementById("modalSubtitle").textContent = f.location;
       const feeEl = document.getElementById("modalFee");
@@ -1412,7 +1415,7 @@
             <div class="card-top">
               <span class="card-title">${escapeHtml(s.name)}</span>
               <div class="badge-group">
-                ${s.featured ? '<span class="badge sponsored">Sponsored</span>' : ''}
+                ${s.featured ? '<span class="badge sponsored">Featured</span>' : ''}
                 <span class="badge">${escapeHtml(s.region)}</span>
               </div>
             </div>
@@ -1529,16 +1532,20 @@
           const matchesText = !q || f.name.toLowerCase().includes(q) || f.location.toLowerCase().includes(q) || f.focus.toLowerCase().includes(q) || f.region.toLowerCase().includes(q) || standingText.includes(q);
           return matchesRegion && matchesText;
         })
-        .sort((a, b) => (b.f.featured ? 1 : 0) - (a.f.featured ? 1 : 0));
+        .sort((a, b) => {
+          const featDiff = (b.f.featured ? 1 : 0) - (a.f.featured ? 1 : 0);
+          if (featDiff !== 0) return featDiff;
+          return a.f.name.localeCompare(b.f.name, undefined, { sensitivity: "base" });
+        });
       grid.innerHTML = filtered.map(({ f, idx, standing }) => {
         const standingHtml = `<div class="roster-line"><strong>Standing Stallions (${standing.length}):</strong> ${escapeHtml(standing.join(", "))}</div>`;
         return `
-          <article class="card interactive" tabindex="0" role="button" onclick="openFarmModal(${idx})" onkeydown="handleCardKey(event, () => openFarmModal(${idx}))">
+          <article class="card interactive ${f.featured ? 'sponsored-card' : ''}" tabindex="0" role="button" onclick="openFarmModal(${idx})" onkeydown="handleCardKey(event, () => openFarmModal(${idx}))">
             <div>
               <div class="card-top">
                 <span class="card-title">${escapeHtml(f.name)}</span>
                 <div class="badge-group">
-                  ${f.featured ? '<span class="badge sponsored">Sponsored</span>' : ''}
+                  ${f.featured ? '<span class="badge sponsored">Featured</span>' : ''}
                   <span class="badge">${escapeHtml(f.region)}</span>
                 </div>
               </div>
