@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thoroughbred Stallion Directory | Sire Standings &amp; Stud Farms | StallionRegistry.com</title>
-  <meta name="description" content="StallionRegistry.com - Thoroughbred flat racing stallion directory, sire standings, and bloodstock farms across Kentucky, Ireland, England, Florida, and Canada." />
+  <meta name="description" content="StallionRegistry.com - Independent Thoroughbred stallion directory, sire standings, and stud farms across the United States, Ireland, England, and Canada." />
   <link rel="canonical" href="https://stallionregistry.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23143326'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='30' fill='%23ffffff'>SR</text></svg>" />
   <meta property="og:title" content="Thoroughbred Stallion Directory | Sire Standings & Stud Farms | StallionRegistry.com" />
-  <meta property="og:description" content="Thoroughbred flat racing stallion directory, sire standings, and stud farms across Kentucky, Ireland, England, Florida, and Canada." />
+  <meta property="og:description" content="Independent Thoroughbred stallion directory, sire standings, and stud farms across the United States, Ireland, England, and Canada." />
   <meta property="og:url" content="https://stallionregistry.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="StallionRegistry.com" />
@@ -26,7 +26,7 @@
     "@type": "WebSite",
     "name": "StallionRegistry.com",
     "url": "https://stallionregistry.com/",
-    "description": "Worldwide Thoroughbred flat racing stallion directory, sire standings, and stud farm registry across Kentucky, Ireland, England, Florida, and Canada."
+    "description": "Independent international Thoroughbred stallion directory, sire standings, and stud farm registry across the United States, Ireland, England, and Canada."
   }
   </script>
   <script type="application/ld+json">
@@ -71,17 +71,17 @@
     .hero-stallion { display: block; color: var(--red); font-weight: 900; font-size: clamp(42px, 10vw, 68px); line-height: 1; letter-spacing: 1px; }
     .hero-rule { display: block; border-top: 4px solid var(--red); width: 82%; margin: 10px auto; }
     .hero-registry { display: block; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--green); font-weight: 700; font-size: clamp(18px, 4.5vw, 28px); letter-spacing: 6px; }
-    .hero-sub { color: var(--muted); max-width: 620px; margin: 0 auto 22px; font-size: 15px; }
+    .hero-sub { color: var(--muted); max-width: 650px; margin: 0 auto 22px; font-size: 15px; }
 
     /* Hero Search Bar */
     .hero-search { display: flex; flex-wrap: wrap; gap: 8px; max-width: 580px; margin: 0 auto 20px; }
     .hero-search input { flex: 1 1 240px; padding: 12px 14px; border: 1px solid #cfc8ba; border-radius: 8px; font-size: 14px; font-family: inherit; }
     .hero-search button { flex: 0 0 auto; }
 
-    /* Self-contained Editorial Reference Banner */
+    /* Mission & Reference Banner */
     .hero-banner { margin-top: 24px; border-radius: 10px; background: var(--green-dark); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 20px 24px; text-align: left; color: #ffffff; }
     .hero-banner strong { display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; line-height: 1.15; margin-bottom: 4px; }
-    .hero-banner span { font-size: 13px; color: #dce9e2; }
+    .hero-banner span { font-size: 13px; color: #dce9e2; max-width: 680px; display: block; }
 
     .stats-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; background: var(--green-dark); color: #ffffff; border-radius: 10px; padding: 12px 18px; font-size: 13px; font-weight: 600; margin-bottom: 28px; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
@@ -117,7 +117,7 @@
     .card-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
 
     /* Region Tiles */
-    .region-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 28px; }
+    .region-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 28px; }
     .region-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; text-align: left; cursor: pointer; transition: border-color 0.15s ease, transform 0.15s ease; }
     .region-tile:hover, .region-tile:focus { border-color: var(--green); transform: translateY(-1px); }
     .region-tile strong { display: block; font-size: 15px; color: var(--green-dark); margin-bottom: 4px; }
@@ -210,10 +210,10 @@
           <span class="hero-registry">REGISTRY</span>
         </h1>
         <p class="hero-sub">
-          Thoroughbred stallion directory, sire standings, and stud farms across Kentucky, Florida, Ireland, England, and Canada.
+          An independent international Thoroughbred stallion directory, sire standings tracker, and stud farm registry serving breeders across the United States, Ireland, England, and Canada.
         </p>
         <form class="hero-search" onsubmit="runHeroSearch(event)">
-          <input id="heroSearchInput" type="text" placeholder="Search stallion, sire line, or stud farm..." aria-label="Search stallions" />
+          <input id="heroSearchInput" type="text" placeholder="Search stallion, sire line, state, or stud farm..." aria-label="Search stallions" />
           <button type="submit" class="btn btn-primary">Search Sires</button>
         </form>
         <div class="btn-row">
@@ -223,19 +223,19 @@
         </div>
         <div class="hero-banner">
           <div>
-            <strong>International Thoroughbred Stallion Reference</strong>
-            <span>Compare reported progeny earnings, sire lines, and standing farms across 5 breeding jurisdictions.</span>
+            <strong>Our Mission</strong>
+            <span>To provide breeders, bloodstock agents, and racing enthusiasts with a clear, independent reference to active Thoroughbred stallions, sire lines, and stud farms across North America and Europe.</span>
           </div>
           <button type="button" class="btn btn-primary btn-sm" onclick="navigate('submit')">List a Stallion</button>
         </div>
       </div>
 
       <div class="stats-strip" id="statsStrip">
-        <span>21 Active Sires</span>
+        <span>27 Active Sires</span>
         <span>&middot;</span>
-        <span>37 Stud Farms</span>
+        <span>47 Stud Farms</span>
         <span>&middot;</span>
-        <span>5 Breeding Regions (KY &middot; FL &middot; IRE &middot; GB &middot; CAN)</span>
+        <span>4 Jurisdictions (USA &middot; IRE &middot; GB &middot; CAN)</span>
       </div>
 
       <div class="block-head">
@@ -245,7 +245,7 @@
       <div id="leadingGrid" class="grid"></div>
 
       <div class="block-head">
-        <h2 class="section-title">Browse by Breeding Region</h2>
+        <h2 class="section-title">Browse by Country</h2>
       </div>
       <div class="region-grid" id="regionGrid"></div>
 
@@ -260,13 +260,12 @@
 
     <section id="page-directory" class="page">
       <h2 class="section-title">Stallion Directory</h2>
-      <p class="section-sub">Filter stallions by name, sire line, farm, or region. Tap or press Enter on any card for details.</p>
+      <p class="section-sub">Filter stallions by name, sire line, farm, state, or country. Tap or press Enter on any card for details.</p>
       <div class="toolbar">
-        <input id="searchInput" class="input" type="text" placeholder="Search stallion, sire, or farm..." oninput="renderDirectory()" />
+        <input id="searchInput" class="input" type="text" placeholder="Search stallion, sire, state (KY, FL, NY, CA), or farm..." oninput="renderDirectory()" />
         <select id="regionFilter" class="select" onchange="renderDirectory()">
-          <option value="ALL">All Regions</option>
-          <option value="United States - Kentucky">United States - Kentucky</option>
-          <option value="United States - Florida">United States - Florida</option>
+          <option value="ALL">All Countries</option>
+          <option value="United States">United States</option>
           <option value="Ireland">Ireland</option>
           <option value="England">England</option>
           <option value="Canada">Canada</option>
@@ -285,7 +284,7 @@
             <tr>
               <th>Rank</th>
               <th>Stallion</th>
-              <th>Region</th>
+              <th>Country</th>
               <th>Farm</th>
               <th>Earnings / Roster Note</th>
             </tr>
@@ -297,13 +296,12 @@
 
     <section id="page-farms" class="page">
       <h2 class="section-title">Stud Farms</h2>
-      <p class="section-sub">Thoroughbred breeding operations across Ireland, England, the United States, and Canada. Tap any farm for details.</p>
+      <p class="section-sub">Thoroughbred breeding operations across the United States, Ireland, England, and Canada. Tap any farm for details.</p>
       <div class="toolbar">
-        <input id="farmSearchInput" class="input" type="text" placeholder="Search stud farm or location..." oninput="renderFarms()" />
+        <input id="farmSearchInput" class="input" type="text" placeholder="Search stud farm, city, or state..." oninput="renderFarms()" />
         <select id="farmRegionFilter" class="select" onchange="renderFarms()">
-          <option value="ALL">All Regions</option>
-          <option value="United States - Kentucky">United States - Kentucky</option>
-          <option value="United States - Florida">United States - Florida</option>
+          <option value="ALL">All Countries</option>
+          <option value="United States">United States</option>
           <option value="Ireland">Ireland</option>
           <option value="England">England</option>
           <option value="Canada">Canada</option>
@@ -317,10 +315,9 @@
       <p class="section-sub">Submit a stallion inquiry, claim a sire profile, or request 2027 placement directly from our editorial desk.</p>
       <form id="listingForm" class="form-box" onsubmit="handleSubmit(event)">
         <label> Stallion or Farm Name <input class="input" type="text" name="stallionName" id="stallionName" required placeholder="e.g., Sample Sire" /> </label>
-        <label> Sire / Farm Line <input class="input" type="text" name="pedigreeLine" id="pedigreeLine" required placeholder="e.g., By Sire Name - Standing Farm" /> </label>
-        <label> Region <select class="select" name="stallionRegion" id="stallionRegion">
-          <option value="United States - Kentucky">United States - Kentucky</option>
-          <option value="United States - Florida">United States - Florida</option>
+        <label> Sire / Farm Line <input class="input" type="text" name="pedigreeLine" id="pedigreeLine" required placeholder="e.g., By Sire Name - Standing Farm, State/Country" /> </label>
+        <label> Country <select class="select" name="stallionRegion" id="stallionRegion">
+          <option value="United States">United States</option>
           <option value="Ireland">Ireland</option>
           <option value="England">England</option>
           <option value="Canada">Canada</option>
@@ -334,11 +331,11 @@
         <div class="card">
           <div>
             <div class="card-top">
-              <span class="card-title">About StallionRegistry.com</span>
-              <span class="badge">Editorial Scope</span>
+              <span class="card-title">Mission &amp; Editorial Scope</span>
+              <span class="badge">Independent</span>
             </div>
-            <p class="meta">StallionRegistry.com is an independent international Thoroughbred stallion directory and bloodstock reference portal covering active sires and breeding farms across Kentucky, Florida, Ireland, England, and Canada.</p>
-            <p class="meta">Every listed sire profile highlights sire-line pedigree, black-type progeny achievements, reported progeny earnings standings, and standing farm locations.</p>
+            <p class="meta">StallionRegistry.com is an independent international Thoroughbred stallion directory and bloodstock reference portal built to give breeders and racing professionals direct access to stallion pedigrees, standing farms, and seasonal rosters across the United States, Ireland, England, and Canada.</p>
+            <p class="meta">Each profile highlights sire-line pedigree, black-type achievements, reported progeny earnings standings, and standing farm locations.</p>
           </div>
           <p class="meta" style="font-weight: 600; color: #143326; margin-bottom: 0;">Confirm stud fees with the farm. Not affiliated with listed farms.</p>
         </div>
@@ -349,7 +346,7 @@
               <span class="badge">2027 Rates</span>
             </div>
             <div class="tier-item">
-              <p class="meta"><strong>Standard Stallion Listing ($295 / year):</strong> Stallion profile, sire-line summary, standing farm placement, and regional search indexing.</p>
+              <p class="meta"><strong>Standard Stallion Listing ($295 / year):</strong> Stallion profile, sire-line summary, standing farm placement, and search indexing.</p>
               <a href="mailto:info@stallionregistry.com?subject=Standard%20Stallion%20Listing%20(%24295%2Fyr)" class="btn btn-secondary btn-sm">Reserve Standard ($295)</a>
             </div>
             <div class="tier-item">
@@ -357,7 +354,7 @@
               <a href="mailto:info@stallionregistry.com?subject=Featured%20Stallion%20Placement%20(%24695%2Fyr)" class="btn btn-secondary btn-sm">Reserve Featured ($695)</a>
             </div>
             <div class="tier-item">
-              <p class="meta"><strong>Full Farm Roster ($1,495 / year):</strong> Multi-stallion farm placement with priority regional visibility and roster updates.</p>
+              <p class="meta"><strong>Full Farm Roster ($1,495 / year):</strong> Multi-stallion farm placement with priority visibility and roster updates.</p>
               <a href="mailto:info@stallionregistry.com?subject=Full%20Farm%20Roster%20(%241%2C495%2Fyr)" class="btn btn-secondary btn-sm">Reserve Farm Roster ($1,495)</a>
             </div>
           </div>
@@ -420,19 +417,25 @@
     }
     // Only set featured: true for paid Sponsored listings
     const stallions = [
-      { name: "Into Mischief", region: "United States - Kentucky", line: "By Harlan's Holiday - Spendthrift Farm, KY", farm: "Spendthrift Farm", fee: "", bt: "26 BT winners (reported)", earningsVal: 31010822, earningsText: "$31,010,822", featured: false },
-      { name: "Not This Time", region: "United States - Kentucky", line: "By Giant's Causeway - Taylor Made Stallions, KY", farm: "Taylor Made Stallions", fee: "", bt: "23 BT winners (reported)", earningsVal: 30848553, earningsText: "$30,848,553", featured: false },
-      { name: "Gun Runner", region: "United States - Kentucky", line: "By Candy Ride (ARG) - Three Chimneys Farm, KY", farm: "Three Chimneys Farm", fee: "", bt: "18 BT winners (reported)", earningsVal: 20667916, earningsText: "$20,667,916", featured: false },
-      { name: "Nyquist", region: "United States - Kentucky", line: "By Uncle Mo - Darley, KY", farm: "Darley (KY)", fee: "", bt: "14 BT winners (reported)", earningsVal: 17348068, earningsText: "$17,348,068", featured: false },
-      { name: "Practical Joke", region: "United States - Kentucky", line: "By Into Mischief - Ashford Stud, KY", farm: "Ashford Stud", fee: "", bt: "10 BT winners (reported)", earningsVal: 15253033, earningsText: "$15,253,033", featured: false },
-      { name: "Justify", region: "United States - Kentucky", line: "By Scat Daddy - Ashford Stud, KY", farm: "Ashford Stud", fee: "", bt: "22 BT winners (reported)", earningsVal: 15166873, earningsText: "$15,166,873", featured: false },
-      { name: "Constitution", region: "United States - Kentucky", line: "By Tapit - WinStar Farm, KY", farm: "WinStar Farm", fee: "", bt: "11 BT winners (reported)", earningsVal: 14734608, earningsText: "$14,734,608", featured: false },
-      { name: "Curlin", region: "United States - Kentucky", line: "By Smart Strike - Hill 'n' Dale Farms, KY", farm: "Hill 'n' Dale Farms", fee: "", bt: "11 BT winners (reported)", earningsVal: 14265847, earningsText: "$14,265,847", featured: false },
-      { name: "Liam's Map", region: "United States - Kentucky", line: "By Unbridled's Song - Lane's End, KY", farm: "Lane's End", fee: "", bt: "9 BT winners (reported)", earningsVal: 13964313, earningsText: "$13,964,313", featured: false },
-      { name: "Kantharos", region: "United States - Florida", line: "By Lion Heart - Ocala Stud, FL", farm: "Ocala Stud", fee: "$8,500 ('27 Ocala Stud)", bt: "$6.1M+ earnings (reported)", earningsVal: 6100000, earningsText: "$6,100,000+", featured: false },
-      { name: "Annapolis", region: "United States - Kentucky", line: "By War Front - Claiborne Farm, KY", farm: "Claiborne Farm", fee: "", bt: "Claiborne Roster", earningsVal: 0, earningsText: "Claiborne Roster", featured: false },
-      { name: "Awesome Slew", region: "United States - Florida", line: "By Awesome Again - Ocala Stud, FL", farm: "Ocala Stud", fee: "$4,000 ('27 Ocala Stud)", bt: "Ocala Stud Roster", earningsVal: 0, earningsText: "FL Sire Roster", featured: false },
-      { name: "Win Win Win", region: "United States - Florida", line: "By Hat Trick (JPN) - Ocala Stud, FL", farm: "Ocala Stud", fee: "$5,000 ('27 Ocala Stud)", bt: "Ocala Stud Roster", earningsVal: 0, earningsText: "FL Sire Roster", featured: false },
+      { name: "Into Mischief", region: "United States", line: "By Harlan's Holiday - Spendthrift Farm, KY", farm: "Spendthrift Farm", fee: "", bt: "26 BT winners (reported)", earningsVal: 31010822, earningsText: "$31,010,822", featured: false },
+      { name: "Not This Time", region: "United States", line: "By Giant's Causeway - Taylor Made Stallions, KY", farm: "Taylor Made Stallions", fee: "", bt: "23 BT winners (reported)", earningsVal: 30848553, earningsText: "$30,848,553", featured: false },
+      { name: "Gun Runner", region: "United States", line: "By Candy Ride (ARG) - Three Chimneys Farm, KY", farm: "Three Chimneys Farm", fee: "", bt: "18 BT winners (reported)", earningsVal: 20667916, earningsText: "$20,667,916", featured: false },
+      { name: "Nyquist", region: "United States", line: "By Uncle Mo - Darley, KY", farm: "Darley (KY)", fee: "", bt: "14 BT winners (reported)", earningsVal: 17348068, earningsText: "$17,348,068", featured: false },
+      { name: "Practical Joke", region: "United States", line: "By Into Mischief - Ashford Stud, KY", farm: "Ashford Stud", fee: "", bt: "10 BT winners (reported)", earningsVal: 15253033, earningsText: "$15,253,033", featured: false },
+      { name: "Justify", region: "United States", line: "By Scat Daddy - Ashford Stud, KY", farm: "Ashford Stud", fee: "", bt: "22 BT winners (reported)", earningsVal: 15166873, earningsText: "$15,166,873", featured: false },
+      { name: "Constitution", region: "United States", line: "By Tapit - WinStar Farm, KY", farm: "WinStar Farm", fee: "", bt: "11 BT winners (reported)", earningsVal: 14734608, earningsText: "$14,734,608", featured: false },
+      { name: "Curlin", region: "United States", line: "By Smart Strike - Hill 'n' Dale Farms, KY", farm: "Hill 'n' Dale Farms", fee: "", bt: "11 BT winners (reported)", earningsVal: 14265847, earningsText: "$14,265,847", featured: false },
+      { name: "Liam's Map", region: "United States", line: "By Unbridled's Song - Lane's End, KY", farm: "Lane's End", fee: "", bt: "9 BT winners (reported)", earningsVal: 13964313, earningsText: "$13,964,313", featured: false },
+      { name: "Kantharos", region: "United States", line: "By Lion Heart - Ocala Stud, FL", farm: "Ocala Stud", fee: "$8,500 ('27 Ocala Stud)", bt: "$6.1M+ earnings (reported)", earningsVal: 6100000, earningsText: "$6,100,000+", featured: false },
+      { name: "Annapolis", region: "United States", line: "By War Front - Claiborne Farm, KY", farm: "Claiborne Farm", fee: "", bt: "Claiborne Roster", earningsVal: 0, earningsText: "Claiborne Roster (KY)", featured: false },
+      { name: "Awesome Slew", region: "United States", line: "By Awesome Again - Ocala Stud, FL", farm: "Ocala Stud", fee: "$4,000 ('27 Ocala Stud)", bt: "Ocala Stud Roster", earningsVal: 0, earningsText: "Ocala Stud Roster (FL)", featured: false },
+      { name: "Win Win Win", region: "United States", line: "By Hat Trick (JPN) - Ocala Stud, FL", farm: "Ocala Stud", fee: "$5,000 ('27 Ocala Stud)", bt: "Ocala Stud Roster", earningsVal: 0, earningsText: "Ocala Stud Roster (FL)", featured: false },
+      { name: "Sandman", region: "United States", line: "By Tapit - Rockridge Stud, NY", farm: "Rockridge Stud", fee: "$10,000 ('27 Rockridge Stud)", bt: "G1 Arkansas Derby Winner", earningsVal: 0, earningsText: "New York Roster (NY)", featured: false },
+      { name: "Simplification", region: "United States", line: "By Not This Time - Rockridge Stud, NY", farm: "Rockridge Stud", fee: "$5,000 ('27 Rockridge Stud)", bt: "G2 Fountain of Youth Winner", earningsVal: 0, earningsText: "New York Roster (NY)", featured: false },
+      { name: "Honest Mischief", region: "United States", line: "By Into Mischief - Waldorf Farm / Sequel, NY", farm: "Waldorf Farm / Sequel", fee: "$6,500 ('27 NY Roster)", bt: "Leading NY Sire Line", earningsVal: 0, earningsText: "New York Roster (NY)", featured: false },
+      { name: "Om", region: "United States", line: "By Munnings - Legacy Ranch, CA", farm: "Legacy Ranch", fee: "$5,000 ('27 Legacy Ranch)", bt: "Leading CA Sire", earningsVal: 0, earningsText: "California Roster (CA)", featured: false },
+      { name: "Forbidden Kingdom", region: "United States", line: "By American Pharoah - Legacy Ranch, CA", farm: "Legacy Ranch", fee: "$5,000 ('27 Legacy Ranch)", bt: "G2 San Felipe Winner", earningsVal: 0, earningsText: "California Roster (CA)", featured: false },
+      { name: "Brickyard Ride", region: "United States", line: "By Clubhouse Ride - Rancho San Miguel, CA", farm: "Rancho San Miguel", fee: "$4,000 ('27 Rancho San Miguel)", bt: "G2 San Carlos Winner", earningsVal: 0, earningsText: "California Roster (CA)", featured: false },
       { name: "Auguste Rodin", region: "Ireland", line: "By Deep Impact - Coolmore Stud, IRE", farm: "Coolmore Ireland", fee: "EUR 25,000 ('27 Coolmore)", bt: "Coolmore Roster", earningsVal: 0, earningsText: "EUR 25,000 Fee", featured: false },
       { name: "Sea The Stars", region: "Ireland", line: "By Cape Cross - Gilltown Stud (Aga Khan Studs), IRE", farm: "Gilltown Stud", fee: "", bt: "2027 Roster", earningsVal: 0, earningsText: "Gilltown Stud", featured: false },
       { name: "Night of Thunder (IRE)", region: "Ireland", line: "By Dubawi (IRE) - Kildangan Stud, IRE", farm: "Kildangan Stud", fee: "", bt: "IRE / Darley Roster", earningsVal: 0, earningsText: "Kildangan Stud", featured: false },
@@ -443,23 +446,33 @@
       { name: "Silent Name (JPN)", region: "Canada", line: "Registered Ontario Sire - Adena Springs North, ON", farm: "Adena Springs North", fee: "", bt: "Ontario Roster", earningsVal: 0, earningsText: "Ontario Roster", featured: false }
     ];
     const farms = [
-      { name: "Spendthrift Farm", location: "Lexington, KY", region: "United States - Kentucky", focus: "Commercial & Classic Sires", featured: false },
-      { name: "Taylor Made Farm / Stallions", location: "Nicholasville, KY", region: "United States - Kentucky", focus: "Stallions, Sales & Breeding", featured: false },
-      { name: "Three Chimneys Farm", location: "Midway, KY", region: "United States - Kentucky", focus: "Stallion Roster & Bloodstock", featured: false },
-      { name: "Ashford Stud (Coolmore)", location: "Versailles, KY", region: "United States - Kentucky", focus: "North American Coolmore Sires", featured: false },
-      { name: "WinStar Farm", location: "Versailles, KY", region: "United States - Kentucky", focus: "Stallions & Racing Operation", featured: false },
-      { name: "Hill 'n' Dale Farms", location: "Lexington, KY", region: "United States - Kentucky", focus: "Stallions & Broodmare Band", featured: false },
-      { name: "Lane's End Farm", location: "Versailles, KY", region: "United States - Kentucky", focus: "Stallions, Breeding & Sales", featured: false },
-      { name: "Claiborne Farm", location: "Paris, KY", region: "United States - Kentucky", focus: "Historic Stallion & Breeding Farm", featured: false },
-      { name: "Gainesway Farm", location: "Lexington, KY", region: "United States - Kentucky", focus: "Stallions & Breeding", featured: false },
-      { name: "Airdrie Stud", location: "Midway, KY", region: "United States - Kentucky", focus: "Stallions & Breeding", featured: false },
-      { name: "Darby Dan Farm", location: "Lexington, KY", region: "United States - Kentucky", focus: "Stallions & Breeding", featured: false },
-      { name: "Jonabell Farm", location: "Lexington, KY", region: "United States - Kentucky", focus: "Godolphin / Darley Kentucky", featured: false },
-      { name: "Mill Ridge Farm", location: "Lexington, KY", region: "United States - Kentucky", focus: "Breeding & Consignment", featured: false },
-      { name: "Crestwood Farm", location: "Lexington, KY", region: "United States - Kentucky", focus: "Boarding, Sales & Breeding", featured: false },
-      { name: "Ocala Stud", location: "Ocala, FL", region: "United States - Florida", focus: "Florida Stallions, Training & Sales", featured: false },
-      { name: "Bridlewood Farm", location: "Ocala, FL", region: "United States - Florida", focus: "Breeding, Foaling & Sales Prep", featured: false },
-      { name: "Hidden Brook Farm (Florida)", location: "Williston, FL", region: "United States - Florida", focus: "Breaking, Training & Consignment", featured: false },
+      { name: "Spendthrift Farm", location: "Lexington, KY", region: "United States", focus: "Commercial & Classic Sires", featured: false },
+      { name: "Taylor Made Farm / Stallions", location: "Nicholasville, KY", region: "United States", focus: "Stallions, Sales & Breeding", featured: false },
+      { name: "Three Chimneys Farm", location: "Midway, KY", region: "United States", focus: "Stallion Roster & Bloodstock", featured: false },
+      { name: "Ashford Stud (Coolmore)", location: "Versailles, KY", region: "United States", focus: "North American Coolmore Sires", featured: false },
+      { name: "WinStar Farm", location: "Versailles, KY", region: "United States", focus: "Stallions & Racing Operation", featured: false },
+      { name: "Hill 'n' Dale Farms", location: "Lexington, KY", region: "United States", focus: "Stallions & Broodmare Band", featured: false },
+      { name: "Lane's End Farm", location: "Versailles, KY", region: "United States", focus: "Stallions, Breeding & Sales", featured: false },
+      { name: "Claiborne Farm", location: "Paris, KY", region: "United States", focus: "Historic Stallion & Breeding Farm", featured: false },
+      { name: "Gainesway Farm", location: "Lexington, KY", region: "United States", focus: "Stallions & Breeding", featured: false },
+      { name: "Airdrie Stud", location: "Midway, KY", region: "United States", focus: "Stallions & Breeding", featured: false },
+      { name: "Darby Dan Farm", location: "Lexington, KY", region: "United States", focus: "Stallions & Breeding", featured: false },
+      { name: "Jonabell Farm", location: "Lexington, KY", region: "United States", focus: "Godolphin / Darley Kentucky", featured: false },
+      { name: "Mill Ridge Farm", location: "Lexington, KY", region: "United States", focus: "Breeding & Consignment", featured: false },
+      { name: "Crestwood Farm", location: "Lexington, KY", region: "United States", focus: "Boarding, Sales & Breeding", featured: false },
+      { name: "Ocala Stud", location: "Ocala, FL", region: "United States", focus: "Florida Stallions, Training & Sales", featured: false },
+      { name: "Bridlewood Farm", location: "Ocala, FL", region: "United States", focus: "Breeding, Foaling & Sales Prep", featured: false },
+      { name: "Hidden Brook Farm (Florida)", location: "Williston, FL", region: "United States", focus: "Breaking, Training & Consignment", featured: false },
+      { name: "Rockridge Stud", location: "Hudson, NY", region: "United States", focus: "New York Stallions & Breeding", featured: false },
+      { name: "Sequel Stallions New York", location: "Hudson, NY", region: "United States", focus: "New York Stallions, Sales & Boarding", featured: false },
+      { name: "Waldorf Farm", location: "North Chatham, NY", region: "United States", focus: "New York Stallions & Boarding", featured: false },
+      { name: "McMahon of Saratoga Thoroughbreds", location: "Saratoga Springs, NY", region: "United States", focus: "New York Stallions & Breeding", featured: false },
+      { name: "Keane Stud", location: "Amenia, NY", region: "United States", focus: "New York Breeding & Boarding", featured: false },
+      { name: "Legacy Ranch", location: "Clements, CA", region: "United States", focus: "California Stallions, Training & Foaling", featured: false },
+      { name: "Harris Farms", location: "Coalinga, CA", region: "United States", focus: "California Stallions, Breeding & Racing", featured: false },
+      { name: "Rancho San Miguel", location: "San Miguel, CA", region: "United States", focus: "California Stallions & Boarding", featured: false },
+      { name: "Tommy Town Thoroughbreds", location: "Santa Ynez, CA", region: "United States", focus: "California Breeding & Racing", featured: false },
+      { name: "Barton Thoroughbreds", location: "Santa Ynez, CA", region: "United States", focus: "California Stallions & Sales Prep", featured: false },
       { name: "Coolmore Ireland", location: "Fethard, Co. Tipperary, Ireland", region: "Ireland", focus: "Classic & Group Stallion Roster", featured: false },
       { name: "Gilltown Stud (Aga Khan Studs)", location: "Kilcullen, Co. Kildare, Ireland", region: "Ireland", focus: "Public Stud & Pre-Training", featured: false },
       { name: "Ballylinch Stud", location: "Thomastown, Co. Kilkenny, Ireland", region: "Ireland", focus: "Stallions, Foaling & Sales", featured: false },
@@ -589,7 +602,7 @@
       const feeEl = document.getElementById("modalFee");
       feeEl.textContent = "";
       feeEl.style.display = "none";
-      document.getElementById("modalDetail").textContent = `Primary Focus: ${f.focus} | Region: ${f.region}`;
+      document.getElementById("modalDetail").textContent = `Primary Focus: ${f.focus} | Country: ${f.region}`;
       const profileLink = document.getElementById("modalProfileLink");
       if (profileLink) {
         profileLink.removeAttribute("href");
@@ -645,8 +658,7 @@
     }
     function renderStatsAndRegions() {
       const regions = [
-        { key: "United States - Kentucky", label: "Kentucky, USA" },
-        { key: "United States - Florida", label: "Florida, USA" },
+        { key: "United States", label: "United States (KY · FL · NY · CA)" },
         { key: "Ireland", label: "Ireland" },
         { key: "England", label: "England" },
         { key: "Canada", label: "Canada" }
@@ -658,7 +670,7 @@
           <span>&middot;</span>
           <span>${farms.length} Stud Farms</span>
           <span>&middot;</span>
-          <span>${regions.length} Breeding Regions (KY &middot; FL &middot; IRE &middot; GB &middot; CAN)</span>
+          <span>${regions.length} Jurisdictions (USA &middot; IRE &middot; GB &middot; CAN)</span>
         `;
       }
       const sireBtn = document.getElementById("heroBrowseSiresBtn");
@@ -782,7 +794,7 @@
       notice.textContent = `Opening your email client to send the inquiry for "${name}" to info@stallionregistry.com...`;
       notice.classList.add("show");
       const subject = encodeURIComponent(`Stallion Listing Inquiry: ${name}`);
-      const body = encodeURIComponent(`Stallion: ${name}\nSire / Farm: ${line}\nRegion: ${region}\nContact Email: ${contactEmail}\nNotes / Fee: ${notes}`);
+      const body = encodeURIComponent(`Stallion: ${name}\nSire / Farm: ${line}\nCountry: ${region}\nContact Email: ${contactEmail}\nNotes / Fee: ${notes}`);
       window.location.href = `mailto:info@stallionregistry.com?subject=${subject}&body=${body}`;
       e.target.reset();
     }
