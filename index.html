@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://stallionregistry.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23143326'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='30' fill='%23ffffff'>SR</text></svg>" />
-  <meta property="og:title" content="Thoroughbred Stallion Directory | Sire Standings & Stud Farms | StallionRegistry.com" />
+  <meta property="og:title" content="Thoroughbred Stallion Directory | Sire Standings &amp; Stud Farms | StallionRegistry.com" />
   <meta property="og:description" content="Independent Thoroughbred stallion directory, sire standings, and stud farms across the United States, Ireland, England, and Canada." />
   <meta property="og:url" content="https://stallionregistry.com/" />
   <meta property="og:type" content="website" />
@@ -39,99 +39,356 @@
   }
   </script>
   <style>
-    :root { --red: #d60f26; --red-dark: #a80a1c; --green: #0b5d2a; --green-dark: #143326; --green-light: #e9f5ee; --gold-light: #fdf5e6; --gold: #8a5a00; --bg: #faf8f5; --surface: #ffffff; --text: #18221e; --muted: #4f5d56; --border: #e4dfd5; }
+    :root {
+      --red: #d60f26;
+      --red-dark: #a80a1c;
+      --green: #0b5d2a;
+      --green-dark: #143326;
+      --green-light: #e9f5ee;
+      --gold-light: #fdf5e6;
+      --gold: #8a5a00;
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --text: #18221e;
+      --muted: #4f5d56;
+      --border: #e4dfd5;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { max-width: 100%; overflow-x: hidden; }
-    body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.55; }
-    h2, h3, .section-title, .hero-stallion { font-family: 'Cormorant Garamond', Georgia, serif; letter-spacing: -0.01em; }
-    header { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; }
-    .brand-link { text-decoration: none; display: inline-flex; flex-direction: column; align-items: center; line-height: 1; cursor: pointer; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    h2, h3, .section-title, .hero-stallion {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+    }
+    .brand-link {
+      text-decoration: none;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      cursor: pointer;
+    }
     .brand-top { color: var(--red); font-weight: 900; font-size: 22px; letter-spacing: 0.5px; }
     .brand-rule { width: 100%; border-top: 2px solid var(--red); margin: 3px 0; }
     .brand-bottom { color: var(--green); font-weight: 700; font-size: 10px; letter-spacing: 3px; }
-    .hamburger { width: 42px; height: 42px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; cursor: pointer; }
+    .hamburger {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+    }
     .hamburger span { display: block; width: 20px; height: 2px; background: var(--text); }
     .backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 190; }
     .backdrop.open { display: block; }
-    nav.drawer { position: fixed; top: 0; right: -300px; width: 280px; max-width: 85vw; height: 100vh; background: var(--surface); z-index: 200; padding: 24px 20px; display: flex; flex-direction: column; gap: 8px; box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12); transition: right 0.25s ease; }
+    nav.drawer {
+      position: fixed;
+      top: 0;
+      right: -300px;
+      width: 280px;
+      max-width: 85vw;
+      height: 100vh;
+      background: var(--surface);
+      z-index: 200;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12);
+      transition: right 0.25s ease;
+    }
     nav.drawer.open { right: 0; }
-    .drawer-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; margin-bottom: 8px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 14px; color: var(--muted); }
-    .close-btn { border: none; background: transparent; font-size: 24px; line-height: 1; cursor: pointer; color: var(--text); padding: 4px 8px; }
-    .nav-btn { width: 100%; text-align: left; padding: 12px 14px; border: none; border-radius: 8px; background: transparent; color: var(--text); font-size: 15px; font-weight: 600; cursor: pointer; }
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .close-btn {
+      border: none;
+      background: transparent;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--text);
+      padding: 4px 8px;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
     .nav-btn:hover { background: #f2efe9; }
     .nav-btn.active { background: var(--green-light); color: var(--green); }
     main { max-width: 1060px; margin: 0 auto; padding: 24px 16px 64px; }
     .page { display: none; }
     .page.active { display: block; }
     footer a:hover { text-decoration: underline !important; color: #1d4937 !important; }
-
-    /* Hero + Semantic H1 Logo (exact serif logo on light background) */
-    .hero { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 40px 24px 32px; text-align: center; margin-bottom: 16px; box-shadow: 0 4px 18px rgba(20, 51, 38, 0.04); }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 40px 24px 32px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 18px rgba(20, 51, 38, 0.04);
+    }
     h1.hero-logo { display: inline-block; margin: 0 auto 16px; line-height: 1; }
-    .hero-stallion { display: block; color: var(--red); font-weight: 900; font-size: clamp(42px, 10vw, 68px); line-height: 1; letter-spacing: 1px; }
+    .hero-stallion {
+      display: block;
+      color: var(--red);
+      font-weight: 900;
+      font-size: clamp(42px, 10vw, 68px);
+      line-height: 1;
+      letter-spacing: 1px;
+    }
     .hero-rule { display: block; border-top: 4px solid var(--red); width: 82%; margin: 10px auto; }
-    .hero-registry { display: block; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--green); font-weight: 700; font-size: clamp(18px, 4.5vw, 28px); letter-spacing: 6px; }
+    .hero-registry {
+      display: block;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--green);
+      font-weight: 700;
+      font-size: clamp(18px, 4.5vw, 28px);
+      letter-spacing: 6px;
+    }
     .hero-sub { color: var(--muted); max-width: 650px; margin: 0 auto 22px; font-size: 15px; }
-
-    /* Hero Search Bar */
     .hero-search { display: flex; flex-wrap: wrap; gap: 8px; max-width: 580px; margin: 0 auto 20px; }
-    .hero-search input { flex: 1 1 240px; padding: 12px 14px; border: 1px solid #cfc8ba; border-radius: 8px; font-size: 14px; font-family: inherit; }
+    .hero-search input {
+      flex: 1 1 240px;
+      padding: 12px 14px;
+      border: 1px solid #cfc8ba;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
     .hero-search button { flex: 0 0 auto; }
-
-    /* Mission & Reference Banner */
-    .hero-banner { margin-top: 24px; border-radius: 10px; background: var(--green-dark); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 20px 24px; text-align: left; color: #ffffff; }
-    .hero-banner strong { display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; line-height: 1.15; margin-bottom: 4px; }
+    .hero-banner {
+      margin-top: 24px;
+      border-radius: 10px;
+      background: var(--green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 20px 24px;
+      text-align: left;
+      color: #ffffff;
+    }
+    .hero-banner strong {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.5rem;
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
     .hero-banner span { font-size: 13px; color: #dce9e2; max-width: 680px; display: block; }
-
-    .stats-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; background: var(--green-dark); color: #ffffff; border-radius: 10px; padding: 12px 18px; font-size: 13px; font-weight: 600; margin-bottom: 28px; }
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 22px;
+      background: var(--green-dark);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 28px;
+    }
     .btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-    .btn { display: inline-block; text-decoration: none; padding: 11px 18px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; border: 1px solid transparent; transition: background 0.15s ease, color 0.15s ease; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
     .btn-primary { background: var(--red); color: #fff; }
     .btn-primary:hover { background: var(--red-dark); }
     .btn-secondary { background: var(--surface); color: var(--green); border-color: var(--green); }
     .btn-secondary:hover { background: var(--green-light); }
     .btn-sm { padding: 7px 12px; font-size: 12px; }
-
-    .block-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin: 28px 0 14px; }
+    .block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 28px 0 14px;
+    }
     .section-title { font-size: 1.85rem; font-weight: 700; color: var(--green-dark); }
     .section-sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
     .source-note { font-size: 12px; color: var(--muted); margin: -8px 0 16px; font-weight: 500; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
-    .input, .select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font-family: inherit; font-size: 14px; }
+    .input, .select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+    }
     .toolbar .input { flex: 1 1 220px; }
     .toolbar .select { flex: 0 1 210px; }
-
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px; box-shadow: 0 2px 10px rgba(20, 51, 38, 0.04); display: flex; flex-direction: column; justify-content: space-between; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(20, 51, 38, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
     .card.interactive { cursor: pointer; transition: border-color 0.15s ease, transform 0.15s ease; }
-    .card.interactive:hover, .card.interactive:focus { border-color: var(--green-dark); transform: translateY(-1px); outline: 2px solid rgba(11, 93, 42, 0.25); }
-    .card.sponsored-card { border-color: #d8b878; background: linear-gradient(180deg, #fffdf9 0%, #ffffff 100%); }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .card.interactive:hover, .card.interactive:focus {
+      border-color: var(--green-dark);
+      transform: translateY(-1px);
+      outline: 2px solid rgba(11, 93, 42, 0.25);
+    }
+    .card.sponsored-card {
+      border-color: #d8b878;
+      background: linear-gradient(180deg, #fffdf9 0%, #ffffff 100%);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
     .card-title { font-size: 17px; font-weight: 800; color: var(--text); }
     .badge-group { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-    .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--green-light); color: var(--green); white-space: nowrap; }
-    .badge.sponsored { background: var(--gold-light); color: var(--gold); border: 1px solid #e6cfa0; }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--green-light);
+      color: var(--green);
+      white-space: nowrap;
+    }
+    .badge.sponsored {
+      background: var(--gold-light);
+      color: var(--gold);
+      border: 1px solid #e6cfa0;
+    }
     .meta { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
     .fee-line { font-size: 13px; font-weight: 700; color: var(--green-dark); margin-bottom: 10px; }
-    .stat-line { font-size: 12px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .stat-line {
+      font-size: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .card-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-
-    /* Region Tiles */
-    .region-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 28px; }
-    .region-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; text-align: left; cursor: pointer; transition: border-color 0.15s ease, transform 0.15s ease; }
+    .region-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .region-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
     .region-tile:hover, .region-tile:focus { border-color: var(--green); transform: translateY(-1px); }
     .region-tile strong { display: block; font-size: 15px; color: var(--green-dark); margin-bottom: 4px; }
     .region-tile span { font-size: 12px; color: var(--muted); }
-
-    /* Dark Green CTA Band */
-    .cta-band { background: var(--green-dark); color: #ffffff; border-radius: 12px; padding: 28px 24px; margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .cta-band {
+      background: var(--green-dark);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 28px 24px;
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
     .cta-band h2 { color: #ffffff; font-size: 1.85rem; margin-bottom: 4px; }
     .cta-band p { color: #d7e6de; font-size: 14px; max-width: 560px; }
-
-    .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; display: block; width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
     table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 14px; }
-    th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--green-dark); background: #f2efe9; border-bottom: 2px solid #d5cec0; padding: 10px 10px; text-align: left; white-space: nowrap; }
-    td { padding: 11px 10px; border-bottom: 1px solid #ece7de; color: #1f2a24; font-size: 13px; vertical-align: top; }
+    th {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--green-dark);
+      background: #f2efe9;
+      border-bottom: 2px solid #d5cec0;
+      padding: 10px 10px;
+      text-align: left;
+      white-space: nowrap;
+    }
+    td {
+      padding: 11px 10px;
+      border-bottom: 1px solid #ece7de;
+      color: #1f2a24;
+      font-size: 13px;
+      vertical-align: top;
+    }
     td:last-child, th:last-child { white-space: nowrap; }
     tbody tr { cursor: pointer; }
     tbody tr:hover { background: #f9f7f2; }
@@ -145,14 +402,55 @@
     }
     .tier-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
     .tier-item:last-of-type { border-bottom: none; }
-    .form-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px; max-width: 600px; display: flex; flex-direction: column; gap: 14px; }
+    .form-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
     label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; }
-    .notice { padding: 12px 14px; border-radius: 8px; background: var(--green-light); color: var(--green); font-size: 14px; font-weight: 600; display: none; }
+    .notice {
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--green-light);
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
     .notice.show { display: block; }
-    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 250; align-items: center; justify-content: center; padding: 20px; }
+    .notice.error { background: #fdf2f4; color: var(--red); }
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 250;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
     .modal-backdrop.open { display: flex; }
-    .modal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; max-width: 520px; width: 100%; padding: 24px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18); }
-    .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
     .modal-title { font-size: 1.65rem; font-weight: 700; color: var(--green-dark); line-height: 1.2; }
   </style>
 </head>
@@ -169,7 +467,9 @@
       <span></span>
     </button>
   </header>
+
   <div class="backdrop" id="backdrop" onclick="toggleMenu(false)"></div>
+
   <nav class="drawer" id="drawer" aria-label="Portal Navigation">
     <div class="drawer-header">
       <span>PORTAL MENU</span>
@@ -181,6 +481,7 @@
     <button type="button" class="nav-btn" data-page="farms" onclick="navigate('farms')">Stud Farms</button>
     <button type="button" class="nav-btn" data-page="submit" onclick="navigate('submit')">Submit Listing &amp; About</button>
   </nav>
+
   <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="closeDetailModal(event)">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-header">
@@ -201,6 +502,7 @@
       </div>
     </div>
   </div>
+
   <main>
     <section id="page-home" class="page active">
       <div class="hero">
@@ -314,19 +616,36 @@
       <h2 class="section-title">Submit a Stallion &amp; Registry Info</h2>
       <p class="section-sub">Submit a stallion inquiry, claim a sire profile, or request 2027 placement directly from our editorial desk.</p>
       <form id="listingForm" class="form-box" onsubmit="handleSubmit(event)">
-        <label> Stallion or Farm Name <input class="input" type="text" name="stallionName" id="stallionName" required placeholder="e.g., Sample Sire" /> </label>
-        <label> Sire / Farm Line <input class="input" type="text" name="pedigreeLine" id="pedigreeLine" required placeholder="e.g., By Sire Name - Standing Farm, State/Country" /> </label>
-        <label> Country <select class="select" name="stallionRegion" id="stallionRegion">
-          <option value="United States">United States</option>
-          <option value="Ireland">Ireland</option>
-          <option value="England">England</option>
-          <option value="Canada">Canada</option>
-        </select> </label>
-        <label> Contact Email <input class="input" type="email" name="contactEmail" id="contactEmail" required placeholder="farm@example.com" /> </label>
-        <label> Notes / Stud Fee or Inquiry Details <textarea rows="3" name="stallionNotes" id="stallionNotes" placeholder="Stud fee, mare inquiry, or listing update..."></textarea> </label>
-        <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+        <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
+        <label>
+          Stallion or Farm Name
+          <input class="input" type="text" name="stallionName" id="stallionName" required placeholder="e.g., Sample Sire" />
+        </label>
+        <label>
+          Sire / Farm Line
+          <input class="input" type="text" name="pedigreeLine" id="pedigreeLine" required placeholder="e.g., By Sire Name - Standing Farm, State/Country" />
+        </label>
+        <label>
+          Country
+          <select class="select" name="stallionRegion" id="stallionRegion">
+            <option value="United States">United States</option>
+            <option value="Ireland">Ireland</option>
+            <option value="England">England</option>
+            <option value="Canada">Canada</option>
+          </select>
+        </label>
+        <label>
+          Contact Email
+          <input class="input" type="email" name="contactEmail" id="contactEmail" required placeholder="farm@example.com" />
+        </label>
+        <label>
+          Notes / Stud Fee or Inquiry Details
+          <textarea rows="3" name="stallionNotes" id="stallionNotes" placeholder="Stud fee, mare inquiry, or listing update..."></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary" id="submitListingBtn">Submit Inquiry</button>
         <div id="submitNotice" class="notice"></div>
       </form>
+
       <div class="grid" style="margin-top: 28px;">
         <div class="card">
           <div>
@@ -339,6 +658,7 @@
           </div>
           <p class="meta" style="font-weight: 600; color: #143326; margin-bottom: 0;">Confirm stud fees with the farm. Not affiliated with listed farms.</p>
         </div>
+
         <div class="card">
           <div>
             <div class="card-top">
@@ -347,22 +667,23 @@
             </div>
             <div class="tier-item">
               <p class="meta"><strong>Standard Stallion Listing ($295 / year):</strong> Stallion profile, sire-line summary, standing farm placement, and search indexing.</p>
-              <a href="mailto:info@stallionregistry.com?subject=Standard%20Stallion%20Listing%20(%24295%2Fyr)" class="btn btn-secondary btn-sm">Reserve Standard ($295)</a>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="selectListingTier('Standard Stallion Listing ($295 / year)')">Reserve Standard ($295)</button>
             </div>
             <div class="tier-item">
               <p class="meta"><strong>Featured Stallion Placement ($695 / year):</strong> Priority homepage and leaderboard visibility, stud fee updates, and direct farm inquiry routing.</p>
-              <a href="mailto:info@stallionregistry.com?subject=Featured%20Stallion%20Placement%20(%24695%2Fyr)" class="btn btn-secondary btn-sm">Reserve Featured ($695)</a>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="selectListingTier('Featured Stallion Placement ($695 / year)')">Reserve Featured ($695)</button>
             </div>
             <div class="tier-item">
               <p class="meta"><strong>Full Farm Roster ($1,495 / year):</strong> Multi-stallion farm placement with priority visibility and roster updates.</p>
-              <a href="mailto:info@stallionregistry.com?subject=Full%20Farm%20Roster%20(%241%2C495%2Fyr)" class="btn btn-secondary btn-sm">Reserve Farm Roster ($1,495)</a>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="selectListingTier('Full Farm Roster ($1,495 / year)')">Reserve Farm Roster ($1,495)</button>
             </div>
           </div>
-          <p class="meta" style="margin-bottom: 0;">Questions or custom sponsorship: <a href="mailto:info@stallionregistry.com" style="color: #143326; font-weight: 700; text-decoration: underline;">info@stallionregistry.com</a>.</p>
+          <p class="meta" style="margin-bottom: 0;">Use the inquiry form above for confidential season, syndicate, or listing requests.</p>
         </div>
       </div>
     </section>
   </main>
+
   <footer style="max-width: 960px; margin: 36px auto 28px; padding: 20px 24px; background: #ffffff; border: 1px solid #e4dfd5; border-radius: 10px; font-size: 13px; color: #3d4a44;">
     <div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; margin-bottom: 12px;">
       <strong style="color: #143326; font-size: 14px;">StallionRegistry.com</strong>
@@ -377,16 +698,13 @@
       </div>
     </div>
     <div style="font-size: 12px; color: #5c6670; line-height: 1.5;">
-      Confirm stud fees with the farm. Not affiliated with listed farms. &copy; StallionRegistry.com <a href="mailto:info@stallionregistry.com" style="color: #143326; text-decoration: none; font-weight: 700;">info@stallionregistry.com</a>
+      Confirm stud fees with the farm. Not affiliated with listed farms. &copy; StallionRegistry.com
     </div>
   </footer>
+
   <script>
-    // 1. Paste your Formspree endpoint URL below (e.g., "https://formspree.io/f/your_form_id")
-    const FORMSPREE_ENDPOINT = "";
-
-    // 2. Flip to true once /stallions/<slug>/ pages are live and verified
+    const WEB3FORMS_ACCESS_KEY = "55d58fb1-0132-4394-aa48-9c8842fa79f6";
     const ENABLE_PROFILE_LINKS = false;
-
     const VALID_PAGES = ["home", "directory", "leaderboard", "farms", "submit"];
     const STALLION_PROFILE_SLUGS = {
       "Into Mischief": "into-mischief",
@@ -407,6 +725,7 @@
       const slug = STALLION_PROFILE_SLUGS[stallionName];
       return slug ? `/stallions/${slug}/` : null;
     }
+
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -415,7 +734,7 @@
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
     }
-    // Only set featured: true for paid Sponsored listings
+
     const stallions = [
       { name: "Into Mischief", region: "United States", line: "By Harlan's Holiday - Spendthrift Farm, KY", farm: "Spendthrift Farm", fee: "", bt: "26 BT winners (reported)", earningsVal: 31010822, earningsText: "$31,010,822", featured: false },
       { name: "Not This Time", region: "United States", line: "By Giant's Causeway - Taylor Made Stallions, KY", farm: "Taylor Made Stallions", fee: "", bt: "23 BT winners (reported)", earningsVal: 30848553, earningsText: "$30,848,553", featured: false },
@@ -445,6 +764,7 @@
       { name: "Shaman Ghost", region: "Canada", line: "Registered Ontario Sire - Adena Springs North, ON", farm: "Adena Springs North", fee: "", bt: "Ontario Roster", earningsVal: 0, earningsText: "Ontario Roster", featured: false },
       { name: "Silent Name (JPN)", region: "Canada", line: "Registered Ontario Sire - Adena Springs North, ON", farm: "Adena Springs North", fee: "", bt: "Ontario Roster", earningsVal: 0, earningsText: "Ontario Roster", featured: false }
     ];
+
     const farms = [
       { name: "Spendthrift Farm", location: "Lexington, KY", region: "United States", focus: "Commercial & Classic Sires", featured: false },
       { name: "Taylor Made Farm / Stallions", location: "Nicholasville, KY", region: "United States", focus: "Stallions, Sales & Breeding", featured: false },
@@ -494,6 +814,7 @@
       { name: "Tara Horse Farm", location: "Niagara-on-the-Lake, ON, Canada", region: "Canada", focus: "Ontario Breeding & Stallions", featured: false },
       { name: "Highfield Stock Farm", location: "Alberta, Canada", region: "Canada", focus: "Western Canadian Thoroughbreds", featured: false }
     ];
+
     function toggleMenu(open) {
       const drawer = document.getElementById("drawer");
       const backdrop = document.getElementById("backdrop");
@@ -505,6 +826,7 @@
         backdrop.classList.remove("open");
       }
     }
+
     function applyPageView(pageId) {
       const map = { contact: "submit", "submit-listing": "submit", about: "submit" };
       const id = VALID_PAGES.includes(map[pageId] || pageId) ? (map[pageId] || pageId) : "home";
@@ -516,21 +838,41 @@
       });
       toggleMenu(false);
     }
+
     function navigate(pageId) {
       const map = { contact: "submit", "submit-listing": "submit", about: "submit" };
       const id = VALID_PAGES.includes(map[pageId] || pageId) ? (map[pageId] || pageId) : "home";
       applyPageView(id);
       if (window.location.hash !== "#" + id) {
-        try { history.pushState(null, "", "#" + id); } catch (_) { window.location.hash = id; }
+        try {
+          history.pushState(null, "", "#" + id);
+        } catch (_) {
+          window.location.hash = id;
+        }
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+
+    function selectListingTier(tierLabel) {
+      navigate("submit");
+      const notesField = document.getElementById("stallionNotes");
+      const nameField = document.getElementById("stallionName");
+      if (notesField) {
+        notesField.value = `Interested in: ${tierLabel}`;
+        notesField.focus();
+      }
+      if (nameField && !nameField.value) {
+        nameField.placeholder = "Stallion or Farm Name";
+      }
+    }
+
     function handleCardKey(e, fn) {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         fn();
       }
     }
+
     function runHeroSearch(e) {
       e.preventDefault();
       const q = (document.getElementById("heroSearchInput").value || "").trim();
@@ -539,12 +881,14 @@
       renderDirectory();
       navigate("directory");
     }
+
     function browseRegion(regionName) {
       document.getElementById("searchInput").value = "";
       document.getElementById("regionFilter").value = regionName;
       renderDirectory();
       navigate("directory");
     }
+
     function inquireAboutStallion(idx) {
       const s = stallions[idx];
       if (!s) return;
@@ -557,10 +901,12 @@
       if (lineField) lineField.value = s.line;
       if (regionField) regionField.value = s.region;
     }
+
     function focusModal() {
       const closeBtn = document.getElementById("modalCloseBtn");
       if (closeBtn) closeBtn.focus();
     }
+
     function openStallionModal(idx) {
       const s = stallions[idx];
       if (!s) return;
@@ -592,6 +938,7 @@
       document.getElementById("detailModal").classList.add("open");
       focusModal();
     }
+
     function openFarmModal(idx) {
       const f = farms[idx];
       if (!f) return;
@@ -621,6 +968,7 @@
       document.getElementById("detailModal").classList.add("open");
       focusModal();
     }
+
     function closeDetailModal() {
       const modal = document.getElementById("detailModal");
       if (!modal.classList.contains("open")) return;
@@ -629,6 +977,7 @@
         lastFocusedElement.focus();
       }
     }
+
     function renderStallionCard(s, idx) {
       const feeHtml = s.fee ? `<p class="fee-line">Published Fee: ${escapeHtml(s.fee)}</p>` : "";
       return `
@@ -656,6 +1005,7 @@
         </article>
       `;
     }
+
     function renderStatsAndRegions() {
       const regions = [
         { key: "United States", label: "United States (KY · FL · NY · CA)" },
@@ -677,7 +1027,6 @@
       if (sireBtn) sireBtn.textContent = `Browse All ${stallions.length} Sires`;
       const farmBtn = document.getElementById("heroBrowseFarmsBtn");
       if (farmBtn) farmBtn.textContent = `${farms.length} Stud Farms`;
-
       const regionGrid = document.getElementById("regionGrid");
       if (regionGrid) {
         regionGrid.innerHTML = regions.map(r => {
@@ -692,6 +1041,7 @@
         }).join("");
       }
     }
+
     function renderLeadingSires() {
       const grid = document.getElementById("leadingGrid");
       if (!grid) return;
@@ -701,6 +1051,7 @@
         .slice(0, 3);
       grid.innerHTML = topSires.map(({ s, idx }) => renderStallionCard(s, idx)).join("");
     }
+
     function renderDirectory() {
       const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
       const region = document.getElementById("regionFilter").value;
@@ -715,6 +1066,7 @@
         .sort((a, b) => (b.s.featured ? 1 : 0) - (a.s.featured ? 1 : 0));
       grid.innerHTML = filtered.map(({ s, idx }) => renderStallionCard(s, idx)).join("") || `<div class="card"><p class="meta">No matching stallions found.</p></div>`;
     }
+
     function renderLeaderboard() {
       const tbody = document.getElementById("leaderboardBody");
       if (!tbody || typeof stallions === "undefined") return;
@@ -737,6 +1089,7 @@
         `;
       }).join("");
     }
+
     function renderFarms() {
       const q = (document.getElementById("farmSearchInput").value || "").toLowerCase().trim();
       const region = document.getElementById("farmRegionFilter").value;
@@ -767,47 +1120,79 @@
         </article>
       `).join("") || `<div class="card"><p class="meta">No matching stud farms found.</p></div>`;
     }
+
     async function handleSubmit(e) {
       e.preventDefault();
+      const form = e.target;
+      const botCheck = form.querySelector('input[name="botcheck"]');
+      if (botCheck && botCheck.checked) return;
+
       const name = document.getElementById("stallionName").value.trim();
       const line = document.getElementById("pedigreeLine").value.trim();
       const region = document.getElementById("stallionRegion").value;
       const contactEmail = document.getElementById("contactEmail").value.trim();
       const notes = document.getElementById("stallionNotes").value.trim();
       const notice = document.getElementById("submitNotice");
-      if (!name || !line) return;
-      if (FORMSPREE_ENDPOINT) {
-        try {
-          const res = await fetch(FORMSPREE_ENDPOINT, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify({ stallionName: name, pedigreeLine: line, region, contactEmail, notes })
-          });
-          if (res.ok) {
-            notice.textContent = `Thank you! Your inquiry for "${name}" has been received for review.`;
-            notice.classList.add("show");
-            e.target.reset();
-            return;
-          }
-        } catch (_) {}
+      const btn = document.getElementById("submitListingBtn");
+
+      if (!name || !line || !contactEmail) return;
+      notice.classList.remove("error");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Sending...";
       }
-      notice.textContent = `Opening your email client to send the inquiry for "${name}" to info@stallionregistry.com...`;
-      notice.classList.add("show");
-      const subject = encodeURIComponent(`Stallion Listing Inquiry: ${name}`);
-      const body = encodeURIComponent(`Stallion: ${name}\nSire / Farm: ${line}\nCountry: ${region}\nContact Email: ${contactEmail}\nNotes / Fee: ${notes}`);
-      window.location.href = `mailto:info@stallionregistry.com?subject=${subject}&body=${body}`;
-      e.target.reset();
+
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: `StallionRegistry.com Inquiry: ${name}`,
+            from_name: "StallionRegistry.com",
+            stallion_or_farm: name,
+            sire_or_farm_line: line,
+            country: region,
+            reply_to: contactEmail,
+            contact_email: contactEmail,
+            notes: notes
+          })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          notice.textContent = `Thank you! Your inquiry for "${name}" has been sent to our desk.`;
+          notice.classList.add("show");
+          form.reset();
+        } else {
+          notice.textContent = "Could not send inquiry right now. Please try again in a moment.";
+          notice.classList.add("show", "error");
+        }
+      } catch (_) {
+        notice.textContent = "Network error while sending inquiry. Please check your connection and try again.";
+        notice.classList.add("show", "error");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Submit Inquiry";
+        }
+      }
     }
+
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
         closeDetailModal();
         toggleMenu(false);
       }
     });
+
     window.addEventListener("hashchange", () => {
       const hashPage = (window.location.hash || "").replace(/^#/, "");
       applyPageView(hashPage || "home");
     });
+
     try { renderStatsAndRegions(); } catch (e) {}
     try { renderLeadingSires(); } catch (e) {}
     try { renderDirectory(); } catch (e) {}
