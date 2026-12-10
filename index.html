@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thoroughbred Stallion Directory | Sire Standings &amp; Stud Farms | StallionRegistry.com</title>
-  <meta name="description" content="StallionRegistry.com - Independent Thoroughbred stallion directory, sire standings, and stud farms across the United States, Ireland, England, and Canada." />
+  <meta name="description" content="StallionRegistry.com - Independent Thoroughbred stallion directory, sire standings, and stud farms across the United States, Ireland, England, Canada, and the United Arab Emirates." />
   <link rel="canonical" href="https://stallionregistry.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23143326'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='30' fill='%23ffffff'>SR</text></svg>" />
   <meta property="og:title" content="Thoroughbred Stallion Directory | Sire Standings &amp; Stud Farms | StallionRegistry.com" />
-  <meta property="og:description" content="Independent Thoroughbred stallion directory, sire standings, and stud farms across the United States, Ireland, England, and Canada." />
+  <meta property="og:description" content="Independent Thoroughbred stallion directory, sire standings, and stud farms across the United States, Ireland, England, Canada, and the United Arab Emirates." />
   <meta property="og:url" content="https://stallionregistry.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="StallionRegistry.com" />
@@ -26,7 +26,7 @@
     "@type": "WebSite",
     "name": "StallionRegistry.com",
     "url": "https://stallionregistry.com/",
-    "description": "Independent international Thoroughbred stallion directory, sire standings, and stud farm registry across the United States, Ireland, England, and Canada."
+    "description": "Independent international Thoroughbred stallion directory, sire standings, and stud farm registry across the United States, Ireland, England, Canada, and the United Arab Emirates."
   }
   </script>
   <script type="application/ld+json">
@@ -341,7 +341,7 @@
     .card-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
     .region-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
       gap: 12px;
       margin-bottom: 28px;
     }
@@ -524,7 +524,7 @@
           <span class="hero-registry">REGISTRY</span>
         </h1>
         <p class="hero-sub">
-          An independent international Thoroughbred stallion directory, sire standings tracker, and stud farm registry serving breeders across the United States (KY · FL · NY · CA), Ireland, England, and Canada.
+          An independent international Thoroughbred stallion directory, sire standings tracker, and stud farm registry serving breeders across the United States (KY · FL · NY · CA), Ireland, England, Canada, and the United Arab Emirates.
         </p>
         <form class="hero-search" onsubmit="runHeroSearch(event)">
           <input id="heroSearchInput" type="text" placeholder="Search stallion, sire line, state, country, or stud farm..." aria-label="Search stallions" />
@@ -538,7 +538,7 @@
         <div class="hero-banner">
           <div>
             <strong>Our Mission</strong>
-            <span>To provide breeders, bloodstock agents, and racing enthusiasts with a clear, independent reference to active Thoroughbred stallions, sire lines, and stud farms across the United States, Ireland, England, and Canada.</span>
+            <span>To provide breeders, bloodstock agents, and racing enthusiasts with a clear, independent reference to active Thoroughbred stallions, sire lines, and stud farms across the United States, Ireland, England, Canada, and the United Arab Emirates.</span>
           </div>
           <button type="button" class="btn btn-primary btn-sm" onclick="navigate('submit')">List a Stallion</button>
         </div>
@@ -549,7 +549,7 @@
         <span>&middot;</span>
         <span>Stud Farms</span>
         <span>&middot;</span>
-        <span>4 Jurisdictions (USA &middot; IRE &middot; GB &middot; CAN)</span>
+        <span>5 Jurisdictions (USA &middot; IRE &middot; GB &middot; CAN &middot; UAE)</span>
       </div>
 
       <div class="block-head">
@@ -583,6 +583,7 @@
           <option value="Ireland">Ireland</option>
           <option value="England">England</option>
           <option value="Canada">Canada</option>
+          <option value="United Arab Emirates">United Arab Emirates</option>
         </select>
       </div>
       <div id="directoryGrid" class="grid"></div>
@@ -610,7 +611,7 @@
 
     <section id="page-farms" class="page">
       <h2 class="section-title">Stud Farms</h2>
-      <p class="section-sub">Thoroughbred breeding operations across the United States, Ireland, England, and Canada—showing active stallions standing at each farm. Tap any farm for details.</p>
+      <p class="section-sub">Thoroughbred breeding operations across the United States, Ireland, England, Canada, and the United Arab Emirates—showing stallions standing at each farm. Tap any farm for details.</p>
       <div class="toolbar">
         <input id="farmSearchInput" class="input" type="text" placeholder="Search stud farm, city, state, country, or standing stallion..." oninput="renderFarms()" />
         <select id="farmRegionFilter" class="select" onchange="renderFarms()">
@@ -619,6 +620,7 @@
           <option value="Ireland">Ireland</option>
           <option value="England">England</option>
           <option value="Canada">Canada</option>
+          <option value="United Arab Emirates">United Arab Emirates</option>
         </select>
       </div>
       <div id="farmsGrid" class="grid"></div>
@@ -644,6 +646,7 @@
             <option value="Ireland">Ireland</option>
             <option value="England">England</option>
             <option value="Canada">Canada</option>
+            <option value="United Arab Emirates">United Arab Emirates</option>
           </select>
         </label>
         <label>
@@ -665,7 +668,7 @@
               <span class="card-title">Mission &amp; Editorial Scope</span>
               <span class="badge">Independent</span>
             </div>
-            <p class="meta">StallionRegistry.com is an independent international Thoroughbred stallion directory and bloodstock reference portal built to give breeders and racing professionals direct access to stallion pedigrees, standing farms, and seasonal rosters across the United States, Ireland, England, and Canada.</p>
+            <p class="meta">StallionRegistry.com is an independent international Thoroughbred stallion directory and bloodstock reference portal built to give breeders and racing professionals direct access to stallion pedigrees, standing farms, and seasonal rosters across the United States, Ireland, England, Canada, and the United Arab Emirates.</p>
             <p class="meta">Each profile highlights sire-line pedigree, black-type achievements, reported progeny earnings standings, and standing farm locations.</p>
           </div>
           <p class="meta" style="font-weight: 600; color: #143326; margin-bottom: 0;">Confirm stud fees with the farm. Not affiliated with listed farms.</p>
@@ -748,9 +751,9 @@
     }
 
     const stallions = [
-      // United States - Kentucky
+      // United States - Kentucky Leading & Multi-Sire Rosters
       { name: "Into Mischief", region: "United States", line: "By Harlan's Holiday - Spendthrift Farm, KY", farm: "Spendthrift Farm", fee: "", bt: "26 BT winners (reported)", earningsVal: 31010822, earningsText: "$31,010,822", featured: false },
-      { name: "Not This Time", region: "United States", line: "By Giant's Causeway - Taylor Made Stallions, KY", farm: "Taylor Made Stallions", fee: "", bt: "23 BT winners (reported)", earningsVal: 30848553, earningsText: "$30,848,553", featured: false },
+      { name: "Not This Time", region: "United States", line: "By Giant's Causeway - Taylor Made Farm / Stallions, KY", farm: "Taylor Made Farm / Stallions", fee: "", bt: "23 BT winners (reported)", earningsVal: 30848553, earningsText: "$30,848,553", featured: false },
       { name: "Gun Runner", region: "United States", line: "By Candy Ride (ARG) - Three Chimneys Farm, KY", farm: "Three Chimneys Farm", fee: "Private ('27 Three Chimneys)", bt: "18 BT winners (reported)", earningsVal: 20667916, earningsText: "$20,667,916", featured: false },
       { name: "Nyquist", region: "United States", line: "By Uncle Mo - Jonabell Farm, KY", farm: "Jonabell Farm", fee: "", bt: "14 BT winners (reported)", earningsVal: 17348068, earningsText: "$17,348,068", featured: false },
       { name: "Practical Joke", region: "United States", line: "By Into Mischief - Ashford Stud, KY", farm: "Ashford Stud", fee: "", bt: "10 BT winners (reported)", earningsVal: 15253033, earningsText: "$15,253,033", featured: false },
@@ -777,7 +780,7 @@
       // United States - New York
       { name: "Sandman", region: "United States", line: "By Tapit - Rockridge Stud, NY", farm: "Rockridge Stud", fee: "$10,000 ('27 Rockridge Stud)", bt: "G1 Arkansas Derby Winner", earningsVal: 0, earningsText: "New York Roster (NY)", featured: false },
       { name: "Simplification", region: "United States", line: "By Not This Time - Rockridge Stud, NY", farm: "Rockridge Stud", fee: "$5,000 ('27 Rockridge Stud)", bt: "G2 Fountain of Youth Winner", earningsVal: 0, earningsText: "New York Roster (NY)", featured: false },
-      { name: "Honest Mischief", region: "United States", line: "By Into Mischief - Waldorf Farm / Sequel, NY", farm: "Waldorf Farm", fee: "$6,500 ('27 NY Roster)", bt: "Leading NY Sire Line", earningsVal: 0, earningsText: "New York Roster (NY)", featured: false },
+      { name: "Honest Mischief", region: "United States", line: "By Into Mischief - Waldorf Farm, NY", farm: "Waldorf Farm", fee: "$6,500 ('27 NY Roster)", bt: "Leading NY Sire Line", earningsVal: 0, earningsText: "New York Roster (NY)", featured: false },
       { name: "Central Banker", region: "United States", line: "By Speightstown - McMahon of Saratoga Thoroughbreds, NY", farm: "McMahon of Saratoga Thoroughbreds", fee: "", bt: "New York Sire Roster", earningsVal: 0, earningsText: "New York Roster (NY)", featured: false },
       { name: "Americanrevolution", region: "United States", line: "By Constitution - Rockridge Stud, NY", farm: "Rockridge Stud", fee: "", bt: "G1 Cigar Mile Winner", earningsVal: 0, earningsText: "New York Roster (NY)", featured: false },
 
@@ -833,48 +836,137 @@
     ];
 
     const farms = [
-      // United States - Kentucky
-      { name: "Spendthrift Farm", location: "Lexington, KY, United States", region: "United States", focus: "Commercial & Classic Sires", standingSires: ["Into Mischief"], featured: false },
-      { name: "Taylor Made Farm / Stallions", location: "Nicholasville, KY, United States", region: "United States", focus: "Stallions, Sales & Breeding", standingSires: ["Not This Time"], featured: false },
-      { name: "Three Chimneys Farm", location: "Midway, KY, United States", region: "United States", focus: "Stallion Roster & Bloodstock", standingSires: ["Gun Runner", "Gun Pilot", "Newgate", "Ottinho", "Funtastic"], featured: false },
-      { name: "Ashford Stud", location: "Versailles, KY, United States", region: "United States", focus: "North American Stallion Roster", standingSires: ["Practical Joke", "Justify", "Munnings"], featured: false },
-      { name: "WinStar Farm", location: "Versailles, KY, United States", region: "United States", focus: "Stallions & Racing Operation", standingSires: ["Constitution"], featured: false },
-      { name: "Hill 'n' Dale Farms", location: "Lexington, KY, United States", region: "United States", focus: "Stallions & Broodmare Band", standingSires: ["Curlin"], featured: false },
-      { name: "Lane's End Farm", location: "Versailles, KY, United States", region: "United States", focus: "Stallions, Breeding & Sales", standingSires: ["Liam's Map", "Quality Road", "Flightline"], featured: false },
-      { name: "Claiborne Farm", location: "Paris, KY, United States", region: "United States", focus: "Historic Stallion & Breeding Farm", standingSires: ["Annapolis"], featured: false },
-      { name: "Gainesway Farm", location: "Lexington, KY, United States", region: "United States", focus: "Stallions & Breeding", standingSires: ["Tapit"], featured: false },
-      { name: "Airdrie Stud", location: "Midway, KY, United States", region: "United States", focus: "Stallions & Breeding", standingSires: [], featured: false },
-      { name: "Darby Dan Farm", location: "Lexington, KY, United States", region: "United States", focus: "Stallions & Breeding", standingSires: [], featured: false },
-      { name: "Jonabell Farm", location: "Lexington, KY, United States", region: "United States", focus: "Kentucky Stallion & Breeding Farm", standingSires: ["Nyquist"], featured: false },
-      { name: "Mill Ridge Farm", location: "Lexington, KY, United States", region: "United States", focus: "Breeding & Consignment", standingSires: [], featured: false },
+      // United States - Kentucky (Multi-Sire Rosters)
+      {
+        name: "Taylor Made Farm / Stallions",
+        location: "Nicholasville, KY, United States",
+        region: "United States",
+        focus: "Stallions, Sales & Breeding (Multi-Sire Roster)",
+        standingSires: [
+          "Not This Time", "Instagrand", "Maclean's Music", "Midnight Lute", "Mshawish",
+          "California Chrome", "Uncle Lino", "Tacitus", "Vekoma", "Volatile",
+          "Chess Chief", "Crowned", "Fierceness", "Gilded Age", "Hot Rod Charlie",
+          "Maxfield", "Silver State", "Tiz the Law", "Unbridled's Song (Sire Line)", "Yorkton"
+        ],
+        featured: false
+      },
+      {
+        name: "Spendthrift Farm",
+        location: "Lexington, KY, United States",
+        region: "United States",
+        focus: "Commercial & Classic Sires (Multi-Sire Roster)",
+        standingSires: [
+          "Into Mischief", "Authentic", "Bolt d'Oro", "Cyberknife", "Goldencents",
+          "Hit Show", "Jackie's Warrior", "Lord Nelson", "Mitole", "Mo Forza",
+          "Mor Spirit", "Omaha Beach", "Palace Malice", "Rock Your World", "Tiznow (Sire Line)",
+          "Vino Rosso", "Volatile (Share / Roster)", "Yaupon"
+        ],
+        featured: false
+      },
+      {
+        name: "Three Chimneys Farm",
+        location: "Midway, KY, United States",
+        region: "United States",
+        focus: "Stallion Roster & Bloodstock",
+        standingSires: ["Gun Runner", "Gun Pilot", "Newgate", "Ottinho", "Funtastic"],
+        featured: false
+      },
+      {
+        name: "Ashford Stud",
+        location: "Versailles, KY, United States",
+        region: "United States",
+        focus: "North American Stallion Roster",
+        standingSires: [
+          "Practical Joke", "Justify", "Munnings", "American Pharoah", "Cupid",
+          "D' Coach", "Forte", "Golden Pal", "Hootenanny", "Mendelssohn",
+          "Mo Town", "Oscar Performance", "Sierra Leone", "Tepin (Sire Line)", "Uncle Mo"
+        ],
+        featured: false
+      },
+      {
+        name: "WinStar Farm",
+        location: "Versailles, KY, United States",
+        region: "United States",
+        focus: "Stallions & Racing Operation",
+        standingSires: [
+          "Constitution", "Audible", "Caravaggio", "Distorted Humor (Sire Line)",
+          "Global Campaign", "Heart to Heart", " Improbable", "Jack Christopher",
+          "Kansas City Chiefs", "Mind Control", "Paynter", "Speightstown", "Tom's d'Etat"
+        ],
+        featured: false
+      },
+      {
+        name: "Hill 'n' Dale Farms",
+        location: "Lexington, KY, United States",
+        region: "United States",
+        focus: "Stallions & Broodmare Band",
+        standingSires: [
+          "Curlin", "Army Mule", "Candy Ride (ARG)", "Country Grammer",
+          "Exaggerator", "Good Magic", "Katmandu", "Maclean's Music (Roster)",
+          "Maximus Mischief", "Monomoy Girl (Sire Line)", "Speakerphone"
+        ],
+        featured: false
+      },
+      {
+        name: "Lane's End Farm",
+        location: "Versailles, KY, United States",
+        region: "United States",
+        focus: "Stallions, Breeding & Sales",
+        standingSires: [
+          "Liam's Map", "Quality Road", "Flightline", "Catalina Cruiser",
+          "City of Light", "Code of Honor", "Connect", "Cupid (Roster)",
+          "Game Winner", "Honor A. P.", "Mineshaft", "Noble Mission (GB)", "Twirling Candy"
+        ],
+        featured: false
+      },
+      {
+        name: "Claiborne Farm",
+        location: "Paris, KY, United States",
+        region: "United States",
+        focus: "Historic Stallion & Breeding Farm",
+        standingSires: ["Annapolis", "Blame", "First Samurai", "Lea", "Mastery", "Runhappy", "Silver State", "War of Will"],
+        featured: false
+      },
+      {
+        name: "Gainesway Farm",
+        location: "Lexington, KY, United States",
+        region: "United States",
+        focus: "Stallions & Breeding",
+        standingSires: ["Tapit", "Afleet Alex", "Anchor Down", "Karakontie (JPN)", "McKinzie", "Mount Nelson (GB)", "Raging Bull (FR)", "Signalman", "Tapwrit"],
+        featured: false
+      },
+      { name: "Airdrie Stud", location: "Midway, KY, United States", region: "United States", focus: "Stallions & Breeding", standingSires: ["Cairo Prince", "Creative Cause", "Divisidero", "Flatter", "Honor Code", "Upstart", "War Correspondent"], featured: false },
+      { name: "Darby Dan Farm", location: "Lexington, KY, United States", region: "United States", focus: "Stallions & Breeding", standingSires: ["Dialed In", "Fireball", "Mineshaft (Roster)", "Shancelot", "Tapizar"], featured: false },
+      { name: "Jonabell Farm", location: "Lexington, KY, United States", region: "United States", focus: "Kentucky Stallion & Breeding Farm", standingSires: ["Nyquist", "Alpha", "Bernardini (Sire Line)", "Commands (Sire Line)", "Frosted", "Hard Spun", "Medaglia d'Oro", "Street Boss", "Street Sense"], featured: false },
+      { name: "Mill Ridge Farm", location: "Lexington, KY, United States", region: "United States", focus: "Breeding & Consignment", standingSires: ["Oscar Performance (Roster)", "World of Trouble"], featured: false },
       { name: "Crestwood Farm", location: "Lexington, KY, United States", region: "United States", focus: "Boarding, Sales & Breeding", standingSires: [], featured: false },
 
       // United States - Florida
-      { name: "Ocala Stud", location: "Ocala, FL, United States", region: "United States", focus: "Florida Stallions, Training & Sales", standingSires: ["Kantharos", "Awesome Slew", "Win Win Win", "Bucchero"], featured: false },
+      { name: "Ocala Stud", location: "Ocala, FL, United States", region: "United States", focus: "Florida Stallions, Training & Sales", standingSires: ["Kantharos", "Awesome Slew", "Win Win Win", "Bucchero", "Adios Charlie", "Colonel Liam", "Girvin", "High Cotton", "Khozan", "Neolithic", "Uncaptured"], featured: false },
       { name: "Bridlewood Farm", location: "Ocala, FL, United States", region: "United States", focus: "Breeding, Foaling & Sales Prep", standingSires: [], featured: false },
       { name: "Hidden Brook Farm (Florida)", location: "Williston, FL, United States", region: "United States", focus: "Breaking, Training & Consignment", standingSires: [], featured: false },
-      { name: "Journeyman Stud", location: "Ocala, FL, United States", region: "United States", focus: "Florida Stallions & Breeding", standingSires: [], featured: false },
-      { name: "Pleasant Acres Stallions", location: "Morriston, FL, United States", region: "United States", focus: "Florida Stallion Station & Boarding", standingSires: [], featured: false },
+      { name: "Journeyman Stud", location: "Ocala, FL, United States", region: "United States", focus: "Florida Stallions & Breeding", standingSires: ["Awesome Slew (Roster)", "Chitu", "First Dude", "He's Had Enough", "Jess's Dream", "St Patrick's Day", "Uncaptured (Roster)"], featured: false },
+      { name: "Pleasant Acres Stallions", location: "Morriston, FL, United States", region: "United States", focus: "Florida Stallion Station & Boarding", standingSires: ["Amira's Prince (IRE)", "Curlin's Honor", "Double Medal", "Force the Pass", "Gormley", "Khozan (Roster)", "Long On Value", "Noble Bird", "Ransom the Moon", "Shirttail", "Valiant Minister"], featured: false },
 
       // United States - New York
-      { name: "Rockridge Stud", location: "Hudson, NY, United States", region: "United States", focus: "New York Stallions & Breeding", standingSires: ["Sandman", "Simplification", "Americanrevolution"], featured: false },
-      { name: "Sequel Stallions New York", location: "Hudson, NY, United States", region: "United States", focus: "New York Stallions, Sales & Boarding", standingSires: [], featured: false },
-      { name: "Waldorf Farm", location: "North Chatham, NY, United States", region: "United States", focus: "New York Stallions & Boarding", standingSires: ["Honest Mischief"], featured: false },
-      { name: "McMahon of Saratoga Thoroughbreds", location: "Saratoga Springs, NY, United States", region: "United States", focus: "New York Stallions & Breeding", standingSires: ["Central Banker"], featured: false },
+      { name: "Rockridge Stud", location: "Hudson, NY, United States", region: "United States", focus: "New York Stallions & Breeding", standingSires: ["Sandman", "Simplification", "Americanrevolution", "Big Brown", "Bourbon Courage", "Disco Partner", "D'funnyfunny", "Solomini"], featured: false },
+      { name: "Sequel Stallions New York", location: "Hudson, NY, United States", region: "United States", focus: "New York Stallions, Sales & Boarding", standingSires: ["Bustin Stones", "Dads Caps", "Freud", "Laoban (Sire Line)", "Mission Impazible", "Soaring Empire"], featured: false },
+      { name: "Waldorf Farm", location: "North Chatham, NY, United States", region: "United States", focus: "New York Stallions & Boarding", standingSires: ["Honest Mischief", "Accelerate (Sire Line)", "Bellamy Road", "Desert Party", "Frost Giant"], featured: false },
+      { name: "McMahon of Saratoga Thoroughbreds", location: "Saratoga Springs, NY, United States", region: "United States", focus: "New York Stallions & Breeding", standingSires: ["Central Banker", "A Shin Forward (JPN)", "Boys At Tosconova", "City Zip (Sire Line)", "Destin", "Honorable Dillon", "iroquois park", "Lone Star Special", "Redesdale", "Teuflesberg", "Zivo"], featured: false },
       { name: "Keane Stud", location: "Amenia, NY, United States", region: "United States", focus: "New York Breeding & Boarding", standingSires: [], featured: false },
-      { name: "Irish Hill & Dutchess Views Stallions", location: "Stillwater, NY, United States", region: "United States", focus: "New York Stallions & Breeding", standingSires: [], featured: false },
-      { name: "Questroyal North", location: "Stillwater, NY, United States", region: "United States", focus: "New York Stallions & Breeding", standingSires: [], featured: false },
-      { name: "Hidden Lake Farm", location: "New York, NY, United States", region: "United States", focus: "New York Stallions & Breeding", standingSires: [], featured: false },
+      { name: "Irish Hill & Dutchess Views Stallions", location: "Stillwater, NY, United States", region: "United States", focus: "New York Stallions & Breeding", standingSires: ["Alpha (Roster)", "Bank Heist", "Big Blue Kitten", "Frank Conversation", "Kitten's Joy (Sire Line)", "Noble's Promise", "Silver Max"], featured: false },
+      { name: "Questroyal North", location: "Stillwater, NY, United States", region: "United States", focus: "New York Stallions & Breeding", standingSires: ["Court Vision", "E Dubai", "Finestity", "Hold Me Back", "Kantharos (Roster)", "King for a Day", "Mutakddim"], featured: false },
+      { name: "Hidden Lake Farm", location: "New York, NY, United States", region: "United States", focus: "New York Stallions & Breeding", standingSires: ["Courageous Cat", "E Dubai (Roster)", "Teuflesberg (Roster)"], featured: false },
       { name: "Mountain View Farm", location: "New York, NY, United States", region: "United States", focus: "New York Stallions & Breeding", standingSires: [], featured: false },
       { name: "Majestic View Farms", location: "New York, NY, United States", region: "United States", focus: "New York Stallions & Breeding", standingSires: [], featured: false },
 
       // United States - California
-      { name: "Legacy Ranch", location: "Clements, CA, United States", region: "United States", focus: "California Stallions, Training & Foaling", standingSires: ["Om", "Forbidden Kingdom"], featured: false },
-      { name: "Harris Farms", location: "Coalinga, CA, United States", region: "United States", focus: "California Stallions, Breeding & Racing", standingSires: [], featured: false },
-      { name: "Rancho San Miguel", location: "San Miguel, CA, United States", region: "United States", focus: "California Stallions & Boarding", standingSires: ["Brickyard Ride", "Collected"], featured: false },
-      { name: "Tommy Town Thoroughbreds", location: "Santa Ynez, CA, United States", region: "United States", focus: "California Breeding & Racing", standingSires: ["Grazen"], featured: false },
-      { name: "Barton Thoroughbreds", location: "Santa Ynez, CA, United States", region: "United States", focus: "California Stallions & Sales Prep", standingSires: [], featured: false },
-      { name: "Lovacres Ranch", location: "Warner Springs, CA, United States", region: "United States", focus: "California Stallions & Breeding", standingSires: [], featured: false },
+      { name: "Legacy Ranch", location: "Clements, CA, United States", region: "United States", focus: "California Stallions, Training & Foaling", standingSires: ["Om", "Forbidden Kingdom", "Acclamation", "Boisterous", "Carramba", "Danzing Candy", "Lakerville", "Many Rivers", "Mr. Big", "Stay Thirsty", "Smiling Tiger", "Square Eddie", "Slew's Tiznow", "Stormy Atlantic (Sire Line)", "Tom's Tribute", "Trojan Nation", "Vronsky"], featured: false },
+      { name: "Harris Farms", location: "Coalinga, CA, United States", region: "United States", focus: "California Stallions, Breeding & Racing", standingSires: ["Acclamation (Roster)", "Clubhouse Ride", "Curlin to Mischief", "Desert Code", "Idiot Proof", "Lucky Pulpit", "Minister Eric", "Prospect Park", "Smiley Tiger", "Slew's Tiznow (Roster)", "Special Rate", "Unusual Heat (Sire Line)"], featured: false },
+      { name: "Rancho San Miguel", location: "San Miguel, CA, United States", region: "United States", focus: "California Stallions & Boarding", standingSires: ["Brickyard Ride", "Collected", "Cibrian", "Conquest Fappiano", "Eddington", "Grazen (Roster)", "Govenor Charlie", "He Be Fire N Ice", "Ministers Wild Cat", "Mucho Macho Man (Roster)", "Richard's Kid", "Rousing Sermon", "Straight Fire", "Suances", "Texas Ryano"], featured: false },
+      { name: "Tommy Town Thoroughbreds", location: "Santa Ynez, CA, United States", region: "United States", focus: "California Breeding & Racing", standingSires: ["Grazen", "Bold Chieftain", "Cyclotron", "Gig Harbor", "Jeranimo", "Lookin At Lucky (Sire Line)", "Misremembered", "Paddy O'Prado", "Papa Clem", "Sky Mesa", "Slew's Tiznow (Roster)"], featured: false },
+      { name: "Barton Thoroughbreds", location: "Santa Ynez, CA, United States", region: "United States", focus: "California Stallions & Sales Prep", standingSires: ["Allied Air Raid", "Benchmark", "Bertrando", "Cee's Tizzy", "Coordinated", "Desert Code (Roster)", "Heat Shield", "Idiot Proof (Roster)", "Ministers Wild Cat (Roster)", "Ruler's Court"], featured: false },
+      { name: "Lovacres Ranch", location: "Warner Springs, CA, United States", region: "United States", focus: "California Stallions & Breeding", standingSires: ["Boisterous (Roster)", "Bronco Jim", "California Flag", "Chitu (Roster)", "Desert Code (Roster)", "Dr. Camp", "Ennis", "Govenor Charlie (Roster)", "Lakerville (Roster)", "Mojave Moon", "Papa Clem (Roster)", "Smiling Tiger (Roster)", "Square Eddie (Roster)", "Slew's Tiznow (Roster)", "Tizbud", "Trojan Nation (Roster)", "Unusual Heat (Sire Line)", "Vronsky (Roster)", "Wilburn"], featured: false },
       { name: "Ocean Breeze Ranch", location: "California, United States", region: "United States", focus: "California Stallions & Breeding", standingSires: [], featured: false },
       { name: "Milky Way Farm", location: "California, United States", region: "United States", focus: "California Stallions & Breeding", standingSires: [], featured: false },
       { name: "Hanson's River Ranch", location: "California, United States", region: "United States", focus: "California Stallions & Breeding", standingSires: [], featured: false },
@@ -882,42 +974,66 @@
       { name: "Victory Rose Thoroughbreds", location: "California, United States", region: "United States", focus: "California Breeding & Stallions", standingSires: [], featured: false },
 
       // Ireland
-      { name: "Coolmore Ireland", location: "Fethard, Co. Tipperary, Ireland", region: "Ireland", focus: "Classic & Group Stallion Roster", standingSires: ["No Nay Never", "Camelot", "City Of Troy", "Delacroix", "Camille Pissarro", "Auguste Rodin", "Gstaad", "Constitution River", "Paddington"], featured: false },
-      { name: "Castlehyde Stud (Coolmore)", location: "Fermoy, Co. Cork, Ireland", region: "Ireland", focus: "Coolmore Stallion & Breeding Hub", standingSires: ["Starspangledbanner", "Henri Matisse", "Gleneagles"], featured: false },
-      { name: "Kildangan Stud", location: "Kildare, Ireland", region: "Ireland", focus: "Irish Stallion & Breeding Hub", standingSires: ["Night of Thunder (IRE)"], featured: false },
-      { name: "Gilltown Stud (Aga Khan Studs)", location: "Kilcullen, Co. Kildare, Ireland", region: "Ireland", focus: "Public Stud & Pre-Training", standingSires: ["Sea The Stars"], featured: false },
-      { name: "Ballylinch Stud", location: "Thomastown, Co. Kilkenny, Ireland", region: "Ireland", focus: "Stallions, Foaling & Sales", standingSires: [], featured: false },
+      {
+        name: "Coolmore Ireland",
+        location: "Fethard, Co. Tipperary, Ireland",
+        region: "Ireland",
+        focus: "Classic & Group Stallion Roster (Multi-Sire Roster)",
+        standingSires: [
+          "No Nay Never", "Camelot", "City Of Troy", "Delacroix", "Camille Pissarro",
+          "Auguste Rodin", "Gstaad", "Constitution River", "Paddington", "Australia",
+          "Churchill", "Calyx", "Caravaggio", "Footstepsinthesand", "Galileo Gold",
+          "Highland Reel", "Holy Roman Emperor", "Kodi Bear", "Lope de Vega (IRE)",
+          "Magna Grecia", "mastercraftsman", "Saxon Warrior", "Soldier Hollow",
+          "Ten Sovereigns", "Ulysses", "Wootton Bassett", "Zoffany"
+        ],
+        featured: false
+      },
+      { name: "Castlehyde Stud (Coolmore)", location: "Fermoy, Co. Cork, Ireland", region: "Ireland", focus: "Coolmore Stallion & Breeding Hub", standingSires: ["Starspangledbanner", "Henri Matisse", "Gleneagles", "Air Force Blue", "Fastnet Rock", "Galileo (Sire Line)", "Imperial Monarch", "Order of Australia", "Power", "Rock of Gibraltar (Sire Line)", "St Mark's Basilica"], featured: false },
+      { name: "Kildangan Stud", location: "Kildare, Ireland", region: "Ireland", focus: "Irish Stallion & Breeding Hub", standingSires: ["Night of Thunder (IRE)", "Belardo", "Blue Point", "Clodovil", "Commanding", "Dawn Approach", "Earthlight", "Exceed And Excel", "Farhh", "Ghaiyyath", "Harry Angel", "Invincible Spirit", "Kheleyf", "Lethal Force", "Master of Hounds", "New Approach", "Profitable", "Ribchester", "Shamardal (Sire Line)", "Teofilo"], featured: false },
+      { name: "Gilltown Stud (Aga Khan Studs)", location: "Kilcullen, Co. Kildare, Ireland", region: "Ireland", focus: "Public Stud & Pre-Training", standingSires: ["Sea The Stars", "Awtaad", "Born To Sea", "Harzand", "Sinndar", "Tamayuz", "Zarak"], featured: false },
+      { name: "Ballylinch Stud", location: "Thomastown, Co. Kilkenny, Ireland", region: "Ireland", focus: "Stallions, Foaling & Sales", standingSires: ["Crystal Ocean", "Dream Ahead", "Fascinating Rock", "Make Believe", "New Bay", "Prince of Lir", "Waldgeist"], featured: false },
       { name: "Castlemartin Stud", location: "Co. Kildare, Ireland", region: "Ireland", focus: "Sister Breeding Operation", standingSires: [], featured: false },
-      { name: "Derrinstown Stud", location: "Maynooth, Co. Kildare, Ireland", region: "Ireland", focus: "Stallions & Breeding", standingSires: [], featured: false },
-      { name: "Irish National Stud", location: "Tully, Co. Kildare, Ireland", region: "Ireland", focus: "Stallions, Breeding & Heritage", standingSires: [], featured: false },
-      { name: "Tally Ho Stud", location: "Mullingar, Co. Westmeath, Ireland", region: "Ireland", focus: "Commercial & Sprint Sires", standingSires: [], featured: false },
+      { name: "Derrinstown Stud", location: "Maynooth, Co. Kildare, Ireland", region: "Ireland", focus: "Stallions & Breeding", standingSires: ["Bahamian Bounty", "Dark Angel", "Haatef", "Tamayuz (Roster)"], featured: false },
+      { name: "Irish National Stud", location: "Tully, Co. Kildare, Ireland", region: "Ireland", focus: "Stallions, Breeding & Heritage", standingSires: ["Aclaim", "Decorated Knight", "Dragon Pulse", "Free Eagle", "Invincible Army", "Phoenix of Spain", "Soul Stirring (Sire Line)", "Vadamos"], featured: false },
+      { name: "Tally Ho Stud", location: "Mullingar, Co. Westmeath, Ireland", region: "Ireland", focus: "Commercial & Sprint Sires", standingSires: ["Cotai Glory", "Elzaam", "Epaulette", "Gregorian", "Kessaar", "Mehmas", "Moohaajim", "Morpheus", "Mr Big", "Red Jazz", "Sir Prancealot"], featured: false },
       { name: "Moyglare Stud Farm", location: "Maynooth, Co. Kildare, Ireland", region: "Ireland", focus: "Historic Irish Breeding Operation", standingSires: [], featured: false },
 
       // England
-      { name: "Dalham Hall Stud", location: "Newmarket, England", region: "England", focus: "Newmarket Stallion Roster", standingSires: ["Dubawi", "Too Darn Hot (GB)", "Bow Echo"], featured: false },
-      { name: "Juddmonte Farms", location: "Newmarket, England", region: "England", focus: "Global Breeding & Racing", standingSires: [], featured: false },
-      { name: "Banstead Manor Stud (Juddmonte)", location: "Cheveley / Newmarket, England", region: "England", focus: "Juddmonte Stallion & Breeding Hub", standingSires: ["Frankel (GB)", "Kingman (GB)", "Bated Breath"], featured: false },
-      { name: "Beech House Stud (Shadwell)", location: "Newmarket, England", region: "England", focus: "Shadwell Stallion Roster", standingSires: ["Baaeed"], featured: false },
-      { name: "The National Stud", location: "Newmarket, England", region: "England", focus: "Stallions, Breeding & Education", standingSires: ["Diego Velazquez"], featured: false },
-      { name: "Lanwades Stud", location: "Newmarket, England", region: "England", focus: "Stallions & Breeding", standingSires: ["Study of Man"], featured: false },
-      { name: "Whitsbury Manor Stud", location: "Fordingbridge, Hampshire, England", region: "England", focus: "Commercial & Sprint Sires", standingSires: [], featured: false },
-      { name: "Tweenhills Stud", location: "Gloucestershire, England", region: "England", focus: "Stallions & Breeding", standingSires: [], featured: false },
-      { name: "Bearstone Stud", location: "Market Drayton, Shropshire, England", region: "England", focus: "Stallions & Breeding", standingSires: [], featured: false },
-      { name: "Newsells Park Stud", location: "Royston, Hertfordshire, England", region: "England", focus: "Breeding & Sales", standingSires: [], featured: false },
-      { name: "Overbury Stud", location: "Tewkesbury, Gloucestershire, England", region: "England", focus: "Stallions & Breeding", standingSires: [], featured: false },
-      { name: "Chapel Stud", location: "England", region: "England", focus: "Stallions & Breeding", standingSires: [], featured: false },
+      { name: "Dalham Hall Stud", location: "Newmarket, England", region: "England", focus: "Newmarket Stallion Roster", standingSires: ["Dubawi", "Too Darn Hot (GB)", "Bow Echo", "Aclaim (Roster)", "Adlerflug (Sire Line)", "Almanzor", "Bated Breath (Roster)", "Cable Bay", "Cracksman", "Dark Angel (Roster)", "Frankel (Roster)", "Havana Grey", "Kingman (Roster)", "Kodiac", "Lope de Vega (Roster)", "Muhaarar", "Night of Thunder (Roster)", "Pinatubo", "Roaring Lion", "Showcasing", "Siyouni", "Space Blues", "Territories", "Zoustar"], featured: false },
+      { name: "Juddmonte Farms", location: "Newmarket, England", region: "England", focus: "Global Breeding & Racing", standingSires: ["Frankel (GB)", "Kingman (GB)", "Bated Breath", "Arrogate (Sire Line)", "Dansili (Sire Line)", "Expert Eye", "Oasis Dream"], featured: false },
+      { name: "Banstead Manor Stud (Juddmonte)", location: "Cheveley / Newmarket, England", region: "England", focus: "Juddmonte Stallion & Breeding Hub", standingSires: ["Frankel (GB)", "Kingman (GB)", "Bated Breath", "Chaldean", "Expert Eye", "Oasis Dream", "Time Test"], featured: false },
+      { name: "Beech House Stud (Shadwell)", location: "Newmarket, England", region: "England", focus: "Shadwell Stallion Roster", standingSires: ["Baaeed", "Awtaad (Roster)", "Eqtidaar", "Haaqib", "Mohaather", "Mukhadram", "Rakan", "Tasleet"], featured: false },
+      { name: "The National Stud", location: "Newmarket, England", region: "England", focus: "Stallions, Breeding & Education", standingSires: ["Diego Velazquez", "Aclaim (Roster)", "Adaay", "Due Diligence", "Garswood", "Lethal Force (Roster)", "Norseman", "Pearl Secret", "Swiss Spirit"], featured: false },
+      { name: "Lanwades Stud", location: "Newmarket, England", region: "England", focus: "Stallions & Breeding", standingSires: ["Study of Man", "Captain Gerrard", "Lawman", "Monsieur Chevalier", "Sir Percy", "Sixties Icon"], featured: false },
+      { name: "Whitsbury Manor Stud", location: "Fordingbridge, Hampshire, England", region: "England", focus: "Commercial & Sprint Sires", standingSires: ["Adaay (Roster)", "Due Diligence (Roster)", "Havana Grey", "Kyllachy", "Lethal Force (Roster)", "Showcasing"], featured: false },
+      { name: "Tweenhills Stud", location: "Gloucestershire, England", region: "England", focus: "Stallions & Breeding", standingSires: ["Blue Bresil", "Dink", "Kamsin", "Pether's Moon", "Rocket Man", "Schiaschi", "Walk In The Park", "Zoffany (Roster)"], featured: false },
+      { name: "Bearstone Stud", location: "Market Drayton, Shropshire, England", region: "England", focus: "Stallions & Breeding", standingSires: ["Black Sam Bellamy", "Brazen Beau", "Fountain of Youth", "Geordieland", "Kayf Tara", "Lethal Force (Roster)", "Passionate", "Telecaster"], featured: false },
+      { name: "Newsells Park Stud", location: "Royston, Hertfordshire, England", region: "England", focus: "Breeding & Sales", standingSires: ["Equiano", "Nathaniel", "Sir Percy (Roster)"], featured: false },
+      { name: "Overbury Stud", location: "Tewkesbury, Gloucestershire, England", region: "England", focus: "Stallions & Breeding", standingSires: ["Ardad", "Bated Breath (Roster)", "Cannock Chase", "Celtic Swing", "Cityscape", "Kayf Tara (Roster)", "Pivotal (Sire Line)"], featured: false },
+      { name: "Chapel Stud", location: "England", region: "England", focus: "Stallions & Breeding", standingSires: ["Charm Spirit", "Clodovil (Roster)", "Garswood (Roster)", "Helmet", "Medicean", "Poet's Voice", "Sepoy"], featured: false },
 
       // Canada (Ontario, Alberta & British Columbia)
-      { name: "Highfield Stock Farm", location: "Alberta, Canada", region: "Canada", focus: "Alberta Stallions, Breeding & Training", standingSires: ["Tapiture"], featured: false },
-      { name: "Ballycroy Bloodstock", location: "Loretto, ON, Canada", region: "Canada", focus: "Ontario Stallions & Bloodstock", standingSires: ["Collusion Illusion", "Tamarkuz", "Gamble's Exchange", "Sergei Prokofiev"], featured: false },
-      { name: "Colebrook Farms Stallion Station", location: "Uxbridge, ON, Canada", region: "Canada", focus: "Ontario Stallion Station", standingSires: ["Avie's Flatter", "Frac Daddy", "Perfect Speighty"], featured: false },
-      { name: "Adena Springs North", location: "Aurora, ON, Canada", region: "Canada", focus: "Ontario Breeding & Stallions", standingSires: ["Mucho Macho Man", "Weyburn", "Point of Entry", "Shaman Ghost", "Silent Name (JPN)"], featured: false },
-      { name: "T. C. Westmeath Stud Farm", location: "Mulmur, ON, Canada", region: "Canada", focus: "Ontario Breeding & Stallions", standingSires: ["Harlocap"], featured: false },
+      { name: "Highfield Stock Farm", location: "Alberta, Canada", region: "Canada", focus: "Alberta Stallions, Breeding & Training", standingSires: ["Tapiture", "Astrology", "Bakken", "Big Bad Bob", "Cape Canaveral", "Carpe Diem", "Courageous Cat (Roster)", "Exhi", "Force de la Nature", "Giant Gizmo", "Harbor the Gold", "Kerwyn", "Liaison", "Magician", "Point Given", "Roi Charmant", "Rosberg", "Society's Chairman", "Sungold", "Teide", "Underwood", "Wando"], featured: false },
+      { name: "Ballycroy Bloodstock", location: "Loretto, ON, Canada", region: "Canada", focus: "Ontario Stallions & Bloodstock", standingSires: ["Collusion Illusion", "Tamarkuz", "Gamble's Exchange", "Sergei Prokofiev", "Ami's Flatter", "Amis Gizmo", "Aurelius Maximus", "Court Vision (Roster)", "Curlin to Mischief (Roster)", "Danish Dynaformer", "Eyjur", "Ghostzapper (Sire Line)", "Giant Gizmo (Roster)", "He's Had Enough (Roster)", "Reload", "Signature Red", "Singing Saint", "Society's Chairman (Roster)", "Souper Speedy", "Street Boss (Sire Line)", "Tethra", "Unbridled's Song (Sire Line)", "War Correspondent (Roster)"], featured: false },
+      { name: "Colebrook Farms Stallion Station", location: "Uxbridge, ON, Canada", region: "Canada", focus: "Ontario Stallion Station", standingSires: ["Avie's Flatter", "Frac Daddy", "Perfect Speighty", "Amis Gizmo (Roster)", "Big Screen", "Conquest Fappiano (Roster)", "Court Vision (Roster)", "Danish Dynaformer (Roster)", "Executiveprivilege", "Giant Gizmo (Roster)", "Golden Years", "Hiding in Plain Sight", "Imperial Monarch (Roster)", "Kinshasa no Kiseki", "Le Grand Senateur", "Marchfield", "Micromanage", "Old Forester", "Philanthropist", "Ruler On Ice", "Signature Red (Roster)", "Singing Saint (Roster)", "Society's Chairman (Roster)", "Souper Speedy (Roster)", "Tethra (Roster)", "Title Contender", "We Miss Artie", "Where's the Ring"], featured: false },
+      { name: "Adena Springs North", location: "Aurora, ON, Canada", region: "Canada", focus: "Ontario Breeding & Stallions", standingSires: ["Mucho Macho Man", "Weyburn", "Point of Entry", "Shaman Ghost", "Silent Name (JPN)", "Alpha (Roster)", "Awesome Again", "Bwana Charlie", "City Zip (Sire Line)", "Court Vision (Roster)", "E Dubai (Roster)", "Eye of the Leopard", "Ghostzapper", "Harlan's Holiday (Sire Line)", "Milwaukee Brew", "North Light (IRE)", "Pool Play", "Quaker Ridge", "Red Giant", "Signature Red (Roster)", "Singing Saint (Roster)", "Society's Chairman (Roster)", "Stronach Stables Roster", "Tethra (Roster)", "Wilko"], featured: false },
+      { name: "T. C. Westmeath Stud Farm", location: "Mulmur, ON, Canada", region: "Canada", focus: "Ontario Breeding & Stallions", standingSires: ["Harlocap", "Aurelius Maximus (Roster)", "Big Screen (Roster)", "Court Vision (Roster)", "Danish Dynaformer (Roster)", "Executiveprivilege (Roster)", "Giant Gizmo (Roster)", "Golden Years (Roster)", "Old Forester (Roster)", "Philanthropist (Roster)", "Ruler On Ice (Roster)", "Signature Red (Roster)", "Singing Saint (Roster)", "Society's Chairman (Roster)", "Souper Speedy (Roster)", "Tethra (Roster)", "Title Contender (Roster)", "We Miss Artie (Roster)", "Where's the Ring (Roster)"], featured: false },
       { name: "Tara Horse Farm", location: "Niagara-on-the-Lake, ON, Canada", region: "Canada", focus: "Ontario Breeding & Stallions", standingSires: [], featured: false },
       { name: "Spring Farm", location: "Ontario, Canada", region: "Canada", focus: "Ontario Thoroughbred Breeding", standingSires: [], featured: false },
       { name: "Shannondoe Farm", location: "Ontario, Canada", region: "Canada", focus: "Ontario Thoroughbred Breeding", standingSires: [], featured: false },
       { name: "WorkWize Stables", location: "Acme, AB, Canada", region: "Canada", focus: "Alberta Thoroughbred Breeding & Stables", standingSires: [], featured: false },
-      { name: "Emerald Acres", location: "Aldergrove, BC, Canada", region: "Canada", focus: "British Columbia Thoroughbreds", standingSires: [], featured: false }
+      { name: "Emerald Acres", location: "Aldergrove, BC, Canada", region: "Canada", focus: "British Columbia Thoroughbreds", standingSires: [], featured: false },
+
+      // United Arab Emirates
+      {
+        name: "UAE Thoroughbred & Endurance Breeding Hub",
+        location: "United Arab Emirates",
+        region: "United Arab Emirates",
+        focus: "Thoroughbred & Racing Operations (UAE)",
+        standingSires: ["Dubawi (International Bloodline)", "Shamardal (International Bloodline)", "Exceed And Excel (International Bloodline)"],
+        featured: false
+      }
     ];
 
     function getFarmStandingSires(farm) {
@@ -1141,7 +1257,8 @@
         { key: "United States", label: "United States (KY · FL · NY · CA)" },
         { key: "Ireland", label: "Ireland" },
         { key: "England", label: "England" },
-        { key: "Canada", label: "Canada (ON · AB · BC)" }
+        { key: "Canada", label: "Canada (ON · AB · BC)" },
+        { key: "United Arab Emirates", label: "United Arab Emirates" }
       ];
       const strip = document.getElementById("statsStrip");
       if (strip) {
@@ -1150,7 +1267,7 @@
           <span>&middot;</span>
           <span>${farms.length} Stud Farms</span>
           <span>&middot;</span>
-          <span>${regions.length} Jurisdictions (USA &middot; IRE &middot; GB &middot; CAN)</span>
+          <span>${regions.length} Jurisdictions (USA &middot; IRE &middot; GB &middot; CAN &middot; UAE)</span>
         `;
       }
       const sireBtn = document.getElementById("heroBrowseSiresBtn");
