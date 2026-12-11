@@ -9,7 +9,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23143326'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='30' fill='%23ffffff'>SR</text></svg>" />
   <meta property="og:title" content="Thoroughbred Stallion Registry | Sire Standings &amp; Stud Farms | StallionRegistry.com" />
-  <meta property="og:description" content="Independent Thoroughbred stallion registry, sire standings, stud farms, and Thoroughbred stallion matcher across the United States, Ireland, England, Canada, and the United Arab Emirates." />
+  <meta property="og:description" content="Independent Thoroughbred stallion registry, sire standings, stud farm directory, and Thoroughbred stallion matcher across the United States, Ireland, England, Canada, and the United Arab Emirates." />
   <meta property="og:url" content="https://stallionregistry.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="StallionRegistry.com" />
@@ -44,9 +44,11 @@
       --red-dark: #a80a1c;
       --green: #0b5d2a;
       --green-dark: #143326;
+      --green-deep: #0e241b;
       --green-light: #e9f5ee;
-      --gold-light: #fdf5e6;
+      --gold-light: #fdf4df;
       --gold: #8a5a00;
+      --gold-border: #c58b1a;
       --bg: #faf8f5;
       --surface: #ffffff;
       --text: #18221e;
@@ -65,6 +67,8 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
       letter-spacing: -0.01em;
     }
+
+    /* Sticky Header — Logo Unchanged */
     header {
       position: sticky;
       top: 0;
@@ -102,6 +106,8 @@
     }
     .hamburger:hover { background: #f2efe9; }
     .hamburger span { display: block; width: 18px; height: 1.5px; background: var(--text); border-radius: 1px; }
+
+    /* Drawer */
     .backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 190; }
     .backdrop.open { display: block; }
     nav.drawer {
@@ -155,74 +161,149 @@
     }
     .nav-btn:hover { background: #f2efe9; }
     .nav-btn.active { background: var(--green-light); color: var(--green); }
-    main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 56px; }
-    .page { display: none; }
-    .page.active { display: block; }
-    footer a:hover { text-decoration: underline !important; color: #1d4937 !important; }
 
-    /* Compact Hero with Subtle Turf/Paddock Backdrop */
-    .hero {
-      background:
-        radial-gradient(circle at 85% 20%, rgba(181, 123, 20, 0.28) 0%, transparent 45%),
-        linear-gradient(155deg, rgba(20, 51, 38, 0.95) 0%, rgba(12, 34, 25, 0.93) 100%);
-      color: #ffffff;
-      border: 1px solid #234737;
-      border-radius: 12px;
-      padding: 20px 18px 18px;
-      margin-bottom: 12px;
-      box-shadow: 0 4px 16px rgba(20, 51, 38, 0.08);
+    /* 1. Racing-Silks Motif Banner Stripe */
+    .silks-ribbon {
+      height: 12px;
+      width: 100%;
+      background-color: var(--green-dark);
+      background-image:
+        linear-gradient(135deg, var(--red) 25%, transparent 25%),
+        linear-gradient(225deg, var(--red) 25%, transparent 25%),
+        linear-gradient(45deg, var(--red) 25%, transparent 25%),
+        linear-gradient(315deg, var(--red) 25%, #ffffff 25%);
+      background-position: 12px 0, 12px 0, 0 0, 0 0;
+      background-size: 24px 12px;
+      background-repeat: repeat-x;
+      border-bottom: 2px solid var(--gold-border);
     }
+
+    /* 3 & 6. Full-Width Bolder Hero with Real Horse Photography */
+    .hero-full {
+      position: relative;
+      width: 100%;
+      background:
+        linear-gradient(115deg, rgba(14, 36, 27, 0.94) 0%, rgba(20, 51, 38, 0.86) 55%, rgba(14, 36, 27, 0.72) 100%),
+        url('https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: #ffffff;
+      border-bottom: 3px solid var(--green-deep);
+      padding: 28px 16px 32px;
+    }
+    .hero-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .hero-nameplate {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: #ffffff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+      line-height: 1;
+    }
+    .hero-nameplate .brand-top { font-size: 19px; }
+    .hero-nameplate .brand-bottom { font-size: 9px; }
     .hero-kicker {
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
       color: #f3d28b;
-      margin-bottom: 6px;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(243, 210, 139, 0.35);
     }
     .hero-title {
-      font-size: clamp(1.55rem, 5.5vw, 2.2rem);
-      line-height: 1.12;
+      font-size: clamp(1.85rem, 5.5vw, 2.75rem);
+      line-height: 1.08;
       color: #ffffff;
-      margin-bottom: 12px;
-      max-width: 660px;
+      margin-bottom: 10px;
+      max-width: 720px;
+    }
+    .hero-lead {
+      font-size: 14px;
+      color: #e4efe9;
+      max-width: 620px;
+      margin-bottom: 18px;
     }
     .hero-search {
       display: flex;
       gap: 8px;
-      max-width: 560px;
-      margin-bottom: 12px;
+      max-width: 660px;
+      margin-bottom: 16px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
     .hero-search input {
       flex: 1 1 auto;
       min-width: 0;
-      padding: 10px 12px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 8px;
+      padding: 13px 14px;
+      border: none;
+      border-radius: 7px;
       background: #ffffff;
       color: var(--text);
-      font-size: 14px;
+      font-size: 15px;
+      font-weight: 500;
       font-family: inherit;
     }
-    .chip-row {
+    .hero-search .btn {
+      padding: 13px 20px;
+      font-size: 14px;
+      background: var(--green-dark);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .hero-search .btn:hover { background: var(--green); }
+    .hero-cta-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      padding-bottom: 2px;
+      align-items: center;
+      gap: 8px;
     }
+    .btn-matcher-hero {
+      background: var(--red);
+      color: #ffffff;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      border-radius: 8px;
+      border: 1px solid #ff5c70;
+      box-shadow: 0 4px 14px rgba(214, 15, 38, 0.35);
+      cursor: pointer;
+    }
+    .btn-matcher-hero:hover { background: var(--red-dark); }
     .chip-btn {
       flex: 0 0 auto;
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.12);
+      padding: 9px 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.14);
       color: #ffffff;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
     }
-    .chip-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .chip-btn:hover { background: rgba(255, 255, 255, 0.25); }
+
+    main { max-width: 1040px; margin: 0 auto; padding: 18px 14px 56px; }
+    .page { display: none; }
+    .page.active { display: block; }
+    footer a:hover { text-decoration: underline !important; color: #1d4937 !important; }
 
     .stats-strip {
       display: flex;
@@ -232,10 +313,10 @@
       color: var(--green-dark);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 12px;
+      padding: 10px 14px;
+      font-size: 12.5px;
       font-weight: 700;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
     .stats-item { display: inline-flex; align-items: center; white-space: nowrap; }
 
@@ -262,9 +343,9 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin: 20px 0 10px;
+      margin: 22px 0 10px;
     }
-    .section-title { font-size: 1.55rem; font-weight: 700; color: var(--green-dark); line-height: 1.15; }
+    .section-title { font-size: 1.65rem; font-weight: 700; color: var(--green-dark); line-height: 1.15; }
     .section-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
     .source-note { font-size: 12px; color: var(--muted); margin: -6px 0 14px; }
 
@@ -278,34 +359,110 @@
       padding-bottom: 8px;
     }
     .swipe-card {
-      flex: 0 0 230px;
+      flex: 0 0 235px;
       scroll-snap-align: start;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px;
+      padding: 13px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 6px;
     }
+    .swipe-card.featured-swipe {
+      border: 2px solid var(--gold-border);
+      background: linear-gradient(180deg, #fffcf2 0%, #ffffff 100%);
+    }
     .swipe-card:hover { border-color: var(--green); }
     .swipe-name { font-size: 15px; font-weight: 800; color: var(--text); }
-    .swipe-fee { font-size: 13px; font-weight: 800; color: var(--green); }
+    .swipe-fee { font-size: 13.5px; font-weight: 800; color: var(--green); }
     .swipe-meta { font-size: 12px; color: var(--muted); }
 
-    /* Compact Directory Rows */
-    .row-list { display: flex; flex-direction: column; gap: 8px; }
+    /* 4. Gold Featured Showcase Cards with Real Horse Photography */
+    .featured-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .featured-showcase-card {
+      background: linear-gradient(180deg, #fffdf6 0%, #ffffff 100%);
+      border: 2px solid var(--gold-border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(138, 90, 0, 0.10);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .featured-showcase-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(138, 90, 0, 0.16);
+    }
+    .featured-photo-wrap {
+      position: relative;
+      height: 150px;
+      width: 100%;
+      background: var(--green-dark);
+      overflow: hidden;
+    }
+    .featured-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .featured-ribbon {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: linear-gradient(135deg, #d89b24 0%, #9c6806 100%);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+    .featured-card-body {
+      padding: 14px 15px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1 1 auto;
+      justify-content: space-between;
+    }
+    .featured-program-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .featured-program-fee {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--green-dark);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* 2. Program-Style Stallion Rows */
+    .row-list { display: flex; flex-direction: column; gap: 9px; }
     .dir-row {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px 14px;
+      padding: 13px 15px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       cursor: pointer;
       transition: border-color 0.15s ease;
     }
@@ -313,16 +470,49 @@
       border-color: var(--green-dark);
       outline: 2px solid rgba(11, 93, 42, 0.18);
     }
+    /* Gold Featured Treatment in Directory */
     .dir-row.featured-row {
-      border-left: 4px solid #b57b14;
-      background: linear-gradient(90deg, #fffcf5 0%, #ffffff 40%);
+      border: 2px solid var(--gold-border);
+      border-left: 6px solid var(--gold-border);
+      background: linear-gradient(90deg, #fff9e8 0%, #ffffff 55%);
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(138, 90, 0, 0.08);
     }
-    .dir-left { min-width: 0; }
+    .dir-left { min-width: 0; flex: 1 1 auto; }
     .dir-title-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .dir-name { font-size: 15px; font-weight: 800; color: var(--text); }
-    .dir-fee { font-size: 14px; font-weight: 800; color: var(--green); }
+    .dir-name { font-size: 16px; font-weight: 800; color: var(--text); }
+    .dir-row.featured-row .dir-name { font-size: 17.5px; color: var(--green-dark); }
+    .dir-sire-line { font-size: 13px; font-weight: 600; color: #2f3d37; margin-top: 2px; }
     .dir-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .dir-right { flex: 0 0 auto; }
+    .dir-right {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      text-align: right;
+    }
+    .program-fee-box {
+      line-height: 1.1;
+    }
+    .program-fee-label {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .program-fee-amount {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--green-dark);
+      letter-spacing: -0.02em;
+    }
+    .dir-row.featured-row .program-fee-amount {
+      font-size: 20px;
+      color: #7c4d00;
+    }
 
     .badge {
       font-size: 11px;
@@ -334,14 +524,58 @@
       white-space: nowrap;
     }
     .badge.featured {
-      background: var(--gold-light);
-      color: var(--gold);
-      border: 1px solid #e6cfa0;
+      background: linear-gradient(135deg, #f8e3b0 0%, #f0cf82 100%);
+      color: #6b4200;
+      border: 1px solid var(--gold-border);
+      font-weight: 800;
     }
     .badge.linebred {
+      background: rgba(255, 255, 255, 0.16);
+      color: #f4efe6;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+    }
+
+    /* 5. Dark Green Stallion Matcher Section on Homepage */
+    .mare-box {
+      background: linear-gradient(160deg, #143326 0%, #0e241b 100%);
+      color: #ffffff;
+      border: 2px solid #285441;
+      border-top: 4px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 22px 18px;
+      margin: 22px 0 10px;
+      box-shadow: 0 8px 24px rgba(14, 36, 27, 0.16);
+      scroll-margin-top: 72px;
+    }
+    .matcher-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .mare-box .section-title { color: #ffffff; }
+    .mare-box .section-sub { color: #d5e4dc; margin-bottom: 14px; }
+    .mare-form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .mare-form .input { flex: 1 1 180px; border-color: rgba(255, 255, 255, 0.25); }
+    .mare-form .select { flex: 1 1 150px; border-color: rgba(255, 255, 255, 0.25); }
+    .mare-summary { font-size: 13px; font-weight: 700; color: #f3d28b; margin-bottom: 12px; }
+    .matcher-disclaimer {
+      font-size: 11.5px;
+      color: #b7ccc1;
+      margin-top: 14px;
+      line-height: 1.45;
+    }
+    .mare-box .card {
+      background: #ffffff;
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .mare-box .card .badge.linebred {
       background: #f3f1ed;
       color: #4a5450;
-      border: 1px solid #dcd6ca;
+      border-color: #dcd6ca;
     }
 
     /* 2-Column Country Tiles with Stripes */
@@ -359,7 +593,7 @@
       border: 1px solid var(--border);
       border-left: 5px solid var(--green);
       border-radius: 10px;
-      padding: 11px 12px;
+      padding: 12px 13px;
       text-align: left;
       cursor: pointer;
       min-width: 0;
@@ -372,7 +606,8 @@
     .region-tile strong { display: block; font-size: 13.5px; color: var(--green-dark); margin-bottom: 2px; line-height: 1.25; }
     .region-tile span { font-size: 11.5px; color: var(--muted); display: block; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+    /* Grid & Stud Farm Cards with Silks Monogram */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 13px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -386,10 +621,30 @@
     .card.interactive { cursor: pointer; }
     .card.interactive:hover { border-color: var(--green); }
     .card.featured-card {
-      border-left: 4px solid #b57b14;
-      background: linear-gradient(180deg, #fffdf8 0%, #ffffff 100%);
+      border: 2px solid var(--gold-border);
+      border-left: 6px solid var(--gold-border);
+      background: linear-gradient(180deg, #fffaf0 0%, #ffffff 100%);
+      padding: 17px;
+      box-shadow: 0 6px 18px rgba(138, 90, 0, 0.10);
     }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .farm-card-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+    .silks-monogram {
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f6f3ed;
+    }
+    .card.featured-card .silks-monogram {
+      border-color: var(--gold-border);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex: 1 1 auto; }
     .card-title { font-size: 16px; font-weight: 800; }
     .meta { font-size: 13px; color: var(--muted); }
     .roster-line {
@@ -399,7 +654,7 @@
       border-radius: 8px;
       padding: 8px 10px;
     }
-    .fee-line { font-size: 13px; font-weight: 800; color: var(--green-dark); }
+    .fee-line { font-size: 13.5px; font-weight: 800; color: var(--green-dark); }
 
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .input, .select, textarea {
@@ -415,25 +670,6 @@
     .toolbar .input { flex: 1 1 210px; }
     .toolbar .select { flex: 0 1 200px; }
 
-    /* Featured Homepage Thoroughbred Stallion Matcher */
-    .mare-box {
-      background: linear-gradient(180deg, #fffdf9 0%, #ffffff 100%);
-      border: 1px solid var(--border);
-      border-top: 4px solid #b57b14;
-      border-radius: 12px;
-      padding: 18px;
-      margin: 20px 0 8px;
-      box-shadow: 0 3px 12px rgba(20, 51, 38, 0.04);
-      scroll-margin-top: 72px;
-    }
-    .matcher-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
     .form-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -446,16 +682,6 @@
       margin-top: 0;
     }
     label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700; }
-    .mare-form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .mare-form .input { flex: 1 1 180px; }
-    .mare-form .select { flex: 1 1 150px; }
-    .mare-summary { font-size: 13px; font-weight: 700; color: var(--green-dark); margin-bottom: 10px; }
-    .matcher-disclaimer {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 12px;
-      line-height: 1.45;
-    }
 
     .cta-band {
       background: var(--green-dark);
@@ -569,8 +795,8 @@
         <button type="button" id="modalCloseBtn" class="close-btn" aria-label="Close details" onclick="closeDetailModal()">&times;</button>
       </div>
       <p id="modalSubtitle" class="meta" style="font-size: 14px;"></p>
-      <p id="modalFee" class="fee-line" style="display: none;"></p>
-      <div id="modalRoster" class="roster-line" style="display: none;"></div>
+      <p id="modalFee" class="fee-line" style="display: none; margin-top: 6px;"></p>
+      <div id="modalRoster" class="roster-line" style="display: none; margin-top: 8px;"></div>
       <p id="modalDetail" class="meta" style="margin-top: 8px;"></p>
       <p class="meta" style="font-size: 12px; color: var(--green-dark); font-weight: 700; margin-top: 8px;">Confirm stud fees and availability with the farm.</p>
       <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px;">
@@ -580,28 +806,49 @@
     </div>
   </div>
 
-  <main>
-    <section id="page-home" class="page active">
-      <div class="hero">
-        <div class="hero-kicker">Thoroughbred Stallion Registry</div>
-        <h1 class="hero-title">Stallions &amp; Stud Farms Across 5 Countries</h1>
+  <!-- Home Page (Full-Width Bolder Hero + Main Content) -->
+  <section id="page-home" class="page active">
+    <div class="silks-ribbon" aria-hidden="true"></div>
+    <div class="hero-full">
+      <div class="hero-inner">
+        <div class="hero-top-row">
+          <div class="hero-nameplate" aria-label="Stallion Registry">
+            <span class="brand-top">STALLION</span>
+            <span class="brand-rule"></span>
+            <span class="brand-bottom">REGISTRY</span>
+          </div>
+          <div class="hero-kicker">International Stud Book &amp; Sire Index</div>
+        </div>
+
+        <h1 class="hero-title">Thoroughbred Stallions &amp; Stud Farms Across 5 Countries</h1>
+        <p class="hero-lead">Compare standing fees, sire lines, progeny earnings, and outcross options across the United States, Ireland, England, Canada, and the UAE.</p>
+
         <form class="hero-search" onsubmit="runHeroSearch(event)">
-          <input id="heroSearchInput" type="text" placeholder="Search stallion, sire, or farm..." aria-label="Search stallions" />
-          <button type="submit" class="btn btn-primary">Search</button>
+          <input id="heroSearchInput" type="text" placeholder="Search stallion, sire line, or stud farm..." aria-label="Search stallions" />
+          <button type="submit" class="btn">Search</button>
         </form>
-        <div class="chip-row">
-          <button type="button" class="chip-btn" onclick="openMatcher()">Stallion Matcher</button>
+
+        <div class="hero-cta-bar">
+          <button type="button" class="btn-matcher-hero" onclick="openMatcher()">Stallion Matcher &rarr;</button>
           <button type="button" class="chip-btn" id="heroBrowseSiresBtn" onclick="navigate('directory')">Directory</button>
           <button type="button" class="chip-btn" onclick="navigate('leaderboard')">Leaderboard</button>
           <button type="button" class="chip-btn" id="heroBrowseFarmsBtn" onclick="navigate('farms')">Farms</button>
         </div>
       </div>
+    </div>
 
+    <main>
       <div class="stats-strip" id="statsStrip">
         <span class="stats-item">Active Sires</span>
         <span class="stats-item">Stud Farms</span>
         <span class="stats-item">5 Countries (USA · IRE · GB · CAN · UAE)</span>
       </div>
+
+      <div class="block-head" style="margin-top: 4px;">
+        <h2 class="section-title">Featured Stallions</h2>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="navigate('submit')">Feature Your Stallion</button>
+      </div>
+      <div id="featuredShowcaseGrid" class="featured-showcase-grid"></div>
 
       <div class="block-head">
         <h2 class="section-title">Leading Sires</h2>
@@ -614,7 +861,7 @@
           <h2 class="section-title">Thoroughbred Stallion Matcher</h2>
           <span class="badge featured">Pedigree &amp; Line Filter</span>
         </div>
-        <p class="section-sub" style="margin-bottom: 12px;">Match a broodmare or dam sire line to standing stallions by tail-male branch, breeding profile, and country.</p>
+        <p class="section-sub">Match a broodmare or dam sire line to standing stallions by tail-male branch, breeding profile, and country.</p>
         <form class="mare-form" onsubmit="runMareMatcher(event)">
           <input id="mareNameInput" class="input" type="text" placeholder="Broodmare name (e.g., Sunset Queen)" aria-label="Broodmare name" required />
           <input id="mareNickInput" class="input" type="text" placeholder="Broodmare sire / sire line (e.g., Tapit, Galileo, Dubawi)" aria-label="Broodmare sire line" />
@@ -653,11 +900,14 @@
         </div>
         <button type="button" class="btn btn-primary" onclick="navigate('submit')">List or Feature</button>
       </div>
-    </section>
+    </main>
+  </section>
 
+  <!-- Subpages -->
+  <main id="subpagesWrap" style="padding-top: 16px;">
     <section id="page-directory" class="page">
       <h2 class="section-title">Stallion Directory</h2>
-      <p class="section-sub">Compact rows sorted by featured status and name. Showing 12 at a time.</p>
+      <p class="section-sub">Official program-style rows sorted by Featured status and name. Showing 12 at a time.</p>
       <div class="toolbar">
         <input id="searchInput" class="input" type="text" placeholder="Search stallion, sire, farm, state, or country..." oninput="resetAndRenderDirectory()" />
         <select id="regionFilter" class="select" onchange="resetAndRenderDirectory()">
@@ -698,7 +948,7 @@
         <h2 class="section-title">Stud Farms</h2>
         <button type="button" class="btn btn-primary btn-sm" onclick="selectListingTier('Featured Farm Placement ($1,495 / year)')">Feature Your Farm</button>
       </div>
-      <p class="section-sub">Featured farms appear first, followed by an alphabetical list of stud farms across all five countries.</p>
+      <p class="section-sub">Featured farms appear first with gold borders, followed by an alphabetical directory with racing-silks monograms.</p>
       <div class="toolbar">
         <input id="farmSearchInput" class="input" type="text" placeholder="Search farm, city, state, country, or standing sire..." oninput="renderFarms()" />
         <select id="farmRegionFilter" class="select" onchange="renderFarms()">
@@ -776,7 +1026,7 @@
               <span class="card-title">Featured Stallion Placement</span>
               <span class="badge featured">$695 / yr</span>
             </div>
-            <p class="meta">Featured badge in directory search, stud fee visibility, and direct farm inquiry routing.</p>
+            <p class="meta">Homepage showcase photo card, gold Featured badge in directory search, and direct farm inquiry routing.</p>
           </div>
           <button type="button" class="btn btn-secondary btn-sm" onclick="selectListingTier('Featured Stallion Placement ($695 / year)')">Reserve Featured ($695)</button>
         </div>
@@ -786,7 +1036,7 @@
               <span class="card-title">Featured Farm Placement</span>
               <span class="badge featured">$1,495 / yr</span>
             </div>
-            <p class="meta">Top-of-list Featured Farm placement on the Stud Farms page plus standing stallion list display.</p>
+            <p class="meta">Top-of-list gold Featured Farm card on the Stud Farms page plus standing stallion list display.</p>
           </div>
           <button type="button" class="btn btn-secondary btn-sm" onclick="selectListingTier('Featured Farm Placement ($1,495 / year)')">Reserve Farm ($1,495)</button>
         </div>
@@ -794,7 +1044,7 @@
     </section>
   </main>
 
-  <footer style="max-width: 1040px; margin: 28px auto 24px; padding: 16px 18px; background: #ffffff; border: 1px solid #e4dfd5; border-radius: 10px; font-size: 13px; color: #3d4a44;">
+  <footer style="max-width: 1040px; margin: 12px auto 24px; padding: 16px 18px; background: #ffffff; border: 1px solid #e4dfd5; border-radius: 10px; font-size: 13px; color: #3d4a44;">
     <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 10px;">
       <strong style="color: #143326;">StallionRegistry.com</strong>
       <div style="display: flex; flex-wrap: wrap; gap: 12px;">
@@ -818,6 +1068,30 @@
     let directoryLimit = PAGE_SIZE;
     let lastFocusedElement = null;
 
+    // Licensed Unsplash Thoroughbred Photos + Crisp Turf SVG Fallback
+    const FEATURED_PHOTOS = [
+      "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1534773728080-33d31da27ae5?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1511527661048-7fe73d85e9a4?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1450052590821-8bf91254a353?auto=format&fit=crop&w=900&q=80"
+    ];
+
+    const FALLBACK_HORSE_SVG = "data:image/svg+xml," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#143326"/>
+            <stop offset="100%" stop-color="#0b5d2a"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="300" fill="url(#g)"/>
+        <polygon points="0,240 600,190 600,300 0,300" fill="#0e241b"/>
+        <circle cx="490" cy="70" r="34" fill="#c58b1a" opacity="0.28"/>
+        <text x="30" y="268" font-family="Georgia,serif" font-size="22" font-weight="bold" fill="#f3d28b">STALLION REGISTRY</text>
+      </svg>`
+    );
+
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -827,10 +1101,72 @@
         .replace(/'/g, "&#39;");
     }
 
+    // Racing-silks jersey monogram generator for each stud farm (red, green, gold, white)
+    function buildSilksMonogram(name, isFeatured) {
+      let hash = 0;
+      for (let i = 0; i < name.length; i++) {
+        hash = ((hash << 5) - hash) + name.charCodeAt(i);
+        hash |= 0;
+      }
+      const variant = Math.abs(hash) % 4;
+      const initials = name
+        .replace(/[^A-Za-z0-9 ]/g, "")
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(w => w[0].toUpperCase())
+        .join("") || "SR";
+
+      const primary = variant % 2 === 0 ? "#0b5d2a" : "#d60f26";
+      const secondary = variant % 2 === 0 ? "#d60f26" : "#143326";
+      const trim = isFeatured ? "#c58b1a" : "#ffffff";
+
+      let patternSvg = "";
+      if (variant === 0) {
+        // Horizontal hoops
+        patternSvg = `
+          <rect x="7" y="13" width="24" height="6" fill="${secondary}"/>
+          <rect x="7" y="24" width="24" height="6" fill="${secondary}"/>
+        `;
+      } else if (variant === 1) {
+        // Center diamond
+        patternSvg = `
+          <polygon points="19,10 28,20 19,30 10,20" fill="#ffffff"/>
+          <polygon points="19,13 25,20 19,27 13,20" fill="${secondary}"/>
+        `;
+      } else if (variant === 2) {
+        // Vertical racing stripes
+        patternSvg = `
+          <rect x="11" y="7" width="4" height="27" fill="#ffffff"/>
+          <rect x="23" y="7" width="4" height="27" fill="#ffffff"/>
+        `;
+      } else {
+        // Diagonal sash
+        patternSvg = `
+          <polygon points="7,28 26,7 31,7 31,12 12,33 7,33" fill="${trim}"/>
+        `;
+      }
+
+      return `
+        <svg class="silks-monogram" viewBox="0 0 38 38" aria-hidden="true">
+          <rect width="38" height="38" fill="#f7f4ee"/>
+          <path d="M9 9 L14 6 L24 6 L29 9 L33 16 L29 19 L27 15 L27 33 L11 33 L11 15 L9 19 L5 16 Z" fill="${primary}" stroke="#143326" stroke-width="1.2"/>
+          <clipPath id="clip-${Math.abs(hash)}">
+            <path d="M11 8 L27 8 L27 33 L11 33 Z"/>
+          </clipPath>
+          <g clip-path="url(#clip-${Math.abs(hash)})">
+            ${patternSvg}
+          </g>
+          <rect x="11" y="21" width="16" height="10" rx="2" fill="rgba(255,255,255,0.92)"/>
+          <text x="19" y="28.5" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="7.5" font-weight="900" fill="#143326">${escapeHtml(initials)}</text>
+        </svg>
+      `;
+    }
+
     function sire(name, region, line, farm, fee = "", bt = "Active Sire", earningsVal = 0, earningsText = "", featured = false) {
       const normalizedFee = fee
         ? fee.replace(/\('27 Three Chimneys\)/g, "(2027)").replace(/\('27\)/g, "(2027)")
-        : "Verify with farm";
+        : "Private / Inquire";
       return {
         name,
         region,
@@ -1322,6 +1658,7 @@
       const branch = classifySireLine(`${s.name} ${s.line}`);
       lastFocusedElement = document.activeElement;
       document.getElementById("modalBadge").textContent = s.featured ? `${s.region} · Featured` : s.region;
+      document.getElementById("modalBadge").className = s.featured ? "badge featured" : "badge";
       document.getElementById("modalTitle").textContent = s.name;
       document.getElementById("modalSubtitle").textContent = `${s.line} (${branch.label})`;
       const feeEl = document.getElementById("modalFee");
@@ -1342,6 +1679,7 @@
       const standing = getFarmStandingSires(f);
       lastFocusedElement = document.activeElement;
       document.getElementById("modalBadge").textContent = f.featured ? `${f.region} · Featured` : f.region;
+      document.getElementById("modalBadge").className = f.featured ? "badge featured" : "badge";
       document.getElementById("modalTitle").textContent = f.name;
       document.getElementById("modalSubtitle").textContent = f.location;
       const feeEl = document.getElementById("modalFee");
@@ -1410,6 +1748,42 @@
       }
     }
 
+    function renderFeaturedShowcase() {
+      const grid = document.getElementById("featuredShowcaseGrid");
+      if (!grid) return;
+      const featuredList = stallions
+        .map((s, idx) => ({ s, idx }))
+        .filter(({ s }) => s.featured);
+
+      grid.innerHTML = featuredList.map(({ s, idx }, i) => {
+        const photo = FEATURED_PHOTOS[i % FEATURED_PHOTOS.length];
+        return `
+          <article class="featured-showcase-card" tabindex="0" role="button" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))">
+            <div class="featured-photo-wrap">
+              <img src="${photo}" alt="${escapeHtml(s.name)} Thoroughbred stallion" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_HORSE_SVG}';" />
+              <span class="featured-ribbon">Featured Listing</span>
+            </div>
+            <div class="featured-card-body">
+              <div>
+                <div class="featured-program-head">
+                  <div>
+                    <div class="card-title" style="color: var(--green-dark);">${escapeHtml(s.name)}</div>
+                    <p class="meta" style="font-weight: 600; color: #2f3d37; margin-top: 2px;">${escapeHtml(s.line)}</p>
+                  </div>
+                  <div class="featured-program-fee">${escapeHtml(s.fee)}</div>
+                </div>
+                <p class="meta" style="margin-top: 6px; font-size: 12px;">${escapeHtml(s.bt)} · ${escapeHtml(s.region)}</p>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px;">
+                <span style="font-size: 11.5px; font-weight: 700; color: var(--muted);">${escapeHtml(s.farm)}</span>
+                <button type="button" class="btn btn-primary btn-sm" onclick="event.stopPropagation(); inquireAboutStallion(${idx})">Inquire</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
     function renderLeadingSwipeRow() {
       const row = document.getElementById("leadingSwipeRow");
       if (!row) return;
@@ -1419,9 +1793,12 @@
         .slice(0, 8);
 
       row.innerHTML = top.map(({ s, idx }) => `
-        <article class="swipe-card" tabindex="0" role="button" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))">
+        <article class="swipe-card ${s.featured ? 'featured-swipe' : ''}" tabindex="0" role="button" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))">
           <div>
-            <div class="swipe-name">${escapeHtml(s.name)}</div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
+              <div class="swipe-name">${escapeHtml(s.name)}</div>
+              ${s.featured ? '<span class="badge featured">Featured</span>' : ''}
+            </div>
             <div class="swipe-fee">${escapeHtml(s.fee)}</div>
           </div>
           <div class="swipe-meta">${escapeHtml(s.farm)} · ${escapeHtml(s.region)}</div>
@@ -1474,13 +1851,17 @@
           <div class="dir-left">
             <div class="dir-title-line">
               <span class="dir-name">${escapeHtml(s.name)}</span>
-              <span class="dir-fee">${escapeHtml(s.fee)}</span>
               ${s.featured ? '<span class="badge featured">Featured</span>' : ''}
             </div>
-            <div class="dir-sub">${escapeHtml(s.farm)} · ${escapeHtml(s.region)}</div>
+            <div class="dir-sire-line">${escapeHtml(s.line)}</div>
+            <div class="dir-sub">${escapeHtml(s.farm)} · ${escapeHtml(s.region)} · ${escapeHtml(s.bt)}</div>
           </div>
           <div class="dir-right">
-            <button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); inquireAboutStallion(${idx})">Inquire</button>
+            <div class="program-fee-box">
+              <span class="program-fee-label">Stud Fee</span>
+              <span class="program-fee-amount">${escapeHtml(s.fee)}</span>
+            </div>
+            <button type="button" class="btn ${s.featured ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="event.stopPropagation(); inquireAboutStallion(${idx})">Inquire</button>
           </div>
         </div>
       `).join("");
@@ -1512,7 +1893,7 @@
         return `
           <tr tabindex="0" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))">
             <td><strong>${hasEarnings ? `#${rankCounter}` : "-"}</strong></td>
-            <td><strong>${escapeHtml(s.name)}</strong></td>
+            <td><strong>${escapeHtml(s.name)}</strong> ${s.featured ? '<span class="badge featured" style="margin-left:4px;">Featured</span>' : ''}</td>
             <td>${escapeHtml(s.region)}</td>
             <td>${escapeHtml(s.farm)}</td>
             <td>${escapeHtml(s.earningsText)}</td>
@@ -1549,11 +1930,16 @@
       grid.innerHTML = filtered.map(({ f, idx, standing }) => `
         <article class="card interactive ${f.featured ? 'featured-card' : ''}" tabindex="0" role="button" onclick="openFarmModal(${idx})" onkeydown="handleCardKey(event, () => openFarmModal(${idx}))">
           <div>
-            <div class="card-top">
-              <span class="card-title">${escapeHtml(f.name)}</span>
-              ${f.featured ? '<span class="badge featured">Featured</span>' : `<span class="badge">${escapeHtml(f.region)}</span>`}
+            <div class="farm-card-head">
+              ${buildSilksMonogram(f.name, f.featured)}
+              <div class="card-top">
+                <div>
+                  <span class="card-title">${escapeHtml(f.name)}</span>
+                  <p class="meta" style="margin-top: 2px;">${escapeHtml(f.location)}</p>
+                </div>
+                ${f.featured ? '<span class="badge featured">Featured</span>' : `<span class="badge">${escapeHtml(f.region)}</span>`}
+              </div>
             </div>
-            <p class="meta" style="margin-top: 4px;">${escapeHtml(f.location)}</p>
           </div>
           <div class="roster-line"><strong>Standing Stallions (${standing.length}):</strong> ${escapeHtml(standing.join(", "))}</div>
         </article>
@@ -1705,6 +2091,7 @@
     });
 
     renderStatsAndRegions();
+    renderFeaturedShowcase();
     renderLeadingSwipeRow();
     renderDirectory();
     renderLeaderboard();
