@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thoroughbred Stallion Registry | Sire Standings &amp; Stud Farms | StallionRegistry.com</title>
-  <meta name="description" content="StallionRegistry.com - Independent Thoroughbred stallion registry, sire standings, stud farms, and mare breeding guide across the United States, Ireland, England, Canada, and the United Arab Emirates." />
+  <meta name="description" content="StallionRegistry.com - Independent Thoroughbred stallion registry, sire standings, stud farms, and Thoroughbred stallion matcher across the United States, Ireland, England, Canada, and the United Arab Emirates." />
   <link rel="canonical" href="https://stallionregistry.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23143326'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='30' fill='%23ffffff'>SR</text></svg>" />
   <meta property="og:title" content="Thoroughbred Stallion Registry | Sire Standings &amp; Stud Farms | StallionRegistry.com" />
-  <meta property="og:description" content="Independent Thoroughbred stallion registry, sire standings, stud farms, and mare breeding guide across the United States, Ireland, England, Canada, and the United Arab Emirates." />
+  <meta property="og:description" content="Independent Thoroughbred stallion registry, sire standings, stud farms, and Thoroughbred stallion matcher across the United States, Ireland, England, Canada, and the United Arab Emirates." />
   <meta property="og:url" content="https://stallionregistry.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="StallionRegistry.com" />
@@ -26,7 +26,7 @@
     "@type": "WebSite",
     "name": "StallionRegistry.com",
     "url": "https://stallionregistry.com/",
-    "description": "Independent international Thoroughbred stallion registry, sire standings, stud farm directory, and mare breeding matcher across the United States, Ireland, England, Canada, and the United Arab Emirates."
+    "description": "Independent international Thoroughbred stallion registry, sire standings, stud farm directory, and Thoroughbred stallion matcher across the United States, Ireland, England, Canada, and the United Arab Emirates."
   }
   </script>
   <script type="application/ld+json">
@@ -338,6 +338,11 @@
       color: var(--gold);
       border: 1px solid #e6cfa0;
     }
+    .badge.linebred {
+      background: #f3f1ed;
+      color: #4a5450;
+      border: 1px solid #dcd6ca;
+    }
 
     /* 2-Column Country Tiles with Stripes */
     .region-grid {
@@ -410,19 +415,47 @@
     .toolbar .input { flex: 1 1 210px; }
     .toolbar .select { flex: 0 1 200px; }
 
-    .mare-box, .form-box {
+    /* Featured Homepage Thoroughbred Stallion Matcher */
+    .mare-box {
+      background: linear-gradient(180deg, #fffdf9 0%, #ffffff 100%);
+      border: 1px solid var(--border);
+      border-top: 4px solid #b57b14;
+      border-radius: 12px;
+      padding: 18px;
+      margin: 20px 0 8px;
+      box-shadow: 0 3px 12px rgba(20, 51, 38, 0.04);
+      scroll-margin-top: 72px;
+    }
+    .matcher-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .form-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 18px;
-      margin-top: 22px;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 0;
     }
-    .form-box { max-width: 600px; display: flex; flex-direction: column; gap: 12px; margin-top: 0; }
     label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700; }
     .mare-form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .mare-form .input { flex: 1 1 190px; }
-    .mare-form .select { flex: 0 1 180px; }
+    .mare-form .input { flex: 1 1 180px; }
+    .mare-form .select { flex: 1 1 150px; }
     .mare-summary { font-size: 13px; font-weight: 700; color: var(--green-dark); margin-bottom: 10px; }
+    .matcher-disclaimer {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 12px;
+      line-height: 1.45;
+    }
 
     .cta-band {
       background: var(--green-dark);
@@ -519,6 +552,7 @@
       <button type="button" class="close-btn" aria-label="Close menu" onclick="toggleMenu(false)">&times;</button>
     </div>
     <button type="button" class="nav-btn active" data-page="home" onclick="navigate('home')">Home</button>
+    <button type="button" class="nav-btn" data-page="matcher" onclick="openMatcher()">Stallion Matcher</button>
     <button type="button" class="nav-btn" data-page="directory" onclick="navigate('directory')">Stallion Directory</button>
     <button type="button" class="nav-btn" data-page="leaderboard" onclick="navigate('leaderboard')">Leaderboard</button>
     <button type="button" class="nav-btn" data-page="farms" onclick="navigate('farms')">Stud Farms</button>
@@ -556,6 +590,7 @@
           <button type="submit" class="btn btn-primary">Search</button>
         </form>
         <div class="chip-row">
+          <button type="button" class="chip-btn" onclick="openMatcher()">Stallion Matcher</button>
           <button type="button" class="chip-btn" id="heroBrowseSiresBtn" onclick="navigate('directory')">Directory</button>
           <button type="button" class="chip-btn" onclick="navigate('leaderboard')">Leaderboard</button>
           <button type="button" class="chip-btn" id="heroBrowseFarmsBtn" onclick="navigate('farms')">Farms</button>
@@ -573,6 +608,38 @@
         <button type="button" class="btn btn-secondary btn-sm" onclick="navigate('directory')">Full Directory &rarr;</button>
       </div>
       <div id="leadingSwipeRow" class="swipe-row"></div>
+
+      <div class="mare-box" id="mareMatcherSection">
+        <div class="matcher-head">
+          <h2 class="section-title">Thoroughbred Stallion Matcher</h2>
+          <span class="badge featured">Pedigree &amp; Line Filter</span>
+        </div>
+        <p class="section-sub" style="margin-bottom: 12px;">Match a broodmare or dam sire line to standing stallions by tail-male branch, breeding profile, and country.</p>
+        <form class="mare-form" onsubmit="runMareMatcher(event)">
+          <input id="mareNameInput" class="input" type="text" placeholder="Broodmare name (e.g., Sunset Queen)" aria-label="Broodmare name" required />
+          <input id="mareNickInput" class="input" type="text" placeholder="Broodmare sire / sire line (e.g., Tapit, Galileo, Dubawi)" aria-label="Broodmare sire line" />
+          <select id="mareGoalFilter" class="select" aria-label="Breeding profile">
+            <option value="ALL">All Profiles</option>
+            <option value="Classic">Classic / Route</option>
+            <option value="Speed">Speed / Sprint</option>
+            <option value="Turf">Turf / Miler</option>
+          </select>
+          <select id="mareRegionFilter" class="select" aria-label="Preferred country">
+            <option value="ALL">All Countries</option>
+            <option value="United States">United States</option>
+            <option value="Ireland">Ireland</option>
+            <option value="England">England</option>
+            <option value="Canada">Canada</option>
+            <option value="United Arab Emirates">United Arab Emirates</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Match Stallions</button>
+        </form>
+        <div id="mareResultsSummary" class="mare-summary">Enter a broodmare name and optional broodmare sire to filter by sire-line outcross or line-breeding fit.</div>
+        <div id="mareResultsGrid" class="grid"></div>
+        <p class="matcher-disclaimer">
+          Note: Results classify stallions by major tail-male sire line and listed racing/breeding profile to help compare outcross vs. line-breeding options. This tool is a pedigree filter—not a 7-generation Tesio pedigree report or statistical nicking table. Confirm full pedigrees, crosses, and stud terms directly with the farm.
+        </p>
+      </div>
 
       <div class="block-head">
         <h2 class="section-title">Browse by Country</h2>
@@ -604,26 +671,6 @@
       </div>
       <div id="directoryList" class="row-list"></div>
       <div id="directoryMoreWrap" style="margin-top: 14px; text-align: center;"></div>
-
-      <div class="mare-box" id="mareMatcherSection">
-        <h2 class="section-title" style="margin-bottom: 4px;">Mare Breeding Matcher</h2>
-        <p class="section-sub" style="margin-bottom: 12px;">Enter a mare's name and optional sire line to match against listed stallions.</p>
-        <form class="mare-form" onsubmit="runMareMatcher(event)">
-          <input id="mareNameInput" class="input" type="text" placeholder="Mare name (e.g., Sunset Queen)" aria-label="Mare name" required />
-          <input id="mareNickInput" class="input" type="text" placeholder="Mare sire line (e.g., Tapit, Dubawi)" aria-label="Mare sire line" />
-          <select id="mareRegionFilter" class="select" aria-label="Preferred country">
-            <option value="ALL">All Countries</option>
-            <option value="United States">United States</option>
-            <option value="Ireland">Ireland</option>
-            <option value="England">England</option>
-            <option value="Canada">Canada</option>
-            <option value="United Arab Emirates">United Arab Emirates</option>
-          </select>
-          <button type="submit" class="btn btn-primary">Match Sires</button>
-        </form>
-        <div id="mareResultsSummary" class="mare-summary">Enter a mare name to view matching stallions.</div>
-        <div id="mareResultsGrid" class="grid"></div>
-      </div>
     </section>
 
     <section id="page-leaderboard" class="page">
@@ -752,6 +799,7 @@
       <strong style="color: #143326;">StallionRegistry.com</strong>
       <div style="display: flex; flex-wrap: wrap; gap: 12px;">
         <a href="#home" onclick="navigate('home'); return false;" style="color: #143326; text-decoration: none; font-weight: 600;">Home</a>
+        <a href="#matcher" onclick="openMatcher(); return false;" style="color: #143326; text-decoration: none; font-weight: 600;">Stallion Matcher</a>
         <a href="#directory" onclick="navigate('directory'); return false;" style="color: #143326; text-decoration: none; font-weight: 600;">Directory</a>
         <a href="#leaderboard" onclick="navigate('leaderboard'); return false;" style="color: #143326; text-decoration: none; font-weight: 600;">Leaderboard</a>
         <a href="#farms" onclick="navigate('farms'); return false;" style="color: #143326; text-decoration: none; font-weight: 600;">Farms</a>
@@ -1111,6 +1159,59 @@
       return true;
     });
 
+    function classifySireLine(text) {
+      const t = String(text || "").toLowerCase();
+      if (!t.trim()) return { code: "UNKNOWN", label: "Unclassified Sire Line" };
+
+      if (/(storm cat|harlan's holiday|into mischief|giant's causeway|not this time|scat daddy|justify|no nay never|mendelssohn|freud|bernstein|karakontie|tale of ekati|girvin|holding|shamardal|lope de vega|blue point|hennessy|johannesburg|forestry)/.test(t)) {
+        return { code: "STORM_CAT", label: "Northern Dancer / Storm Cat" };
+      }
+      if (/(galileo|sadler's wells|frankel|teofilo|gleneagles|new approach|montjeu|camelot|el prado|medaglia d'oro|bolt d'oro|kitten's joy|big blue kitten|noble mission|code of honor)/.test(t)) {
+        return { code: "SADLERS_WELLS", label: "Northern Dancer / Sadler's Wells" };
+      }
+      if (/(danzig|danehill|war front|omaha beach|annapolis|war of will|hard spun|invincible spirit|kingman|choisir|starspangledbanner|exceed and excel|cotai glory|acclamation|dark angel|mehmas|oasis dream|showcasing|dansili|bated breath|green desert)/.test(t)) {
+        return { code: "DANZIG", label: "Northern Dancer / Danzig" };
+      }
+      if (/(northern dancer|vice regent|deputy minister|awesome again|ghostzapper|shaman ghost|awesome slew|benchmark|grazen|unusual heat)/.test(t)) {
+        return { code: "NORTHERN_DANCER_OTHER", label: "Northern Dancer" };
+      }
+      if (/(tapit|pulpit|a\.p\. indy|constitution|flightline|essential quality|frosted|sandman|americanrevolution|tapiture|mineshaft|dialed in|flatter|upstart|avie's flatter|malibu moon|gormley|ransom the moon|take charge indy|congratulations|bernardini)/.test(t)) {
+        return { code: "AP_INDY", label: "Seattle Slew / A.P. Indy" };
+      }
+      if (/(dubawi|dubai millennium|seeking the gold|too darn hot|night of thunder|ghaiyyath|new bay|zarak|delacroix|bow echo|iffraaj|wootton bassett)/.test(t)) {
+        return { code: "SEEKING_GOLD", label: "Mr. Prospector / Seeking the Gold" };
+      }
+      if (/(curlin|smart strike|good magic|solomini|vino rosso|connect|cody's wish|journalism|english channel)/.test(t)) {
+        return { code: "SMART_STRIKE", label: "Mr. Prospector / Smart Strike" };
+      }
+      if (/(uncle mo|indian charlie|nyquist|knightsbridge|yaupon|golden pal|caro|cozzene)/.test(t)) {
+        return { code: "CARO", label: "Grey Sovereign / Caro" };
+      }
+      if (/(candy ride|gun runner|cyberknife|paladin|brant|gun pilot|hit show|vekoma|twirling candy|game winner|clubhouse ride|sierra leone|fappiano|unbridled|empire maker|pioneerof the nile|american pharoah|cairo prince|weyburn|liam's map|colonel liam|arrogate|speightstown|munnings|jack christopher|central banker|redesdale|tamarkuz|perfect speighty|distorted humor|maclean's music|complexity|khozan|quality road|city of light|ottinho|street cry|street sense|mckinzie|maxfield|city zip|improbable|collected|bustin stones|lion heart|kantharos|uncaptured|macho uno|mucho macho man|gone west|mr\. prospector|e dubai|elusive quality|afleet alex|mineshaft)/.test(t)) {
+        return { code: "MR_PROSPECTOR", label: "Mr. Prospector / Fappiano" };
+      }
+      if (/(deep impact|sunday silence|auguste rodin|study of man|hat trick|win win win|silent name|halo|more than ready|funtastic|southern halo)/.test(t)) {
+        return { code: "HALO", label: "Hail to Reason / Halo" };
+      }
+      if (/(sea the stars|cape cross|baaeed|siyouni|paddington|havana gold|havana grey|dynaformer|point of entry|stephen got even|first dude|boundary|big brown|real quiet|midnight lute|capote|harlocap|dominus|straight fire|race day|white abarrio)/.test(t)) {
+        return { code: "OUTCROSS_CLASSIC", label: "Classic Outcross Branch" };
+      }
+      return { code: "CUSTOM", label: text.trim() };
+    }
+
+    function getStallionProfile(s) {
+      const text = `${s.line} ${s.bt} ${s.farm}`.toLowerCase();
+      if (/(turf|grass|miler|mile|guineas|poules|jacques le marois|coronation|eclipse|ascot|arc|derby|jockey club|saint-cloud)/.test(text) || s.region === "Ireland" || s.region === "England") {
+        if (/(sprint|5f|6f|king's stand|flying five|middle park|gimcrack|2yo)/.test(text)) return "Speed";
+        if (/(turf|grass|miler|mile|guineas|marois)/.test(text)) return "Turf";
+        return "Classic";
+      }
+      if (/(sprint|dirt mile|forego|carter|bing crosby|woodford|vosburgh|king's bishop|2yo|juvenile|speed)/.test(text)) {
+        return "Speed";
+      }
+      return "Classic";
+    }
+
     function getFarmStandingSires(farm) {
       const explicit = Array.isArray(farm.standingSires) ? farm.standingSires : [];
       const matched = stallions
@@ -1125,6 +1226,10 @@
     }
 
     function applyPageView(pageId) {
+      if (pageId === "matcher") {
+        openMatcher();
+        return;
+      }
       const id = VALID_PAGES.includes(pageId) ? pageId : "home";
       document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
       const target = document.getElementById("page-" + id);
@@ -1142,6 +1247,20 @@
         try { history.pushState(null, "", "#" + id); } catch (_) { window.location.hash = id; }
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openMatcher() {
+      applyPageView("home");
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.page === "matcher");
+      });
+      if (window.location.hash !== "#matcher") {
+        try { history.pushState(null, "", "#matcher"); } catch (_) { window.location.hash = "matcher"; }
+      }
+      const section = document.getElementById("mareMatcherSection");
+      if (section) {
+        section.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
 
     function selectListingTier(tierLabel) {
@@ -1192,7 +1311,7 @@
       if (regionField) regionField.value = s.region;
       if (notesField) {
         notesField.value = mareContext
-          ? `Mare breeding inquiry for ${mareContext} -> recommended stallion ${s.name} at ${s.farm}`
+          ? `Broodmare inquiry for ${mareContext} -> stallion ${s.name} at ${s.farm}`
           : `Inquiry regarding ${s.name} at ${s.farm}`;
       }
     }
@@ -1200,10 +1319,11 @@
     function openStallionModal(idx) {
       const s = stallions[idx];
       if (!s) return;
+      const branch = classifySireLine(`${s.name} ${s.line}`);
       lastFocusedElement = document.activeElement;
       document.getElementById("modalBadge").textContent = s.featured ? `${s.region} · Featured` : s.region;
       document.getElementById("modalTitle").textContent = s.name;
-      document.getElementById("modalSubtitle").textContent = s.line;
+      document.getElementById("modalSubtitle").textContent = `${s.line} (${branch.label})`;
       const feeEl = document.getElementById("modalFee");
       feeEl.textContent = `Fee / Terms: ${s.fee}`;
       feeEl.style.display = "block";
@@ -1444,40 +1564,74 @@
       e.preventDefault();
       const mareName = (document.getElementById("mareNameInput").value || "").trim();
       const mareNick = (document.getElementById("mareNickInput").value || "").trim();
+      const mareGoal = document.getElementById("mareGoalFilter").value;
       const mareRegion = document.getElementById("mareRegionFilter").value;
       const summaryEl = document.getElementById("mareResultsSummary");
       const gridEl = document.getElementById("mareResultsGrid");
       if (!mareName || !summaryEl || !gridEl) return;
 
+      const mareBranch = classifySireLine(mareNick);
       const nickLower = mareNick.toLowerCase();
+
       const matches = stallions
         .map((s, idx) => {
-          let score = 50;
-          let seed = 0;
-          for (let i = 0; i < mareName.length; i++) {
-            seed = (seed * 31 + mareName.toLowerCase().charCodeAt(i)) % 997;
+          const sireBranch = classifySireLine(`${s.name} ${s.line}`);
+          const profile = getStallionProfile(s);
+          const sameDirectSire = nickLower && (s.name.toLowerCase() === nickLower || s.line.toLowerCase().includes(`by ${nickLower}`));
+          const sameBranch = mareBranch.code !== "UNKNOWN" && mareBranch.code === sireBranch.code;
+
+          let crossType = "Directory Fit";
+          let badgeClass = "badge";
+          let sortPriority = 1;
+
+          if (mareBranch.code !== "UNKNOWN") {
+            if (sameBranch) {
+              crossType = "Same Sire Line";
+              badgeClass = "badge linebred";
+              sortPriority = 0;
+            } else {
+              crossType = "Outcross Line";
+              badgeClass = "badge";
+              sortPriority = 2;
+            }
           }
-          score += (seed % 25);
-          if (nickLower) {
-            score += s.line.toLowerCase().includes(nickLower) ? -15 : 20;
-          }
-          if (s.earningsVal > 0) score += 10;
-          return { s, idx, score };
+
+          return { s, idx, sireBranch, profile, crossType, badgeClass, sortPriority, sameDirectSire };
         })
-        .filter(({ s }) => mareRegion === "ALL" || s.region === mareRegion)
-        .sort((a, b) => b.score - a.score)
+        .filter(({ s, profile, sameDirectSire }) => {
+          if (sameDirectSire) return false;
+          if (mareRegion !== "ALL" && s.region !== mareRegion) return false;
+          if (mareGoal !== "ALL" && profile !== mareGoal) return false;
+          return true;
+        })
+        .sort((a, b) => {
+          if (b.sortPriority !== a.sortPriority) return b.sortPriority - a.sortPriority;
+          const featDiff = (b.s.featured ? 1 : 0) - (a.s.featured ? 1 : 0);
+          if (featDiff !== 0) return featDiff;
+          return (Number(b.s.earningsVal) || 0) - (Number(a.s.earningsVal) || 0) || a.s.name.localeCompare(b.s.name);
+        })
         .slice(0, 6);
 
-      summaryEl.textContent = `Recommended Stallions for Mare "${mareName}"${mareNick ? ` (mare sire: ${mareNick})` : ""}:`;
+      if (!matches.length) {
+        summaryEl.textContent = `No stallions matched those exact filters for "${mareName}". Try switching Country or Profile to All.`;
+        gridEl.innerHTML = "";
+        return;
+      }
+
+      summaryEl.textContent = mareBranch.code !== "UNKNOWN"
+        ? `Shortlist for Broodmare "${mareName}" (Dam Sire Branch: ${mareBranch.label}) — prioritizing outcross tail-male lines:`
+        : `Shortlist for Broodmare "${mareName}" (enter a broodmare sire above to compare outcross vs. line-breeding branches):`;
+
       const safeMare = `${mareName}${mareNick ? ` (by ${mareNick})` : ""}`;
-      gridEl.innerHTML = matches.map(({ s, idx, score }) => `
+      gridEl.innerHTML = matches.map(({ s, idx, sireBranch, profile, crossType, badgeClass }) => `
         <article class="card interactive" tabindex="0" role="button" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))">
           <div>
             <div class="card-top">
               <span class="card-title">${escapeHtml(s.name)}</span>
-              <span class="badge">${score}%</span>
+              <span class="${badgeClass}">${escapeHtml(crossType)}</span>
             </div>
             <p class="meta" style="margin-top: 4px;">${escapeHtml(s.farm)} · ${escapeHtml(s.region)}</p>
+            <p class="meta" style="margin-top: 4px; font-size: 12px;"><strong>Line:</strong> ${escapeHtml(sireBranch.label)} · <strong>Profile:</strong> ${escapeHtml(profile)}</p>
             <p class="fee-line" style="margin-top: 6px;">${escapeHtml(s.fee)}</p>
           </div>
           <button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); inquireAboutStallion(${idx}, ${JSON.stringify(safeMare)})">Inquire</button>
