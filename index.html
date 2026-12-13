@@ -364,10 +364,12 @@
             <option value="featured_farm">Featured Farm Placement ($1,495 / yr)</option>
           </select>
         </label>
-        <label>Stallion or Farm Name
+        <label>
+          <span id="nameFieldLabel">Stallion or Farm Name</span>
           <input class="input" type="text" name="stallionName" id="stallionName" required placeholder="Enter stallion or farm name" />
         </label>
-        <label>Sire / Farm Line
+        <label>
+          <span id="lineFieldLabel">Sire / Farm Line</span>
           <input class="input" type="text" name="pedigreeLine" id="pedigreeLine" required placeholder="Sire line and standing farm, state/country" />
         </label>
         <label>Country
@@ -382,7 +384,8 @@
         <label>Contact Email
           <input class="input" type="email" name="contactEmail" id="contactEmail" required placeholder="your@email.com" />
         </label>
-        <label>Notes / Stud Fee or Placement Details
+        <label>
+          <span id="notesFieldLabel">Notes / Stud Fee or Placement Details</span>
           <textarea rows="3" name="stallionNotes" id="stallionNotes" placeholder="Add stud fee terms, standing roster details, or inquiry notes..."></textarea>
         </label>
         <button type="submit" class="btn btn-primary" id="submitListingBtn">Submit Inquiry</button>
@@ -457,11 +460,61 @@
       featured_farm: "https://buy.stripe.com/3cI8wQb5pbP19tG6KX1B603" // $1,495 / yr
     };
     const PACKAGE_CONFIG = {
-      free: { label: "Free Inquiry / Listing Update ($0)", buttonText: "Submit Inquiry", isPaid: false },
-      standard_stallion: { label: "Standard Stallion Listing ($298 / yr)", buttonText: "Continue to Stripe Checkout ($298)", isPaid: true },
-      featured_stallion: { label: "Featured Stallion Placement ($695 / yr)", buttonText: "Continue to Stripe Checkout ($695)", isPaid: true },
-      standard_farm: { label: "Standard Farm Placement ($595 / yr)", buttonText: "Continue to Stripe Checkout ($595)", isPaid: true },
-      featured_farm: { label: "Featured Farm Placement ($1,495 / yr)", buttonText: "Continue to Stripe Checkout ($1,495)", isPaid: true }
+      free: {
+        label: "Free Inquiry / Listing Update ($0)",
+        buttonText: "Submit Inquiry",
+        isPaid: false,
+        nameLabel: "Stallion or Farm Name",
+        namePlaceholder: "Enter stallion or farm name",
+        lineLabel: "Sire / Farm Line",
+        linePlaceholder: "Sire line and standing farm, state/country",
+        notesLabel: "Notes / Stud Fee or Placement Details",
+        notesPlaceholder: "Add stud fee terms, standing roster details, or inquiry notes..."
+      },
+      standard_stallion: {
+        label: "Standard Stallion Listing ($298 / yr)",
+        buttonText: "Continue to Stripe Checkout ($298)",
+        isPaid: true,
+        nameLabel: "Stallion Name",
+        namePlaceholder: "Enter stallion name",
+        lineLabel: "Sire Line & Standing Farm",
+        linePlaceholder: "e.g., By Into Mischief · Spendthrift Farm, KY",
+        notesLabel: "2027 Stud Fee & Notes",
+        notesPlaceholder: "Enter 2027 stud fee or breeding notes..."
+      },
+      featured_stallion: {
+        label: "Featured Stallion Placement ($695 / yr)",
+        buttonText: "Continue to Stripe Checkout ($695)",
+        isPaid: true,
+        nameLabel: "Stallion Name",
+        namePlaceholder: "Enter stallion name",
+        lineLabel: "Sire Line & Standing Farm",
+        linePlaceholder: "e.g., By Into Mischief · Spendthrift Farm, KY",
+        notesLabel: "2027 Stud Fee & Placement Notes",
+        notesPlaceholder: "Enter 2027 stud fee or featured placement notes..."
+      },
+      standard_farm: {
+        label: "Standard Farm Placement ($595 / yr)",
+        buttonText: "Continue to Stripe Checkout ($595)",
+        isPaid: true,
+        nameLabel: "Farm Name",
+        namePlaceholder: "Enter farm name",
+        lineLabel: "Location & Focus",
+        linePlaceholder: "e.g., Lexington, KY · Commercial & Classic Sires",
+        notesLabel: "Standing Stallions & Notes",
+        notesPlaceholder: "List standing stallions or farm placement notes..."
+      },
+      featured_farm: {
+        label: "Featured Farm Placement ($1,495 / yr)",
+        buttonText: "Continue to Stripe Checkout ($1,495)",
+        isPaid: true,
+        nameLabel: "Farm Name",
+        namePlaceholder: "Enter farm name",
+        lineLabel: "Location & Focus",
+        linePlaceholder: "e.g., Lexington, KY · Commercial & Classic Sires",
+        notesLabel: "Standing Stallions & Placement Notes",
+        notesPlaceholder: "List standing stallions or featured farm placement notes..."
+      }
     };
     const VALID_PAGES = ["home", "directory", "leaderboard", "farms", "submit"];
     const PAGE_SIZE = 12;
@@ -905,11 +958,23 @@
       const banner = document.getElementById("selectedTierBanner");
       const btn = document.getElementById("submitListingBtn");
       const note = document.getElementById("checkoutNote");
+      const nameLabel = document.getElementById("nameFieldLabel");
+      const nameInput = document.getElementById("stallionName");
+      const lineLabel = document.getElementById("lineFieldLabel");
+      const lineInput = document.getElementById("pedigreeLine");
+      const notesLabel = document.getElementById("notesFieldLabel");
+      const notesInput = document.getElementById("stallionNotes");
       const key = pkgSelect && PACKAGE_CONFIG[pkgSelect.value] ? pkgSelect.value : "free";
       const cfg = PACKAGE_CONFIG[key];
       if (btn && !btn.disabled) {
         btn.textContent = cfg.buttonText;
       }
+      if (nameLabel) nameLabel.textContent = cfg.nameLabel;
+      if (nameInput) nameInput.placeholder = cfg.namePlaceholder;
+      if (lineLabel) lineLabel.textContent = cfg.lineLabel;
+      if (lineInput) lineInput.placeholder = cfg.linePlaceholder;
+      if (notesLabel) notesLabel.textContent = cfg.notesLabel;
+      if (notesInput) notesInput.placeholder = cfg.notesPlaceholder;
       if (banner) {
         if (cfg.isPaid) {
           banner.textContent = `Selected Package: ${cfg.label}`;
