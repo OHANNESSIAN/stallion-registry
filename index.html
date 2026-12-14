@@ -21,22 +21,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "StallionRegistry.com",
-      "url": "https://stallionregistry.com/",
-      "description": "Independent international Thoroughbred stallion registry, 2027 stud fees, sire standings, stud farm directory, and Thoroughbred stallion matcher across the United States, Ireland, England, Canada, and the United Arab Emirates."
-    }
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "StallionRegistry.com",
+    "url": "https://stallionregistry.com/",
+    "description": "Independent international Thoroughbred stallion registry, 2027 stud fees, sire standings, stud farm directory, and Thoroughbred stallion matcher across the United States, Ireland, England, Canada, and the United Arab Emirates."
+  }
   </script>
   <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "StallionRegistry.com",
-      "url": "https://stallionregistry.com/",
-      "logo": "https://stallionregistry.com/og-logo.png"
-    }
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "StallionRegistry.com",
+    "url": "https://stallionregistry.com/",
+    "logo": "https://stallionregistry.com/og-logo.png"
+  }
   </script>
   <style>
     :root { --red: #d60f26; --red-dark: #a80a1c; --green: #0b5d2a; --green-dark: #143326; --green-light: #e9f5ee; --gold-light: #fdf5e6; --gold: #8a5a00; --bg: #faf8f5; --surface: #ffffff; --text: #18221e; --muted: #4f5d56; --border: #e4dfd5; }
@@ -460,61 +460,11 @@
       featured_farm: "https://buy.stripe.com/3cI8wQb5pbP19tG6KX1B603" // $1,495 / yr
     };
     const PACKAGE_CONFIG = {
-      free: {
-        label: "Free Inquiry / Listing Update ($0)",
-        buttonText: "Submit Inquiry",
-        isPaid: false,
-        nameLabel: "Stallion or Farm Name",
-        namePlaceholder: "Enter stallion or farm name",
-        lineLabel: "Sire / Farm Line",
-        linePlaceholder: "Sire line and standing farm, state/country",
-        notesLabel: "Notes / Stud Fee or Placement Details",
-        notesPlaceholder: "Add stud fee terms, standing roster details, or inquiry notes..."
-      },
-      standard_stallion: {
-        label: "Standard Stallion Listing ($298 / yr)",
-        buttonText: "Continue to Stripe Checkout ($298)",
-        isPaid: true,
-        nameLabel: "Stallion Name",
-        namePlaceholder: "Enter stallion name",
-        lineLabel: "Sire Line & Standing Farm",
-        linePlaceholder: "e.g., By Into Mischief · Spendthrift Farm, KY",
-        notesLabel: "2027 Stud Fee & Notes",
-        notesPlaceholder: "Enter 2027 stud fee or breeding notes..."
-      },
-      featured_stallion: {
-        label: "Featured Stallion Placement ($695 / yr)",
-        buttonText: "Continue to Stripe Checkout ($695)",
-        isPaid: true,
-        nameLabel: "Stallion Name",
-        namePlaceholder: "Enter stallion name",
-        lineLabel: "Sire Line & Standing Farm",
-        linePlaceholder: "e.g., By Into Mischief · Spendthrift Farm, KY",
-        notesLabel: "2027 Stud Fee & Placement Notes",
-        notesPlaceholder: "Enter 2027 stud fee or featured placement notes..."
-      },
-      standard_farm: {
-        label: "Standard Farm Placement ($595 / yr)",
-        buttonText: "Continue to Stripe Checkout ($595)",
-        isPaid: true,
-        nameLabel: "Farm Name",
-        namePlaceholder: "Enter farm name",
-        lineLabel: "City / State or Region",
-        linePlaceholder: "e.g., Lexington, KY or Newmarket, Suffolk",
-        notesLabel: "Standing Stallions & Notes",
-        notesPlaceholder: "List standing stallions or farm placement notes..."
-      },
-      featured_farm: {
-        label: "Featured Farm Placement ($1,495 / yr)",
-        buttonText: "Continue to Stripe Checkout ($1,495)",
-        isPaid: true,
-        nameLabel: "Farm Name",
-        namePlaceholder: "Enter farm name",
-        lineLabel: "City / State or Region",
-        linePlaceholder: "e.g., Lexington, KY or Newmarket, Suffolk",
-        notesLabel: "Standing Stallions & Placement Notes",
-        notesPlaceholder: "List standing stallions or featured farm placement notes..."
-      }
+      free: { label: "Free Inquiry / Listing Update ($0)", buttonText: "Submit Inquiry", isPaid: false, nameLabel: "Stallion or Farm Name", namePlaceholder: "Enter stallion or farm name", lineLabel: "Sire / Farm Line", linePlaceholder: "Sire line and standing farm, state/country", notesLabel: "Notes / Stud Fee or Placement Details", notesPlaceholder: "Add stud fee terms, standing roster details, or inquiry notes..." },
+      standard_stallion: { label: "Standard Stallion Listing ($298 / yr)", buttonText: "Continue to Stripe Checkout ($298)", isPaid: true, nameLabel: "Stallion Name", namePlaceholder: "Enter stallion name", lineLabel: "Sire Line & Standing Farm", linePlaceholder: "e.g., By Into Mischief · Spendthrift Farm, KY", notesLabel: "2027 Stud Fee & Notes", notesPlaceholder: "Enter 2027 stud fee or breeding notes..." },
+      featured_stallion: { label: "Featured Stallion Placement ($695 / yr)", buttonText: "Continue to Stripe Checkout ($695)", isPaid: true, nameLabel: "Stallion Name", namePlaceholder: "Enter stallion name", lineLabel: "Sire Line & Standing Farm", linePlaceholder: "e.g., By Into Mischief · Spendthrift Farm, KY", notesLabel: "2027 Stud Fee & Placement Notes", notesPlaceholder: "Enter 2027 stud fee or featured placement notes..." },
+      standard_farm: { label: "Standard Farm Placement ($595 / yr)", buttonText: "Continue to Stripe Checkout ($595)", isPaid: true, nameLabel: "Farm Name", namePlaceholder: "Enter farm name", lineLabel: "City / State or Region", linePlaceholder: "e.g., Lexington, KY or Newmarket, Suffolk", notesLabel: "Standing Stallions & Notes", notesPlaceholder: "List standing stallions or farm placement notes..." },
+      featured_farm: { label: "Featured Farm Placement ($1,495 / yr)", buttonText: "Continue to Stripe Checkout ($1,495)", isPaid: true, nameLabel: "Farm Name", namePlaceholder: "Enter farm name", lineLabel: "City / State or Region", linePlaceholder: "e.g., Lexington, KY or Newmarket, Suffolk", notesLabel: "Standing Stallions & Placement Notes", notesPlaceholder: "List standing stallions or featured farm placement notes..." }
     };
     const VALID_PAGES = ["home", "directory", "leaderboard", "farms", "submit"];
     const PAGE_SIZE = 12;
@@ -612,7 +562,7 @@
       sire("Audible", "United States", "By Into Mischief - WinStar Farm, KY", "WinStar Farm", "$7,500 S&N ('27)", "G1 Florida Derby Winner", 0, "$7,500 S&N (2027)", false, 7500),
       sire("Funtastic", "United States", "By More Than Ready - Three Chimneys Farm, KY", "Three Chimneys Farm", "$5,000 LFSN ('27)", "G1 Winner & Graded Sire", 0, "$5,000 LFSN (2027)", false, 5000),
       sire("Tapit", "United States", "By Pulpit - Gainesway Farm, KY", "Gainesway Farm", "Private ('27)", "3x Leading NA Sire & #1 Broodmare Sire (2026)", 0, "Private (2027) · 35 G1 Winners", false, 150000),
-      sire("American Pharoah", "United States", "By Pioneerof the Nile - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "Verify with farm", "US Triple Crown & BC Classic Winner", 0, "Ashford Stud (KY)", false, 45000),
+      sire("American Pharoah", "Japan", "By Pioneerof the Nile - JBBA Shizunai Stallion Station, Japan", "JBBA Shizunai Stallion Station", "¥4,000,000 (~$25,254 USD) ('27)", "US Triple Crown & BC Classic Winner · Shizunai, Japan", 0, "¥4,000,000 (~$25,254 USD) (2027)", false, 25254),
       sire("Mendelssohn", "United States", "By Scat Daddy - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "Verify with farm", "G1 Breeders' Cup Juvenile Turf Winner", 0, "Ashford Stud (KY)", false, 15000),
       sire("Maclean's Music", "United States", "By Distorted Humor - Taylor Made Farm / Stallions, KY", "Taylor Made Farm / Stallions", "Verify with farm", "Proven Commercial & Graded Sire", 0, "Taylor Made Farm (KY)", false, 30000),
       sire("Midnight Lute", "United States", "By Real Quiet - Taylor Made Farm / Stallions, KY", "Taylor Made Farm / Stallions", "Verify with farm", "2x Breeders' Cup Sprint Winner", 0, "Taylor Made Farm (KY)", false, 10000),
@@ -917,9 +867,7 @@
         if (/(turf|grass|miler|mile|guineas|marois)/.test(text)) return "Turf";
         return "Classic";
       }
-      if (/(sprint|dirt mile|forego|carter|bing crosby|woodford|vosburgh|king's bishop|2yo|juvenile|speed)/.test(text)) {
-        return "Speed";
-      }
+      if (/(sprint|dirt mile|forego|carter|bing crosby|woodford|vosburgh|king's bishop|2yo|juvenile|speed)/.test(text)) return "Speed";
       return "Classic";
     }
 
@@ -985,9 +933,7 @@
         }
       }
       if (note) {
-        note.textContent = cfg.isPaid
-          ? "Submitting saves your listing details to our desk and opens Stripe Checkout next."
-          : "Free inquiries send directly to our desk. Choose a paid placement package above to go to Stripe Checkout.";
+        note.textContent = cfg.isPaid ? "Submitting saves your listing details to our desk and opens Stripe Checkout next." : "Free inquiries send directly to our desk. Choose a paid placement package above to go to Stripe Checkout.";
       }
     }
 
@@ -1094,9 +1040,7 @@
       if (lineField) lineField.value = s.line;
       if (regionField) regionField.value = s.region;
       if (notesField) {
-        notesField.value = mareContext
-          ? `Broodmare inquiry for ${mareContext} -> stallion ${s.name} at ${s.farm}`
-          : `2027 stud inquiry regarding ${s.name} at ${s.farm}`;
+        notesField.value = mareContext ? `Broodmare inquiry for ${mareContext} -> stallion ${s.name} at ${s.farm}` : `2027 stud inquiry regarding ${s.name} at ${s.farm}`;
       }
     }
 
@@ -1105,9 +1049,7 @@
       if (!s) return;
       const branch = classifySireLine(`${s.name} ${s.line}`);
       lastFocusedElement = document.activeElement;
-      document.getElementById("modalBadge").textContent = s.isNew2027
-        ? `${s.region} · New to Stud 2027`
-        : (s.featured ? `${s.region} · Featured` : s.region);
+      document.getElementById("modalBadge").textContent = s.isNew2027 ? `${s.region} · New to Stud 2027` : (s.featured ? `${s.region} · Featured` : s.region);
       document.getElementById("modalTitle").textContent = s.name;
       document.getElementById("modalSubtitle").textContent = `${s.line} (${branch.label})`;
       const feeEl = document.getElementById("modalFee");
@@ -1134,9 +1076,7 @@
       feeEl.textContent = "";
       feeEl.style.display = "none";
       const rosterEl = document.getElementById("modalRoster");
-      rosterEl.innerHTML = standing.length
-        ? `<strong>2027 Standing Stallions (${standing.length}):</strong> ${escapeHtml(standing.join(", "))}`
-        : `<strong>Standing Stallions:</strong> Inquiries welcome.`;
+      rosterEl.innerHTML = standing.length ? `<strong>2027 Standing Stallions (${standing.length}):</strong> ${escapeHtml(standing.join(", "))}` : `<strong>Standing Stallions:</strong> Inquiries welcome.`;
       rosterEl.style.display = "block";
       document.getElementById("modalDetail").textContent = `Farm Profile: ${f.focus} | Country: ${f.region}`;
       document.getElementById("modalInquireBtn").onclick = () => {
@@ -1223,12 +1163,7 @@
         .map((s, idx) => ({ s, idx }))
         .filter(({ s }) => {
           const matchesRegion = region === "ALL" || s.region === region;
-          const matchesText = !q ||
-            s.name.toLowerCase().includes(q) ||
-            s.line.toLowerCase().includes(q) ||
-            s.farm.toLowerCase().includes(q) ||
-            s.region.toLowerCase().includes(q) ||
-            s.bt.toLowerCase().includes(q);
+          const matchesText = !q || s.name.toLowerCase().includes(q) || s.line.toLowerCase().includes(q) || s.farm.toLowerCase().includes(q) || s.region.toLowerCase().includes(q) || s.bt.toLowerCase().includes(q);
           let matchesTier = true;
           if (tier === "NEW27") matchesTier = Boolean(s.isNew2027);
           else if (tier === "100K_PLUS") matchesTier = s.feeUsd >= 100000;
@@ -1296,13 +1231,9 @@
         .map((s, idx) => ({ s, idx }))
         .sort((a, b) => {
           if (sortMode === "FEE") {
-            return (Number(b.s.feeUsd) || 0) - (Number(a.s.feeUsd) || 0) ||
-              (Number(b.s.earningsVal) || 0) - (Number(a.s.earningsVal) || 0) ||
-              a.s.name.localeCompare(b.s.name);
+            return (Number(b.s.feeUsd) || 0) - (Number(a.s.feeUsd) || 0) || (Number(b.s.earningsVal) || 0) - (Number(a.s.earningsVal) || 0) || a.s.name.localeCompare(b.s.name);
           }
-          return (Number(b.s.earningsVal) || 0) - (Number(a.s.earningsVal) || 0) ||
-            (Number(b.s.feeUsd) || 0) - (Number(a.s.feeUsd) || 0) ||
-            a.s.name.localeCompare(b.s.name);
+          return (Number(b.s.earningsVal) || 0) - (Number(a.s.earningsVal) || 0) || (Number(b.s.feeUsd) || 0) - (Number(a.s.feeUsd) || 0) || a.s.name.localeCompare(b.s.name);
         });
       let rankCounter = 0;
       tbody.innerHTML = sorted.map(({ s, idx }) => {
@@ -1331,12 +1262,7 @@
         .filter(({ f, standing }) => {
           const matchesRegion = region === "ALL" || f.region === region;
           const standingText = standing.join(", ").toLowerCase();
-          const matchesText = !q ||
-            f.name.toLowerCase().includes(q) ||
-            f.location.toLowerCase().includes(q) ||
-            f.focus.toLowerCase().includes(q) ||
-            f.region.toLowerCase().includes(q) ||
-            standingText.includes(q);
+          const matchesText = !q || f.name.toLowerCase().includes(q) || f.location.toLowerCase().includes(q) || f.focus.toLowerCase().includes(q) || f.region.toLowerCase().includes(q) || standingText.includes(q);
           return matchesRegion && matchesText;
         })
         .sort((a, b) => {
@@ -1405,9 +1331,7 @@
           if (b.sortPriority !== a.sortPriority) return b.sortPriority - a.sortPriority;
           const featDiff = (b.s.featured ? 1 : 0) - (a.s.featured ? 1 : 0);
           if (featDiff !== 0) return featDiff;
-          return (Number(b.s.earningsVal) || 0) - (Number(a.s.earningsVal) || 0) ||
-            (Number(b.s.feeUsd) || 0) - (Number(a.s.feeUsd) || 0) ||
-            a.s.name.localeCompare(b.s.name);
+          return (Number(b.s.earningsVal) || 0) - (Number(a.s.earningsVal) || 0) || (Number(b.s.feeUsd) || 0) - (Number(a.s.feeUsd) || 0) || a.s.name.localeCompare(b.s.name);
         })
         .slice(0, 6);
       if (!matches.length) {
@@ -1533,7 +1457,6 @@
     renderLeaderboard();
     renderFarms();
     syncPackageUi();
-
     const initialHash = (window.location.hash || "").replace(/^#/, "");
     if (initialHash) applyPageView(initialHash, { resetForm: initialHash === "submit" });
   </script>
