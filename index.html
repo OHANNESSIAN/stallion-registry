@@ -1138,7 +1138,7 @@
         ? `<strong>2027 Standing Stallions (${standing.length}):</strong> ${escapeHtml(standing.join(", "))}`
         : `<strong>Standing Stallions:</strong> Inquiries welcome.`;
       rosterEl.style.display = "block";
-      document.getElementById("modalDetail").textContent = `Primary Focus: ${f.focus} | Country: ${f.region}`;
+      document.getElementById("modalDetail").textContent = `Farm Profile: ${f.focus} | Country: ${f.region}`;
       document.getElementById("modalInquireBtn").onclick = () => {
         closeDetailModal();
         resetListingForm("free");
