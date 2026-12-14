@@ -13,10 +13,13 @@
   <meta property="og:url" content="https://stallionregistry.com/stallions/nyquist/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="StallionRegistry.com" />
+  <meta property="og:image" content="https://stallionregistry.com/og-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://stallionregistry.com/og-logo.png" />
   <meta name="theme-color" content="#143326" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -35,34 +38,43 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.55; }
     h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; letter-spacing: -0.01em; }
-    header { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; }
+    header { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; }
     .brand-link { text-decoration: none; display: inline-flex; flex-direction: column; align-items: center; line-height: 1; }
     .brand-top { color: var(--red); font-weight: 900; font-size: 22px; letter-spacing: 0.5px; }
     .brand-rule { width: 100%; border-top: 2px solid var(--red); margin: 3px 0; }
     .brand-bottom { color: var(--green); font-weight: 700; font-size: 10px; letter-spacing: 3px; }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 13px; font-weight: 700; }
-    .nav-links a { color: #143326; text-decoration: none; }
-    .nav-links a:hover { text-decoration: underline; }
-    main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
-    .breadcrumb { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .hamburger { width: 36px; height: 36px; border: none; border-radius: 6px; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; }
+    .hamburger:hover { background: #f2efe9; }
+    .hamburger span { display: block; width: 18px; height: 1.5px; background: var(--text); border-radius: 1px; }
+    .backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 190; }
+    .backdrop.open { display: block; }
+    nav.drawer { position: fixed; top: 0; right: -300px; width: 280px; max-width: 85vw; height: 100vh; background: var(--surface); z-index: 200; padding: 24px 20px; display: flex; flex-direction: column; gap: 8px; box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12); transition: right 0.25s ease; }
+    nav.drawer.open { right: 0; }
+    .drawer-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; margin-bottom: 8px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 14px; color: var(--muted); }
+    .close-btn { border: none; background: transparent; font-size: 24px; line-height: 1; cursor: pointer; color: var(--text); padding: 4px 8px; }
+    .nav-link { display: block; width: 100%; text-align: left; text-decoration: none; padding: 12px 14px; border-radius: 8px; color: var(--text); font-size: 15px; font-weight: 600; }
+    .nav-link:hover { background: #f2efe9; }
+    .nav-link.active { background: var(--green-light); color: var(--green); }
+    main { max-width: 960px; margin: 0 auto; padding: 24px 16px 56px; }
+    .breadcrumb { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
     .breadcrumb a { color: #143326; text-decoration: none; font-weight: 600; }
     .breadcrumb a:hover { text-decoration: underline; }
-    .profile-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 28px 24px; box-shadow: 0 2px 10px rgba(20, 51, 38, 0.04); }
+    .profile-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px 20px; box-shadow: 0 2px 10px rgba(20, 51, 38, 0.04); }
     .profile-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
     h1 { font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 700; color: #143326; line-height: 1.15; }
     .badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--green-light); color: var(--green); }
-    .pedigree-line { font-size: 15px; color: var(--muted); margin-bottom: 20px; }
-    .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; padding: 16px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+    .pedigree-line { font-size: 15px; color: var(--muted); margin-bottom: 18px; }
+    .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; padding: 16px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 18px; }
     .detail-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
     .detail-value { font-size: 15px; font-weight: 700; color: var(--text); margin-top: 4px; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
-    .btn { display: inline-block; text-decoration: none; padding: 11px 20px; border-radius: 8px; font-size: 14px; font-weight: 700; border: 1px solid transparent; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn { display: inline-block; text-decoration: none; padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 700; border: 1px solid transparent; }
     .btn-primary { background: var(--red); color: #fff; }
     .btn-primary:hover { background: var(--red-dark); }
     .btn-secondary { background: var(--surface); color: var(--green); border-color: var(--green); }
     .btn-secondary:hover { background: var(--green-light); }
     .disclaimer { font-size: 12px; color: #143326; font-weight: 600; margin-top: 14px; }
-    footer { max-width: 960px; margin: 36px auto 28px; padding: 20px 24px; background: #ffffff; border: 1px solid #e4dfd5; border-radius: 10px; font-size: 13px; color: #3d4a44; }
+    footer { max-width: 960px; margin: 28px auto 24px; padding: 16px 18px; background: #ffffff; border: 1px solid #e4dfd5; border-radius: 10px; font-size: 13px; color: #3d4a44; }
     footer a { color: #143326; text-decoration: none; font-weight: 600; }
     footer a:hover { text-decoration: underline; }
   </style>
@@ -74,13 +86,25 @@
       <span class="brand-rule"></span>
       <span class="brand-bottom">REGISTRY</span>
     </a>
-    <nav class="nav-links" aria-label="Primary Navigation">
-      <a href="/#directory">Directory</a>
-      <a href="/#leaderboard">Leaderboard</a>
-      <a href="/#farms">Stud Farms</a>
-      <a href="/#submit">Submit Listing</a>
-    </nav>
+    <button type="button" class="hamburger" aria-label="Open menu" onclick="toggleMenu(true)">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
   </header>
+  <div class="backdrop" id="backdrop" onclick="toggleMenu(false)"></div>
+  <nav class="drawer" id="drawer" aria-label="Portal Navigation">
+    <div class="drawer-header">
+      <span>PORTAL MENU</span>
+      <button type="button" class="close-btn" aria-label="Close menu" onclick="toggleMenu(false)">&times;</button>
+    </div>
+    <a href="/" class="nav-link">Home</a>
+    <a href="/#matcher" class="nav-link">Stallion Matcher</a>
+    <a href="/#directory" class="nav-link active">Stallion Directory</a>
+    <a href="/#leaderboard" class="nav-link">Leaderboard</a>
+    <a href="/#farms" class="nav-link">Stud Farms</a>
+    <a href="/#submit" class="nav-link">Submit &amp; About</a>
+  </nav>
   <main>
     <div class="breadcrumb">
       <a href="/">Home</a> / <a href="/#directory">Stallion Directory</a> / Nyquist
@@ -120,19 +144,29 @@
     </article>
   </main>
   <footer>
-    <div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-      <strong style="color: #143326; font-size: 14px;">StallionRegistry.com</strong>
-      <div style="display: flex; flex-wrap: wrap; gap: 14px;">
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+      <strong style="color: #143326;">StallionRegistry.com</strong>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px;">
         <a href="/">Home</a>
-        <a href="/#directory">Stallion Directory</a>
-        <a href="/#leaderboard">Sire Leaderboard</a>
-        <a href="/#farms">Stud Farms</a>
-        <a href="/#submit">Submit Listing</a>
+        <a href="/#matcher">Stallion Matcher</a>
+        <a href="/#directory">Directory</a>
+        <a href="/#leaderboard">Leaderboard</a>
+        <a href="/#farms">Farms</a>
+        <a href="/#submit">Submit &amp; About</a>
       </div>
     </div>
     <div style="font-size: 12px; color: #5c6670;">
       Confirm 2027 stud fees and availability directly with the standing farm. &copy; StallionRegistry.com
     </div>
   </footer>
+  <script>
+    function toggleMenu(open) {
+      document.getElementById("drawer").classList.toggle("open", open);
+      document.getElementById("backdrop").classList.toggle("open", open);
+    }
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") toggleMenu(false);
+    });
+  </script>
 </body>
 </html>
