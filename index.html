@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thoroughbred Stallion Registry | 2027 Stud Fees &amp; Sire Standings | StallionRegistry.com</title>
-  <meta name="description" content="StallionRegistry.com - Independent Thoroughbred stallion registry, 2027 stud fees, sire standings, stud farms, and Thoroughbred stallion matcher across the United States, Ireland, England, Canada, and the United Arab Emirates." />
+  <meta name="description" content="StallionRegistry.com - Independent Thoroughbred stallion registry, 2027 stud fees, sire standings, stud farms, and Thoroughbred Stallion Power across the United States, Ireland, England, Canada, and the United Arab Emirates." />
   <link rel="canonical" href="https://stallionregistry.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23143326'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='30' fill='%23ffffff'>SR</text></svg>" />
   <meta property="og:title" content="Thoroughbred Stallion Registry | 2027 Stud Fees &amp; Sire Standings | StallionRegistry.com" />
-  <meta property="og:description" content="Independent Thoroughbred stallion registry, 2027 stud fees, sire standings, stud farms, and Thoroughbred stallion matcher across the United States, Ireland, England, Canada, and the United Arab Emirates." />
+  <meta property="og:description" content="Independent Thoroughbred stallion registry, 2027 stud fees, sire standings, stud farms, and Thoroughbred Stallion Power across the United States, Ireland, England, Canada, and the United Arab Emirates." />
   <meta property="og:url" content="https://stallionregistry.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="StallionRegistry.com" />
@@ -26,7 +26,7 @@
     "@type": "WebSite",
     "name": "StallionRegistry.com",
     "url": "https://stallionregistry.com/",
-    "description": "Independent international Thoroughbred stallion registry, 2027 stud fees, sire standings, stud farm directory, and Thoroughbred stallion matcher across the United States, Ireland, England, Canada, and the United Arab Emirates."
+    "description": "Independent international Thoroughbred stallion registry, 2027 stud fees, sire standings, stud farm directory, and Thoroughbred Stallion Power across the United States, Ireland, England, Canada, and the United Arab Emirates."
   }
   </script>
   <script type="application/ld+json">
@@ -39,9 +39,22 @@
   }
   </script>
   <style>
-    :root { --red: #d60f26; --red-dark: #a80a1c; --green: #0b5d2a; --green-dark: #143326; --green-light: #e9f5ee; --gold-light: #fdf5e6; --gold: #8a5a00; --bg: #faf8f5; --surface: #ffffff; --text: #18221e; --muted: #4f5d56; --border: #e4dfd5; }
+    :root {
+      --red: #d60f26;
+      --red-dark: #a80a1c;
+      --green: #0b5d2a;
+      --green-dark: #143326;
+      --green-light: #e9f5ee;
+      --gold-light: #fdf5e6;
+      --gold: #8a5a00;
+      --bg: #fde7e5;
+      --surface: #ffffff;
+      --text: #18221e;
+      --muted: #4f5d56;
+      --border: #e4dfd5;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { max-width: 100%; overflow-x: hidden; }
+    html, body { max-width: 100%; overflow-x: hidden; background-color: var(--bg); }
     body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.5; }
     h2, h3, .section-title { font-family: 'Cormorant Garamond', Georgia, serif; letter-spacing: -0.01em; }
     header { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; }
@@ -183,7 +196,7 @@
       <button type="button" class="close-btn" aria-label="Close menu" onclick="toggleMenu(false)">&times;</button>
     </div>
     <button type="button" class="nav-btn active" data-page="home" onclick="navigate('home')">Home</button>
-    <button type="button" class="nav-btn" data-page="matcher" onclick="openMatcher()">Stallion Matcher</button>
+    <button type="button" class="nav-btn" data-page="matcher" onclick="openMatcher()">Stallion Power</button>
     <button type="button" class="nav-btn" data-page="directory" onclick="navigate('directory')">Stallion Directory</button>
     <button type="button" class="nav-btn" data-page="leaderboard" onclick="navigate('leaderboard')">Leaderboard</button>
     <button type="button" class="nav-btn" data-page="farms" onclick="navigate('farms')">Stud Farms</button>
@@ -219,7 +232,7 @@
           <button type="submit" class="btn btn-primary">Search</button>
         </form>
         <div class="chip-row">
-          <button type="button" class="chip-btn" onclick="openMatcher()">Stallion Matcher</button>
+          <button type="button" class="chip-btn" onclick="openMatcher()">Stallion Power</button>
           <button type="button" class="chip-btn" id="heroBrowseSiresBtn" onclick="navigate('directory')">Directory</button>
           <button type="button" class="chip-btn" onclick="navigate('leaderboard')">Leaderboard</button>
           <button type="button" class="chip-btn" id="heroBrowseFarmsBtn" onclick="navigate('farms')">Farms</button>
@@ -237,10 +250,10 @@
       <div id="leadingSwipeRow" class="swipe-row"></div>
       <div class="mare-box" id="mareMatcherSection">
         <div class="matcher-head">
-          <h2 class="section-title">Thoroughbred Stallion Matcher</h2>
+          <h2 class="section-title">Thoroughbred Stallion Power</h2>
           <span class="badge featured">Pedigree &amp; Line Filter</span>
         </div>
-        <p class="section-sub" style="margin-bottom: 12px;">Match a broodmare or dam sire line to standing stallions by tail-male branch, breeding profile, and country.</p>
+        <p class="section-sub" style="margin-bottom: 12px;">Evaluate Stallion Power by matching a broodmare or dam sire line to standing stallions across tail-male branch, breeding profile, and country.</p>
         <form class="mare-form" onsubmit="runMareMatcher(event)">
           <input id="mareNameInput" class="input" type="text" placeholder="Broodmare name (e.g., Sunset Queen)" aria-label="Broodmare name" required />
           <input id="mareNickInput" class="input" type="text" placeholder="Broodmare sire / sire line (e.g., Tapit, Galileo, Dubawi)" aria-label="Broodmare sire line" />
@@ -258,11 +271,11 @@
             <option value="Canada">Canada</option>
             <option value="United Arab Emirates">United Arab Emirates</option>
           </select>
-          <button type="submit" class="btn btn-primary">Match Stallions</button>
+          <button type="submit" class="btn btn-primary">Power Match Stallions</button>
         </form>
-        <div id="mareResultsSummary" class="mare-summary">Enter a broodmare name and optional broodmare sire to filter by sire-line outcross or line-breeding fit.</div>
+        <div id="mareResultsSummary" class="mare-summary">Enter a broodmare name and optional broodmare sire to check Stallion Power for outcross or line-breeding fit.</div>
         <div id="mareResultsGrid" class="grid"></div>
-        <p class="matcher-disclaimer">Note: Results classify stallions by major tail-male sire line and listed racing/breeding profile to help compare outcross vs. line-breeding options. This tool is a pedigree filter—not a 7-generation Tesio pedigree report or statistical nicking table. Confirm full pedigrees, crosses, and 2027 stud terms directly with the farm.</p>
+        <p class="matcher-disclaimer">Note: Stallion Power classifies stallions by major tail-male sire line and listed racing/breeding profile to help compare outcross vs. line-breeding options. This tool is a pedigree filter—not a 7-generation Tesio pedigree report or statistical nicking table. Confirm full pedigrees, crosses, and 2027 stud terms directly with the farm.</p>
       </div>
       <div class="block-head">
         <h2 class="section-title">Browse by Country</h2>
@@ -351,13 +364,11 @@
     <section id="page-submit" class="page">
       <h2 class="section-title">Stud Inquiries &amp; Owner Listings</h2>
       <p class="section-sub">Choose the path that matches you: free breeding inquiries for visitors, or farm and stallion placement options for owners.</p>
-
       <div class="mode-switcher" role="tablist" aria-label="Choose inquiry or owner listing path">
         <button type="button" class="mode-btn active" id="tab-inquiry" onclick="switchFormMode('inquiry')">1. Visitor Stud Inquiry (Free)</button>
         <button type="button" class="mode-btn" id="tab-farm_owner" onclick="switchFormMode('farm_owner')">2. Farm Owner — List / Feature Farm</button>
         <button type="button" class="mode-btn" id="tab-stallion_owner" onclick="switchFormMode('stallion_owner')">3. Farm Owner — Feature a Stallion</button>
       </div>
-
       <div class="card" style="margin-bottom: 18px;">
         <div class="card-top">
           <span class="card-title" id="modeCardTitle">Visitor Stud Inquiry</span>
@@ -365,11 +376,9 @@
         </div>
         <p class="meta" id="modeCardDesc" style="margin-bottom: 0;">Ask about 2027 stud fees, nomination availability, or mare suitability. Visitors are never charged or asked to buy a listing package.</p>
       </div>
-
       <form id="listingForm" class="form-box" onsubmit="handleSubmit(event)">
         <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
         <div id="selectedTierBanner" class="selected-tier-banner" style="display: none;"></div>
-
         <div id="ownerPackageRow" style="display: none;">
           <label>Owner Placement Option
             <select class="select" name="listingPackage" id="listingPackage" onchange="syncPackageUi()">
@@ -381,7 +390,6 @@
             </select>
           </label>
         </div>
-
         <label>
           <span id="nameFieldLabel">Stallion Name</span>
           <input class="input" type="text" name="stallionName" id="stallionName" required placeholder="Enter stallion name" />
@@ -410,7 +418,6 @@
         <p id="checkoutNote" class="checkout-note">Free inquiries are sent directly to our desk.</p>
         <div id="submitNotice" class="notice"></div>
       </form>
-
       <div id="ownerPackagesSection" class="grid" style="margin-top: 22px; display: none;">
         <div class="card">
           <div>
@@ -460,7 +467,7 @@
       <strong style="color: #143326;">StallionRegistry.com</strong>
       <div style="display: flex; flex-wrap: wrap; gap: 12px;">
         <a href="#home" onclick="navigate('home'); return false;" style="color: #143326; text-decoration: none; font-weight: 600;">Home</a>
-        <a href="#matcher" onclick="openMatcher(); return false;" style="color: #143326; text-decoration: none; font-weight: 600;">Stallion Matcher</a>
+        <a href="#matcher" onclick="openMatcher(); return false;" style="color: #143326; text-decoration: none; font-weight: 600;">Stallion Power</a>
         <a href="#directory" onclick="navigate('directory'); return false;" style="color: #143326; text-decoration: none; font-weight: 600;">Directory</a>
         <a href="#leaderboard" onclick="navigate('leaderboard'); return false;" style="color: #143326; text-decoration: none; font-weight: 600;">Leaderboard</a>
         <a href="#farms" onclick="navigate('farms'); return false;" style="color: #143326; text-decoration: none; font-weight: 600;">Farms</a>
@@ -961,7 +968,6 @@
       document.getElementById("tab-inquiry").classList.toggle("active", currentFormMode === "inquiry");
       document.getElementById("tab-farm_owner").classList.toggle("active", currentFormMode === "farm_owner");
       document.getElementById("tab-stallion_owner").classList.toggle("active", currentFormMode === "stallion_owner");
-
       const pkgRow = document.getElementById("ownerPackageRow");
       const pkgSelect = document.getElementById("listingPackage");
       const ownerSection = document.getElementById("ownerPackagesSection");
@@ -1024,10 +1030,7 @@
       const lineInput = document.getElementById("pedigreeLine");
       const notesLabel = document.getElementById("notesFieldLabel");
       const notesInput = document.getElementById("stallionNotes");
-
-      const key = currentFormMode === "inquiry"
-        ? "free_inquiry"
-        : (pkgSelect && PACKAGE_CONFIG[pkgSelect.value] ? pkgSelect.value : "free_update");
+      const key = currentFormMode === "inquiry" ? "free_inquiry" : (pkgSelect && PACKAGE_CONFIG[pkgSelect.value] ? pkgSelect.value : "free_update");
       const cfg = PACKAGE_CONFIG[key];
 
       if (btn && !btn.disabled) btn.textContent = cfg.buttonText;
@@ -1047,6 +1050,7 @@
           banner.style.display = "none";
         }
       }
+
       if (note) {
         if (currentFormMode === "inquiry") {
           note.textContent = "Free visitor inquiry — sent directly to our desk with no listing or payment solicitation.";
@@ -1082,11 +1086,7 @@
       const id = VALID_PAGES.includes(pageId) ? pageId : "home";
       applyPageView(id, opts);
       if (window.location.hash !== "#" + id) {
-        try {
-          history.pushState(null, "", "#" + id);
-        } catch (_) {
-          window.location.hash = id;
-        }
+        try { history.pushState(null, "", "#" + id); } catch (_) { window.location.hash = id; }
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1097,11 +1097,7 @@
         btn.classList.toggle("active", btn.dataset.page === "matcher");
       });
       if (window.location.hash !== "#matcher") {
-        try {
-          history.pushState(null, "", "#matcher");
-        } catch (_) {
-          window.location.hash = "matcher";
-        }
+        try { history.pushState(null, "", "#matcher"); } catch (_) { window.location.hash = "matcher"; }
       }
       const section = document.getElementById("mareMatcherSection");
       if (section) {
@@ -1147,9 +1143,7 @@
       document.getElementById("stallionName").value = s.name;
       document.getElementById("pedigreeLine").value = `${s.farm} · ${s.line}`;
       document.getElementById("stallionRegion").value = s.region;
-      document.getElementById("stallionNotes").value = mareContext
-        ? `Stud inquiry for ${mareContext} -> stallion ${s.name} at ${s.farm}`
-        : `2027 stud inquiry regarding ${s.name} at ${s.farm}`;
+      document.getElementById("stallionNotes").value = mareContext ? `Stallion Power inquiry for ${mareContext} -> stallion ${s.name} at ${s.farm}` : `2027 stud inquiry regarding ${s.name} at ${s.farm}`;
     }
 
     function openStallionModal(idx) {
@@ -1403,6 +1397,7 @@
       const summaryEl = document.getElementById("mareResultsSummary");
       const gridEl = document.getElementById("mareResultsGrid");
       if (!mareName || !summaryEl || !gridEl) return;
+
       const mareBranch = classifySireLine(mareNick);
       const nickLower = mareNick.toLowerCase();
       const matches = stallions
@@ -1414,7 +1409,7 @@
             s.line.toLowerCase().includes(`by ${nickLower}`)
           );
           const sameBranch = mareBranch.code !== "UNKNOWN" && mareBranch.code === sireBranch.code;
-          let crossType = "Directory Fit";
+          let crossType = "Stallion Power Fit";
           let badgeClass = "badge";
           let sortPriority = 1;
           if (mareBranch.code !== "UNKNOWN") {
@@ -1444,14 +1439,17 @@
           return (Number(b.s.earningsVal) || 0) - (Number(a.s.earningsVal) || 0) || (Number(b.s.feeUsd) || 0) - (Number(a.s.feeUsd) || 0) || a.s.name.localeCompare(b.s.name);
         })
         .slice(0, 6);
+
       if (!matches.length) {
-        summaryEl.textContent = `No active stallions matched those exact filters for "${mareName}". Try switching Country or Profile to All.`;
+        summaryEl.textContent = `No active stallions matched those exact Stallion Power filters for "${mareName}". Try switching Country or Profile to All.`;
         gridEl.innerHTML = "";
         return;
       }
+
       summaryEl.textContent = mareBranch.code !== "UNKNOWN"
-        ? `Shortlist for Broodmare "${mareName}" (Dam Sire Branch: ${mareBranch.label}) — prioritizing outcross tail-male lines:`
-        : `Shortlist for Broodmare "${mareName}" (enter a broodmare sire above to compare outcross vs. line-breeding branches):`;
+        ? `Stallion Power shortlist for Broodmare "${mareName}" (Dam Sire Branch: ${mareBranch.label}) — prioritizing outcross tail-male lines:`
+        : `Stallion Power shortlist for Broodmare "${mareName}" (enter a broodmare sire above to compare outcross vs. line-breeding branches):`;
+
       const safeMare = `${mareName}${mareNick ? ` (by ${mareNick})` : ""}`;
       gridEl.innerHTML = matches.map(({ s, idx, sireBranch, profile, crossType, badgeClass }) => `
         <article class="card interactive" tabindex="0" role="button" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))">
@@ -1489,11 +1487,8 @@
       const botCheck = form.querySelector('input[name="botcheck"]');
       if (botCheck && botCheck.checked) return;
 
-      const packageKey = currentFormMode === "inquiry"
-        ? "free_inquiry"
-        : (document.getElementById("listingPackage").value || "free_update");
+      const packageKey = currentFormMode === "inquiry" ? "free_inquiry" : (document.getElementById("listingPackage").value || "free_update");
       const pkgCfg = PACKAGE_CONFIG[packageKey] || PACKAGE_CONFIG.free_inquiry;
-
       const name = document.getElementById("stallionName").value.trim();
       const line = document.getElementById("pedigreeLine").value.trim();
       const region = document.getElementById("stallionRegion").value;
@@ -1503,6 +1498,7 @@
       const btn = document.getElementById("submitListingBtn");
 
       if (!name || !line || !contactEmail) return;
+
       notice.className = "notice";
       notice.textContent = "";
       btn.disabled = true;
