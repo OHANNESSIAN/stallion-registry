@@ -177,11 +177,15 @@
     .notice { padding: 12px 14px; border-radius: 8px; background: var(--green-light); color: var(--green); font-size: 14px; font-weight: 600; display: none; }
     .notice.show { display: block; }
     .notice.error { background: #fdf2f4; color: var(--red); }
-    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 250; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); z-index: 250; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-    .modal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; max-width: 500px; width: 100%; padding: 20px; }
+    .modal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; max-width: 500px; width: 100%; padding: 20px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22); }
     .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
     .modal-title { font-size: 1.55rem; font-weight: 700; color: var(--green-dark); line-height: 1.15; }
+    .thankyou-card { text-align: center; padding: 28px 24px; border-top: 4px solid var(--green); }
+    .thankyou-icon { width: 48px; height: 48px; border-radius: 999px; background: var(--green-light); color: var(--green); display: inline-flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; margin-bottom: 12px; }
+    .thankyou-body { font-size: 14px; color: var(--text); line-height: 1.6; margin: 10px 0 18px; }
+    .thankyou-sub { font-size: 12px; color: var(--muted); margin-bottom: 18px; }
   </style>
 </head>
 <body>
@@ -210,6 +214,8 @@
     <button type="button" class="nav-btn" data-page="farms" onclick="navigate('farms')">Stud Farms</button>
     <button type="button" class="nav-btn" data-page="submit" onclick="openRoleForm('inquiry')">Stud Inquiry &amp; Farm Owners</button>
   </nav>
+
+  <!-- Stallion / Farm Detail Modal -->
   <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="closeDetailModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-header">
@@ -230,6 +236,22 @@
       </div>
     </div>
   </div>
+
+  <!-- Thank You Confirmation Pop-Up Modal -->
+  <div class="modal-backdrop" id="thankYouModal" role="dialog" aria-modal="true" aria-labelledby="thankYouTitle" onclick="closeThankYouModal()">
+    <div class="modal-card thankyou-card" onclick="event.stopPropagation()">
+      <div class="thankyou-icon" aria-hidden="true">&#10003;</div>
+      <div id="thankYouBadge" class="badge" style="margin-bottom: 8px;">Inquiry Confirmed</div>
+      <h2 id="thankYouTitle" class="modal-title">Thank You for Your Inquiry</h2>
+      <p id="thankYouMessage" class="thankyou-body"></p>
+      <p id="thankYouSubtext" class="thankyou-sub"></p>
+      <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+        <button type="button" id="thankYouCloseBtn" class="btn btn-primary" onclick="closeThankYouModal()">Done</button>
+        <button type="button" class="btn btn-secondary" onclick="closeThankYouModal(); navigate('directory');">Browse Stallions</button>
+      </div>
+    </div>
+  </div>
+
   <main>
     <section id="page-home" class="page active">
       <div class="hero">
@@ -1118,6 +1140,32 @@
         lastFocusedElement.focus();
       }
     }
+    function openThankYouModal(mode, subjectName, email) {
+      lastFocusedElement = document.activeElement;
+      const isInquiry = mode === "inquiry";
+      document.getElementById("thankYouBadge").textContent = isInquiry
+        ? "Stud Inquiry Confirmed"
+        : "Owner Submission Confirmed";
+      document.getElementById("thankYouTitle").textContent = isInquiry
+        ? "Thank You for Your Inquiry"
+        : "Thank You for Your Submission";
+      document.getElementById("thankYouMessage").textContent = isInquiry
+        ? `We have received your 2027 stud inquiry regarding ${subjectName}. Our bloodstock desk is reviewing your message and will respond to you shortly.`
+        : `We have received your listing and roster details for ${subjectName}. Our registry team is reviewing your submission and will follow up with you shortly.`;
+      document.getElementById("thankYouSubtext").textContent = email
+        ? `Confirmation copy and correspondence will be directed to ${email}.`
+        : "You may continue browsing the 2027 Stallion Registry below.";
+      document.getElementById("thankYouModal").classList.add("open");
+      document.getElementById("thankYouCloseBtn").focus();
+    }
+    function closeThankYouModal() {
+      const modal = document.getElementById("thankYouModal");
+      if (!modal || !modal.classList.contains("open")) return;
+      modal.classList.remove("open");
+      if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+        lastFocusedElement.focus();
+      }
+    }
     function renderStatsAndRegions() {
       const regions = [
         { key: "United States", label: "United States (KY · FL · NY · CA)", stripe: "stripe-us" },
@@ -1437,17 +1485,10 @@
             window.location.href = checkoutUrl;
             return;
           }
-          if (pkgCfg.isPaid) {
-            notice.textContent = `Details received for "${name}" (${pkgCfg.label}). Add your Stripe Payment Link in STRIPE_LINKS.${packageKey} to redirect to checkout automatically.`;
-            notice.className = "notice show";
-          } else {
-            notice.textContent = currentFormMode === "inquiry"
-              ? `Thank you! Your stud inquiry for "${name}" has been sent.`
-              : `Thank you! Your owner update for "${name}" has been sent.`;
-            notice.className = "notice show";
-            form.reset();
-            switchFormMode(currentFormMode, "", true);
-          }
+          const submittedMode = currentFormMode;
+          form.reset();
+          switchFormMode(submittedMode, "", true);
+          openThankYouModal(submittedMode, name, contactEmail);
         } else {
           notice.textContent = "Could not send submission right now. Please try again in a moment.";
           notice.className = "notice show error";
@@ -1461,7 +1502,7 @@
       }
     }
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") { closeDetailModal(); toggleMenu(false); }
+      if (e.key === "Escape") { closeThankYouModal(); closeDetailModal(); toggleMenu(false); }
     });
     window.addEventListener("hashchange", () => {
       const hashPage = (window.location.hash || "").replace(/^#/, "");
