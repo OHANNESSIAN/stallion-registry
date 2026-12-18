@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="StallionRegistry.com" />
   <meta property="og:image" content="https://stallionregistry.com/og-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23143326'/><text x='16' y='22' text-anchor='middle' fill='%23e5c675' font-size='16' font-family='Georgia,serif'>S</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23143326'/><text x='16' y='21.5' text-anchor='middle' fill='%23d60f26' font-size='13.5' font-weight='900' letter-spacing='0.5' font-family='Plus Jakarta Sans,Arial,sans-serif'>SR</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -73,14 +73,13 @@
       background: #ffffff;
       color: var(--ink);
       border-bottom: 1px solid #e5e7eb;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
       max-width: 100vw;
     }
     .brand-link {
       text-decoration: none;
       display: inline-flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
       line-height: 1;
       cursor: pointer;
       white-space: nowrap;
@@ -89,18 +88,21 @@
       color: #d60f26;
       font-weight: 900;
       font-size: 19px;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
+      padding: 0 2px;
     }
     .brand-rule {
       width: 100%;
       border-top: 2px solid #d60f26;
-      margin: 2px 0;
+      margin: 3px 0 4px;
     }
     .brand-bottom {
       color: #0b5d2a;
       font-weight: 700;
-      font-size: 10px;
-      letter-spacing: 0.24em;
+      font-size: 9.5px;
+      letter-spacing: 0.28em;
+      text-align: center;
+      padding-left: 0.28em;
     }
 
     .nav { display: flex; flex-wrap: wrap; gap: 5px; }
@@ -126,18 +128,17 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 40px;
-      height: 40px;
-      border: 1px solid #e4dfd5;
+      width: 38px;
+      height: 38px;
+      border: none;
       border-radius: 8px;
-      background: #fff;
+      background: transparent;
       color: var(--ink);
-      font-size: 22px;
-      line-height: 1;
       cursor: pointer;
       flex-shrink: 0;
+      transition: color 0.15s ease, opacity 0.15s ease;
     }
-    .menu-btn:hover { background: var(--gold-soft); color: var(--navy); }
+    .menu-btn:hover { color: var(--navy); opacity: 0.72; }
 
     /* Drawer */
     .backdrop { display: none; position: fixed; inset: 0; background: rgba(17, 36, 27, 0.55); z-index: 40; }
@@ -426,7 +427,13 @@
       <button type="button" class="nav-btn" data-page="power" onclick="navigate('power')">Stallion Power</button>
       <button type="button" class="nav-btn" data-page="submit" onclick="navigate('submit')">Inquire / List</button>
     </nav>
-    <button type="button" class="menu-btn" onclick="toggleMenu(true)" aria-label="Open Menu">&#9776;</button>
+    <button type="button" class="menu-btn" onclick="toggleMenu(true)" aria-label="Open Menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <line x1="3" y1="6.5" x2="21" y2="6.5" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="17.5" x2="21" y2="17.5" />
+      </svg>
+    </button>
   </header>
 
   <div id="backdrop" class="backdrop" onclick="toggleMenu(false)"></div>
