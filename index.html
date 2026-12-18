@@ -5,22 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>StallionRegistry.com — 2027 Thoroughbred Stallion Directory &amp; Fee Tracker</title>
   <meta name="description" content="2027 Thoroughbred stallion directory, stud fee &amp; roster tracker, farm profiles, leaderboards, and breeding inquiries." />
+  <link rel="canonical" href="https://stallionregistry.com/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#143326" />
+  <meta property="og:title" content="StallionRegistry.com — 2027 Thoroughbred Stallion Directory" />
+  <meta property="og:description" content="2027 Thoroughbred stallion directory, stud fee &amp; roster tracker, farm profiles, leaderboards, and breeding inquiries." />
+  <meta property="og:url" content="https://stallionregistry.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="StallionRegistry.com" />
+  <meta property="og:image" content="https://stallionregistry.com/og-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23143326'/><text x='16' y='22' text-anchor='middle' fill='%23e5c675' font-size='16' font-family='Georgia,serif'>S</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"StallionRegistry.com","url":"https://stallionregistry.com/"},{"@type":"Organization","name":"StallionRegistry.com","url":"https://stallionregistry.com/","logo":"https://stallionregistry.com/og-logo.png"}]}
+  </script>
   <style>
     :root {
-      --bg: #f8ebe8;           /* Middleton Pink page background */
+      --bg: #faf8f5;
       --surface: #ffffff;
       --surface-2: #f4f7f5;
       --ink: #11241b;
       --muted: #4f6359;
-      --line: #e2e6e3;
-      --navy: #143625;         /* Deep British Racing Green */
+      --line: #e4dfd5;
+      --navy: #143326;
       --navy-2: #1f4c35;
-      --crimson: #c41230;      /* Stallion red buttons */
-      --crimson-2: #9b0d25;
-      --gold: #e5c675;         /* Hero eyebrow gold */
+      --crimson: #d60f26;
+      --crimson-2: #a80a1c;
+      --gold: #e5c675;
       --gold-bright: #f2d992;
       --gold-soft: #eef5f1;
-      --turf: #164e39;
+      --turf: #0b5d2a;
       --radius: 16px;
       --shadow: 0 8px 24px rgba(17, 36, 27, 0.08);
     }
@@ -30,16 +47,20 @@
       padding: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       overflow-x: hidden;
       max-width: 100%;
     }
-    button, input, select, textarea, .nav-btn, .btn, .badge, .stats-item, .drawer, .topbar, .footer {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
+    button, input, select, textarea { font-family: inherit; }
     a { color: inherit; }
 
-    /* White Topbar with Real /og-logo.png & Clean Hamburger */
+    h1, h2, h3, .section-head h2, .modal-head h3 {
+      font-family: 'Cormorant Garamond', Georgia, "Times New Roman", serif;
+      letter-spacing: -0.01em;
+    }
+    .section-head h2 { font-size: 1.7rem; }
+
+    /* Topbar & Live Text Logo */
     .topbar {
       position: sticky;
       top: 0;
@@ -55,18 +76,31 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
       max-width: 100vw;
     }
-    .brand {
-      display: flex;
-      align-items: center;
+    .brand-link {
+      text-decoration: none;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1;
       cursor: pointer;
-      min-width: 0;
       white-space: nowrap;
     }
-    .brand-logo {
-      height: 36px;
-      width: auto;
-      display: block;
-      object-fit: contain;
+    .brand-top {
+      color: #d60f26;
+      font-weight: 900;
+      font-size: 19px;
+      letter-spacing: 0.06em;
+    }
+    .brand-rule {
+      width: 100%;
+      border-top: 2px solid #d60f26;
+      margin: 2px 0;
+    }
+    .brand-bottom {
+      color: #0b5d2a;
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 0.24em;
     }
 
     .nav { display: flex; flex-wrap: wrap; gap: 5px; }
@@ -94,11 +128,11 @@
       justify-content: center;
       width: 40px;
       height: 40px;
-      border: none;
-      background: transparent;
+      border: 1px solid #e4dfd5;
+      border-radius: 8px;
+      background: #fff;
       color: var(--ink);
-      border-radius: 9px;
-      font-size: 24px;
+      font-size: 22px;
       line-height: 1;
       cursor: pointer;
       flex-shrink: 0;
@@ -146,7 +180,7 @@
     .page { display: none; }
     .page.active { display: block; }
 
-    /* Deep British Racing Green Hero */
+    /* Hero */
     .hero {
       position: relative;
       overflow: hidden;
@@ -167,8 +201,8 @@
       text-transform: uppercase;
       margin-bottom: 10px;
     }
-    .hero h1, .hero h2 { position: relative; z-index: 1; margin: 0 0 10px; font-size: clamp(25px, 3.8vw, 38px); line-height: 1.14; color: #ffffff; }
-    .hero p { position: relative; z-index: 1; margin: 0 0 16px; color: #e2ece6; max-width: 72ch; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .hero h1, .hero h2 { position: relative; z-index: 1; margin: 0 0 10px; font-size: clamp(28px, 4vw, 42px); line-height: 1.12; color: #ffffff; }
+    .hero p { position: relative; z-index: 1; margin: 0 0 16px; color: #e2ece6; max-width: 72ch; }
     .hero-search { position: relative; z-index: 1; display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .hero-search input, .controls input, .controls select, .form-grid input, .form-grid select, .form-grid textarea {
       border: 1px solid var(--line);
@@ -233,11 +267,7 @@
       padding: 13px 16px;
       box-shadow: 0 2px 8px rgba(17, 36, 27, 0.04);
     }
-    .stats-item {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink);
-    }
+    .stats-item { font-size: 13px; font-weight: 700; color: var(--ink); }
     .section-head {
       display: flex;
       align-items: baseline;
@@ -246,7 +276,7 @@
       margin: 24px 0 12px;
       flex-wrap: wrap;
     }
-    .section-head h2 { margin: 0; font-size: 22px; color: var(--ink); font-weight: 700; }
+    .section-head h2 { margin: 0; color: var(--ink); font-weight: 700; }
 
     /* Regions & Cards */
     .region-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 11px; }
@@ -286,7 +316,7 @@
     .swipe-card:hover { border-color: var(--navy); }
     .swipe-name { font-weight: 800; font-size: 16px; color: var(--ink); }
     .swipe-fee { color: var(--navy); font-weight: 700; font-size: 13px; margin-top: 3px; }
-    .swipe-meta, .meta { color: var(--muted); font-size: 13px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .swipe-meta, .meta { color: var(--muted); font-size: 13px; }
     .swipe-cta { color: var(--crimson); font-weight: 700; font-size: 12px; margin-top: 8px; display: inline-block; }
     .btn-inquire-inline { border: 1px solid #c7d9cf; background: var(--gold-soft); color: var(--navy); border-radius: 6px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
 
@@ -310,7 +340,7 @@
     .dir-title-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .dir-name { font-weight: 800; color: var(--ink); }
     .dir-fee { font-size: 13px; font-weight: 700; color: var(--navy); }
-    .dir-sub { font-size: 13px; color: var(--muted); margin-top: 4px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .dir-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
     .tracker-item-link { font-size: 12px; font-weight: 700; color: var(--navy); text-decoration: none; padding: 6px 10px; border: 1px solid #c7d9cf; border-radius: 8px; background: var(--gold-soft); }
 
     .badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #eef5f1; color: var(--navy); }
@@ -334,18 +364,17 @@
     .featured-card { border-top: 4px solid var(--navy); background: #f8fbf9; }
     .card-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
     .card-title { font-weight: 800; font-size: 16px; color: var(--ink); }
-    .roster-line, .fee-line { font-size: 13px; color: var(--muted); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .roster-line, .fee-line { font-size: 13px; color: var(--muted); }
 
     /* Table */
     .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: left; }
     th { background: #f4f7f5; color: var(--ink); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; }
     tbody tr { cursor: pointer; }
     tbody tr:hover { background: #f9fbfa; }
     .sire-cell-main { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .sire-link { font-weight: 800; color: var(--ink); }
-    .sire-hint { display: block; font-size: 11px; color: var(--muted); }
 
     /* Forms & Modals */
     .mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
@@ -365,7 +394,7 @@
     .modal.open { display: flex; }
     .modal-card { width: 100%; max-width: 560px; background: var(--surface); border-radius: var(--radius); border: 1px solid var(--line); padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.25); }
     .modal-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
-    .modal-head h3 { margin: 4px 0 0; color: var(--ink); font-size: 24px; }
+    .modal-head h3 { margin: 4px 0 0; color: var(--ink); font-size: 1.65rem; }
     .close-btn { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 6px 12px; font-weight: 700; color: var(--navy); cursor: pointer; }
 
     .footer { border-top: 1px solid #d9e0dc; background: var(--navy); color: #e2ece6; padding: 22px 18px; margin-top: 34px; }
@@ -382,9 +411,11 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand" onclick="navigate('home')">
-      <img src="/og-logo.png" alt="Stallion Registry" class="brand-logo" />
-    </div>
+    <a href="#home" class="brand-link" aria-label="Stallion Registry" onclick="navigate('home'); return false;">
+      <span class="brand-top">STALLION</span>
+      <span class="brand-rule"></span>
+      <span class="brand-bottom">REGISTRY</span>
+    </a>
 
     <nav class="nav" aria-label="Primary Navigation">
       <button type="button" class="nav-btn active" data-page="home" onclick="navigate('home')">Home</button>
@@ -448,7 +479,7 @@
 
       <div id="stallionPowerSection" class="hero" style="margin-top: 28px;">
         <h2 style="margin: 0 0 6px;">Stallion Power (Sire-Line &amp; Outcross Filter)</h2>
-        <p class="meta" style="margin: 0 0 14px; color:#e2ece6;">Enter a broodmare name and optional sire line to shortlist active 2027 stallions.</p>
+        <p class="meta" style="margin: 0 0 14px; color:#e2ece6;">Enter a broodmare name and optional sire line to shortlist active 2027 stallions. Confirm stud fees with the farm.</p>
         <form class="form-grid" onsubmit="runStallionPower(event)">
           <label>Broodmare Name
             <input id="mareNameInput" type="text" required placeholder="e.g., Bella Mare" />
@@ -648,7 +679,7 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <div><strong>StallionRegistry.com</strong> &middot; 2027 Thoroughbred Stallion &amp; Farm Directory</div>
+      <div><strong>StallionRegistry.com</strong> &middot; 2027 Thoroughbred Stallion &amp; Farm Directory &middot; Confirm stud fees with the farm.</div>
       <div class="footer-links">
         <a href="#directory" onclick="navigate('directory'); return false;">Directory</a>
         <a href="#tracker" onclick="navigate('tracker'); return false;">Tracker</a>
@@ -707,7 +738,7 @@
       sire("Munnings", "United States", "By Speightstown - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "$35,000 ('27)", "G1 Sire of Graded & Classic Runners", 14541107, "$14,541,107 (2026 Worldwide)", false, 35000),
       sire("Twirling Candy", "United States", "By Candy Ride (ARG) - Lane's End Farm, KY", "Lane's End Farm", "$75,000 ('27)", "G1 Malibu Winner & Classic Sire", 12187976, "$12,187,976 (2026 Worldwide)", false, 75000),
       sire("Dubawi", "England", "By Dubai Millennium - Dalham Hall Stud (Godolphin / Darley), GB", "Dalham Hall Stud (Godolphin / Darley)", "GBP 350,000 ('27)", "27 Stakes Winners in 2026 · Godolphin Flagship", 12150000, "$12,150,000+ (2026 Worldwide)", true, 445000),
-      sire("Sovereignty", "United States", "By Into Mischief - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "$150,000 ('27)", "New 2027 · BC Classic, KY Derby, Belmont & Travers Winner", 10500000, "$10,500,000+ Career Earnings", false, 150000, true),
+      sire("Sovereignty", "United States", "By Into Mischief - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "$150,000 ('27)", "New 2027 · Classic & Graded Winner", 10500000, "$10,500,000+ Career Earnings", false, 150000, true),
       sire("Magnitude", "United States", "By Not This Time - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "$70,000 ('27)", "New 2027 · Dubai World Cup (G1) & Stephen Foster (G1) Winner", 9600000, "$9,600,000+ Career Earnings", false, 70000, true),
       sire("Hit Show", "United States", "By Candy Ride (ARG) - Lane's End Farm, KY", "Lane's End Farm", "$10,000 ('27)", "New 2027 · G1 Winner & Graded Earner", 9566058, "$9,566,058 Career Earnings", false, 10000, true),
       sire("White Abarrio", "United States", "By Race Day - Gainesway Farm, KY", "Gainesway Farm", "$17,500 LFSN ('27)", "New 2027 · 4x G1 Winner (BC Classic, Pegasus, Whitney)", 8598170, "$8,598,170 Career Earnings", false, 17500, true),
@@ -765,9 +796,9 @@
       sire("Midnight Lute", "United States", "By Real Quiet - Taylor Made Farm / Stallions, KY", "Taylor Made Farm / Stallions", "Verify with farm", "2x Breeders' Cup Sprint Winner", 0, "Taylor Made Farm (KY)", false, 10000),
       sire("Improbable", "United States", "By City Zip - WinStar Farm, KY", "WinStar Farm", "Verify with farm", "3x G1 Winner & Champion Older Horse", 0, "WinStar Farm (KY)", false, 15000),
       sire("Jack Christopher", "United States", "By Munnings - WinStar Farm, KY", "WinStar Farm", "Verify with farm", "3x G1 Winner (H. Allen Jerkens)", 0, "WinStar Farm (KY)", false, 25000),
-      sire("Speightstown", "United States", "By Gone West - WinStar Farm, KY", "WinStar Farm", "Deceased (2023)", "Reference Sire · Sprint Champion & Sire of Sires", 0, "Reference / Deceased (2023)", false, 0),
-      sire("Uncle Mo", "United States", "By Indian Charlie - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "Deceased (2024)", "Reference Sire · Champion 2YO & Foundation Sire", 0, "Reference / Deceased (2024)", false, 0),
-      sire("Medaglia d'Oro", "United States", "By El Prado (IRE) - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "Deceased (2026)", "Reference Sire · Hall of Fame Classic Sire", 0, "Reference / Deceased (2026)", false, 0),
+      sire("Speightstown", "United States", "By Gone West - WinStar Farm, KY", "WinStar Farm", "Verify with farm", "Reference Sire · Sprint Champion & Sire of Sires", 0, "Verify status with WinStar Farm", false, 0),
+      sire("Uncle Mo", "United States", "By Indian Charlie - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "Verify with farm", "Reference Sire · Champion 2YO & Foundation Sire", 0, "Verify status with Ashford Stud", false, 0),
+      sire("Medaglia d'Oro", "United States", "By El Prado (IRE) - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "Verify with farm", "Reference Sire · Hall of Fame Classic Sire", 0, "Verify status with Darley", false, 0),
       sire("Code of Honor", "United States", "By Noble Mission (GB) - Lane's End Farm, KY", "Lane's End Farm", "Verify with farm", "4x G1 Winner (Travers, Jockey Club GC)", 0, "Lane's End Farm (KY)", false, 10000),
       sire("Annapolis", "United States", "By War Front - Claiborne Farm, KY", "Claiborne Farm", "Verify with farm", "G1 Coolmore Turf Mile Winner", 0, "Claiborne Farm (KY)", false, 12500),
       sire("War of Will", "United States", "By War Front - Claiborne Farm, KY", "Claiborne Farm", "Verify with farm", "Preakness Stakes & Maker's Mark Mile Winner", 0, "Claiborne Farm (KY)", false, 20000),
@@ -883,13 +914,13 @@
     });
 
     const FEE_ROSTER_UPDATES = [
-      { date: "2026-12-18", type: "New 2027", stallion: "Sovereignty", slug: "sovereignty.html", farm: "Jonabell Farm (Godolphin / Darley)", region: "United States", change: "Entering stud at $150,000 (2027)", sourceNote: "Public 2027 roster summary — verify contract terms with Darley." },
-      { date: "2026-12-18", type: "New 2027", stallion: "Magnitude", slug: "magnitude.html", farm: "Ashford Stud (Coolmore)", region: "United States", change: "Entering stud at $70,000 (2027)", sourceNote: "Public 2027 roster summary — verify with Coolmore America." },
-      { date: "2026-12-18", type: "New 2027", stallion: "Journalism", slug: "journalism.html", farm: "Ashford Stud (Coolmore)", region: "United States", change: "Entering stud at $60,000 (2027)", sourceNote: "Public 2027 roster summary — verify with Coolmore America." },
-      { date: "2026-12-18", type: "New 2027", stallion: "Saudi Crown", slug: "saudi-crown.html", farm: "Darby Dan Farm", region: "United States", change: "Listed at $12,500 LFSN (2027)", sourceNote: "Public 2027 roster summary — verify with Darby Dan." },
-      { date: "2026-12-18", type: "Fee Change", stallion: "Yaupon", slug: "yaupon.html", farm: "Spendthrift Farm", region: "United States", change: "Updated to $100,000 S&N (2027)", sourceNote: "Cross-check prior $60,000 figure against Spendthrift's 2027 sheet." },
-      { date: "2026-12-18", type: "Farm Move", stallion: "Audible", slug: "audible.html", farm: "Lake Hamilton Equine", region: "United States", change: "Relocated to AR · $3,000 (2027)", sourceNote: "Verify current Arkansas station details directly with farm." },
-      { date: "2026-12-18", type: "Deceased / Export", stallion: "Medaglia d'Oro", slug: "medaglia-doro.html", farm: "Jonabell Farm (Godolphin / Darley)", region: "United States", change: "Deceased (2026) · Reference sire", sourceNote: "Retained in registry for sire-line & pedigree reference." }
+      { date: "2026-12-18", type: "New 2027", stallion: "Sovereignty", slug: "sovereignty.html", farm: "Jonabell Farm (Godolphin / Darley)", region: "United States", change: "Entering stud at $150,000 (2027)", sourceNote: "Public 2027 roster summary — confirm stud fees with the farm." },
+      { date: "2026-12-18", type: "New 2027", stallion: "Magnitude", slug: "magnitude.html", farm: "Ashford Stud (Coolmore)", region: "United States", change: "Entering stud at $70,000 (2027)", sourceNote: "Public 2027 roster summary — confirm stud fees with the farm." },
+      { date: "2026-12-18", type: "New 2027", stallion: "Journalism", slug: "journalism.html", farm: "Ashford Stud (Coolmore)", region: "United States", change: "Entering stud at $60,000 (2027)", sourceNote: "Public 2027 roster summary — confirm stud fees with the farm." },
+      { date: "2026-12-18", type: "New 2027", stallion: "Saudi Crown", slug: "saudi-crown.html", farm: "Darby Dan Farm", region: "United States", change: "Listed at $12,500 LFSN (2027)", sourceNote: "Public 2027 roster summary — confirm stud fees with the farm." },
+      { date: "2026-12-18", type: "Fee Change", stallion: "Yaupon", slug: "yaupon.html", farm: "Spendthrift Farm", region: "United States", change: "Updated to $100,000 S&N (2027)", sourceNote: "Confirm stud fees with the farm." },
+      { date: "2026-12-18", type: "Farm Move", stallion: "Audible", slug: "audible.html", farm: "Lake Hamilton Equine", region: "United States", change: "Relocated to AR · $3,000 (2027)", sourceNote: "Confirm stud fees and station details with the farm." },
+      { date: "2026-12-18", type: "Deceased / Export", stallion: "Medaglia d'Oro", slug: "medaglia-doro.html", farm: "Jonabell Farm (Godolphin / Darley)", region: "United States", change: "Verify status · Reference sire", sourceNote: "Retained in registry for sire-line & pedigree reference." }
     ];
 
     const rawFarms = [
@@ -1127,7 +1158,7 @@
       document.getElementById("modalTitle").textContent = s.name;
       document.getElementById("modalSubtitle").textContent = `${s.line} (${branch.label})`;
       const feeEl = document.getElementById("modalFee");
-      feeEl.textContent = `2027 Fee / Terms: ${s.fee}`; feeEl.style.display = "block";
+      feeEl.textContent = `2027 Fee / Terms: ${s.fee} · Confirm stud fees with the farm.`; feeEl.style.display = "block";
       const rosterEl = document.getElementById("modalRoster");
       rosterEl.innerHTML = `<strong>Standing Farm:</strong> ${escapeHtml(s.farm)}`; rosterEl.style.display = "block";
       document.getElementById("modalDetail").textContent = `Highlight: ${s.bt} | Record / Earnings: ${s.earningsText}`;
@@ -1149,7 +1180,7 @@
       const rosterEl = document.getElementById("modalRoster");
       rosterEl.innerHTML = standing.length ? `<strong>2027 Standing Stallions (${standing.length}):</strong> ${escapeHtml(standing.join(", "))}` : `<strong>Standing Stallions:</strong> Inquiries welcome.`;
       rosterEl.style.display = "block";
-      document.getElementById("modalDetail").textContent = `Farm Profile: ${f.focus} | Country: ${f.region}`;
+      document.getElementById("modalDetail").textContent = `Farm Profile: ${f.focus} | Country: ${f.region} | Confirm stud fees with the farm.`;
       document.getElementById("modalInquireBtn").onclick = () => {
         closeDetailModal();
         const form = document.getElementById("listingForm");
