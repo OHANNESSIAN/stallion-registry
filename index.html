@@ -3,139 +3,389 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StallionRegistry.com — 2027 Thoroughbred Stallion Directory & Fee Tracker</title>
-  <meta name="description" content="2027 Thoroughbred stallion directory, stud fee & roster tracker, farm profiles, leaderboards, and breeding inquiries." />
+  <title>StallionRegistry.com — 2027 Thoroughbred Stallion Directory &amp; Fee Tracker</title>
+  <meta name="description" content="2027 Thoroughbred stallion directory, stud fee &amp; roster tracker, farm profiles, leaderboards, and breeding inquiries." />
   <style>
     :root {
-      --bg: #eef1f5;
+      --bg: #f8ebe8;           /* Middleton Pink page background */
       --surface: #ffffff;
-      --ink: #121722;
-      --muted: #596375;
-      --line: #d7dde7;
-      --navy: #121926;
-      --navy-2: #1d283b;
-      --red: #8e1928;
-      --red-dark: #6f111d;
-      --gold: #b88b35;
-      --gold-soft: #fbf4e4;
-      --soft: #f2f5f9;
-      --radius: 12px;
+      --surface-2: #f4f7f5;
+      --ink: #11241b;
+      --muted: #4f6359;
+      --line: #e2e6e3;
+      --navy: #143625;         /* Deep British Racing Green */
+      --navy-2: #1f4c35;
+      --crimson: #c41230;      /* Stallion red buttons */
+      --crimson-2: #9b0d25;
+      --gold: #e5c675;         /* Hero eyebrow gold */
+      --gold-bright: #f2d992;
+      --gold-soft: #eef5f1;
+      --turf: #164e39;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(17, 36, 27, 0.08);
     }
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: Georgia, "Times New Roman", serif; overflow-x: hidden; max-width: 100%; }
-    button, input, select, textarea, .nav-btn, .btn, .badge, .stats-item, .drawer, .topbar, .footer { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+    button, input, select, textarea, .nav-btn, .btn, .badge, .stats-item, .drawer, .topbar, .footer {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
     a { color: inherit; }
-    .topbar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; background: var(--navy); color: #f6f7fa; border-bottom: 2px solid var(--gold); max-width: 100vw; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.03em; cursor: pointer; min-width: 0; white-space: nowrap; color: #ffffff; }
-    .brand-mark { width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(145deg, var(--red), var(--red-dark)); border: 1px solid rgba(214, 173, 88, 0.75); color: #f7e4b2; display: grid; place-items: center; font-size: 12px; font-weight: 900; letter-spacing: 0.05em; flex-shrink: 0; box-shadow: inset 0 1px 0 rgba(255,255,255,0.2); }
-    .nav { display: flex; flex-wrap: wrap; gap: 6px; }
-    .nav-btn { border: 1px solid transparent; background: transparent; color: #dce3ef; padding: 7px 11px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
-    .nav-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
-    .nav-btn.active { background: rgba(184, 139, 53, 0.18); border-color: rgba(214, 173, 88, 0.65); color: #f7e3b0; }
-    .menu-btn { border: 1px solid rgba(214, 173, 88, 0.55); background: var(--navy-2); color: #f7e3b0; border-radius: 8px; padding: 7px 12px; font-weight: 700; cursor: pointer; flex-shrink: 0; white-space: nowrap; }
-    .backdrop { display: none; position: fixed; inset: 0; background: rgba(10, 14, 22, 0.55); z-index: 40; }
+
+    /* White Topbar with Real /og-logo.png & Clean Hamburger */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      background: #ffffff;
+      color: var(--ink);
+      border-bottom: 1px solid #e5e7eb;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      max-width: 100vw;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      min-width: 0;
+      white-space: nowrap;
+    }
+    .brand-logo {
+      height: 36px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .nav { display: flex; flex-wrap: wrap; gap: 5px; }
+    .nav-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover { background: var(--gold-soft); color: var(--navy); }
+    .nav-btn.active {
+      background: var(--gold-soft);
+      border-color: #c7d9cf;
+      color: var(--navy);
+    }
+
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      border-radius: 9px;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .menu-btn:hover { background: var(--gold-soft); color: var(--navy); }
+
+    /* Drawer */
+    .backdrop { display: none; position: fixed; inset: 0; background: rgba(17, 36, 27, 0.55); z-index: 40; }
     .backdrop.open { display: block; }
-    .drawer { display: none; position: fixed; top: 0; right: 0; width: 290px; max-width: 88vw; height: 100vh; background: var(--surface); border-left: 2px solid var(--gold); z-index: 50; padding: 18px; flex-direction: column; gap: 8px; }
+    .drawer {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 300px;
+      max-width: 88vw;
+      height: 100vh;
+      background: var(--surface);
+      border-left: 2px solid var(--navy);
+      z-index: 50;
+      padding: 18px;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: -12px 0 32px rgba(0, 0, 0, 0.18);
+    }
     .drawer.open { display: flex; }
-    .drawer-item { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; text-align: left; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; text-decoration: none; }
+    .drawer-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      cursor: pointer;
+    }
+    .drawer-item:hover { border-color: var(--navy); background: var(--gold-soft); }
     .drawer-sub { font-size: 11px; color: var(--muted); }
-    .wrap { width: 100%; max-width: 1160px; margin: 0 auto; padding: 22px 18px 56px; overflow-x: clip; }
+
+    /* Layout & Pages */
+    .wrap { width: 100%; max-width: 1160px; margin: 0 auto; padding: 20px 16px 56px; overflow-x: clip; }
     .page { display: none; }
     .page.active { display: block; }
-    .hero { background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%); color: #f7f8fb; border: 1px solid rgba(184, 139, 53, 0.45); border-radius: var(--radius); padding: 26px; margin-bottom: 18px; max-width: 100%; min-width: 0; box-shadow: 0 10px 26px rgba(18, 23, 34, 0.12); }
-    .hero h1, .hero h2 { margin: 0 0 8px; font-size: clamp(24px, 3.6vw, 36px); line-height: 1.15; color: #ffffff; }
-    .hero p { margin: 0 0 16px; color: #cfd7e6; max-width: 72ch; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    .hero .meta { color: #c7d0e0; }
-    .hero-search { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; max-width: 100%; min-width: 0; }
-    .hero-search input, .controls input, .controls select, .form-grid input, .form-grid select, .form-grid textarea { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 14px; background: #fff; color: var(--ink); max-width: 100%; min-width: 0; }
-    .hero-search input { flex: 1 1 260px; }
-    .hero-actions, .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn { border: 1px solid var(--line); border-radius: 8px; padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer; background: var(--surface); color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
-    .btn-primary { background: linear-gradient(180deg, #a31e2f, var(--red-dark)); border-color: #d4a64a; color: #fff; }
-    .btn-secondary { background: #f8f6f0; border-color: #d6c59d; color: var(--navy); }
-    .btn-sm { padding: 6px 10px; font-size: 12px; }
-    .stats-strip { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 18px; }
-    .stats-item { background: var(--surface); border: 1px solid #d7c7a2; border-radius: 999px; padding: 6px 13px; font-size: 12px; font-weight: 700; color: var(--navy); }
-    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 24px 0 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
-    .section-head h2 { margin: 0; font-size: 21px; color: var(--navy); }
-    .region-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
-    .region-tile { text-align: left; padding: 14px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); cursor: pointer; display: flex; flex-direction: column; gap: 4px; border-left: 4px solid var(--red); }
-    .stripe-ie { border-left-color: #1f7a4c; }
-    .stripe-gb { border-left-color: #24478f; }
+
+    /* Deep British Racing Green Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0d261a 0%, #163d2a 60%, #2a4a2d 100%);
+      color: #f8fafc;
+      border: none;
+      border-radius: var(--radius);
+      padding: 26px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero h1, .hero h2 { position: relative; z-index: 1; margin: 0 0 10px; font-size: clamp(25px, 3.8vw, 38px); line-height: 1.14; color: #ffffff; }
+    .hero p { position: relative; z-index: 1; margin: 0 0 16px; color: #e2ece6; max-width: 72ch; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .hero-search { position: relative; z-index: 1; display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .hero-search input, .controls input, .controls select, .form-grid input, .form-grid select, .form-grid textarea {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 14px;
+      background: #ffffff;
+      color: var(--ink);
+      max-width: 100%;
+      min-width: 0;
+    }
+    .hero-search input { flex: 1 1 220px; }
+    .hero-actions, .toolbar-actions { position: relative; z-index: 1; display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--surface);
+      color: var(--navy);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--crimson-2); }
+    .btn-secondary {
+      background: var(--surface);
+      border-color: #c7d9cf;
+      color: var(--navy);
+    }
+    .hero .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 8px 14px;
+    }
+    .hero .btn-secondary:hover { background: rgba(255, 255, 255, 0.22); }
+    .btn-sm { padding: 6px 11px; font-size: 12px; }
+
+    /* Stats & Headings */
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin: 14px 0 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      box-shadow: 0 2px 8px rgba(17, 36, 27, 0.04);
+    }
+    .stats-item {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 24px 0 12px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 { margin: 0; font-size: 22px; color: var(--ink); font-weight: 700; }
+
+    /* Regions & Cards */
+    .region-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 11px; }
+    .region-tile {
+      text-align: left;
+      padding: 15px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--crimson);
+      background: var(--surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 3px 10px rgba(17, 36, 27, 0.04);
+    }
+    .region-tile:hover { border-color: var(--navy); transform: translateY(-1px); }
+    .stripe-ie { border-left-color: var(--turf); }
+    .stripe-gb { border-left-color: #1f488f; }
     .stripe-ca { border-left-color: #c62828; }
-    .stripe-uae { border-left-color: var(--gold); }
-    .swipe-row { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; }
-    .swipe-card { min-width: 245px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--navy); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; cursor: pointer; }
-    .swipe-name { font-weight: 800; font-size: 15px; color: var(--navy); }
-    .swipe-fee { color: var(--red); font-weight: 700; font-size: 13px; margin-top: 3px; }
+    .stripe-uae { border-left-color: #c6973c; }
+
+    .swipe-row { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 10px; }
+    .swipe-card {
+      min-width: 245px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(17, 36, 27, 0.04);
+    }
+    .swipe-card:hover { border-color: var(--navy); }
+    .swipe-name { font-weight: 800; font-size: 16px; color: var(--ink); }
+    .swipe-fee { color: var(--navy); font-weight: 700; font-size: 13px; margin-top: 3px; }
     .swipe-meta, .meta { color: var(--muted); font-size: 13px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    .swipe-cta { color: var(--red); font-weight: 700; font-size: 12px; margin-top: 8px; display: inline-block; }
-    .btn-inquire-inline { border: 1px solid #d6c59d; background: var(--gold-soft); color: var(--navy); border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .swipe-cta { color: var(--crimson); font-weight: 700; font-size: 12px; margin-top: 8px; display: inline-block; }
+    .btn-inquire-inline { border: 1px solid #c7d9cf; background: var(--gold-soft); color: var(--navy); border-radius: 6px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+
     .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .dir-list { display: flex; flex-direction: column; gap: 8px; }
-    .dir-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 16px; cursor: pointer; max-width: 100%; min-width: 0; flex-wrap: wrap; }
-    .featured-row { border-left: 4px solid var(--gold); background: #fffdf8; }
+    .dir-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      cursor: pointer;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(17, 36, 27, 0.03);
+    }
+    .dir-row:hover { border-color: var(--navy); }
+    .featured-row { border-left: 5px solid var(--navy); background: #f8fbf9; }
     .dir-title-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .dir-name { font-weight: 800; color: var(--navy); }
-    .dir-fee { font-size: 13px; font-weight: 700; color: var(--red); }
+    .dir-name { font-weight: 800; color: var(--ink); }
+    .dir-fee { font-size: 13px; font-weight: 700; color: var(--navy); }
     .dir-sub { font-size: 13px; color: var(--muted); margin-top: 4px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    .tracker-item-link { font-size: 12px; font-weight: 700; color: var(--navy); text-decoration: none; padding: 6px 10px; border: 1px solid #d6c59d; border-radius: 8px; background: var(--gold-soft); }
-    .badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--navy); }
-    .badge.featured { background: var(--gold-soft); color: #7c5812; border: 1px solid #e2c88c; }
-    .badge.new27 { background: #fce8eb; color: var(--red); }
-    .badge.linebred { background: #e8eef9; color: #1d428a; }
+    .tracker-item-link { font-size: 12px; font-weight: 700; color: var(--navy); text-decoration: none; padding: 6px 10px; border: 1px solid #c7d9cf; border-radius: 8px; background: var(--gold-soft); }
+
+    .badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #eef5f1; color: var(--navy); }
+    .badge.featured { background: #fdf2e9; color: #9a5b13; border: 1px solid #e7c6a0; }
+    .badge.new27 { background: #fdebed; color: var(--crimson); }
+    .badge.linebred { background: #e6eefb; color: #1a3f85; }
+
     .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; max-width: 100%; min-width: 0; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 3px 10px rgba(17, 36, 27, 0.04);
+    }
     .card.interactive { cursor: pointer; }
-    .featured-card { border-top: 3px solid var(--gold); background: #fffdf8; }
+    .featured-card { border-top: 4px solid var(--navy); background: #f8fbf9; }
     .card-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
-    .card-title { font-weight: 800; font-size: 16px; color: var(--navy); }
+    .card-title { font-weight: 800; font-size: 16px; color: var(--ink); }
     .roster-line, .fee-line { font-size: 13px; color: var(--muted); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
     table { width: 100%; border-collapse: collapse; font-size: 13px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
     th, td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: left; }
-    th { background: var(--navy); color: #f6f7fa; }
+    th { background: #f4f7f5; color: var(--ink); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; }
     tbody tr { cursor: pointer; }
-    tbody tr:hover { background: var(--soft); }
+    tbody tr:hover { background: #f9fbfa; }
     .sire-cell-main { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .sire-link { font-weight: 800; color: var(--red); }
+    .sire-link { font-weight: 800; color: var(--ink); }
     .sire-hint { display: block; font-size: 11px; color: var(--muted); }
+
+    /* Forms & Modals */
     .mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .mode-tab { border: 1px solid var(--line); background: var(--surface); padding: 9px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; }
-    .mode-tab.active { background: var(--navy); color: #f7e3b0; border-color: var(--gold); }
+    .mode-tab { border: 1px solid var(--line); background: var(--surface); padding: 9px 14px; border-radius: 9px; font-weight: 700; cursor: pointer; }
+    .mode-tab.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
     .packages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 14px; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
     .form-grid .full { grid-column: 1 / -1; }
-    .form-grid label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: var(--gold); }
-    .hero .form-grid label { color: #f3dfb0; }
-    .tier-banner { display: none; margin-bottom: 12px; padding: 10px 12px; border-radius: 8px; background: var(--gold-soft); color: #7c5812; font-weight: 700; font-size: 13px; }
+    .form-grid label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: var(--navy); }
+    .hero .form-grid label { color: var(--gold-bright); }
+    .tier-banner { display: none; margin-bottom: 12px; padding: 10px 12px; border-radius: 8px; background: var(--gold-soft); color: var(--navy); font-weight: 700; font-size: 13px; }
     .notice { display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #e9f6ee; color: #195c34; font-weight: 600; font-size: 13px; }
     .notice.show { display: block; }
     .notice.show.error { background: #fdecec; color: #8c1d1d; }
-    .modal { display: none; position: fixed; inset: 0; background: rgba(10, 14, 22, 0.62); z-index: 60; align-items: center; justify-content: center; padding: 16px; }
+
+    .modal { display: none; position: fixed; inset: 0; background: rgba(17, 36, 27, 0.58); z-index: 60; align-items: center; justify-content: center; padding: 16px; }
     .modal.open { display: flex; }
-    .modal-card { width: 100%; max-width: 560px; background: var(--surface); border-radius: var(--radius); border: 2px solid var(--gold); padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+    .modal-card { width: 100%; max-width: 560px; background: var(--surface); border-radius: var(--radius); border: 1px solid var(--line); padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.25); }
     .modal-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
-    .modal-head h3 { margin: 4px 0 0; color: var(--navy); }
-    .close-btn { border: 1px solid var(--line); background: var(--soft); border-radius: 8px; padding: 6px 10px; font-weight: 700; cursor: pointer; }
-    .footer { border-top: 2px solid var(--gold); background: var(--navy); color: #cfd7e6; padding: 22px 18px; margin-top: 32px; }
+    .modal-head h3 { margin: 4px 0 0; color: var(--ink); font-size: 24px; }
+    .close-btn { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 6px 12px; font-weight: 700; color: var(--navy); cursor: pointer; }
+
+    .footer { border-top: 1px solid #d9e0dc; background: var(--navy); color: #e2ece6; padding: 22px 18px; margin-top: 34px; }
     .footer-inner { max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; font-size: 13px; }
     .footer-links { display: flex; flex-wrap: wrap; gap: 14px; }
+
     @media (max-width: 860px) {
       .nav { display: none; }
       .topbar { padding: 10px 14px; }
       .wrap { padding: 16px 14px 48px; }
-      .hero { padding: 18px; }
-      .hero-actions .btn { flex: 1 1 auto; justify-content: center; }
+      .hero { padding: 20px; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand" onclick="navigate('home')">
-      <span class="brand-mark">SR</span>
-      <span>StallionRegistry.com</span>
+      <img src="/og-logo.png" alt="Stallion Registry" class="brand-logo" />
     </div>
+
     <nav class="nav" aria-label="Primary Navigation">
       <button type="button" class="nav-btn active" data-page="home" onclick="navigate('home')">Home</button>
       <button type="button" class="nav-btn" data-page="directory" onclick="navigate('directory')">Directory</button>
@@ -145,7 +395,7 @@
       <button type="button" class="nav-btn" data-page="matcher" onclick="navigate('matcher')">Mare Matcher</button>
       <button type="button" class="nav-btn" data-page="submit" onclick="navigate('submit')">Inquire / List</button>
     </nav>
-    <button type="button" class="menu-btn" onclick="toggleMenu(true)" aria-label="Open Menu">Menu</button>
+    <button type="button" class="menu-btn" onclick="toggleMenu(true)" aria-label="Open Menu">&#9776;</button>
   </header>
 
   <div id="backdrop" class="backdrop" onclick="toggleMenu(false)"></div>
@@ -155,7 +405,7 @@
     <button type="button" class="drawer-item" onclick="navigate('directory')"><strong>Directory</strong><span class="drawer-sub">Searchable stallion roster</span></button>
     <button type="button" class="drawer-item" onclick="navigate('leaderboard')"><strong>Leaderboard</strong><span class="drawer-sub">Earnings &amp; stud fee rankings</span></button>
     <button type="button" class="drawer-item" onclick="navigate('farms')"><strong>Farms</strong><span class="drawer-sub">Stud farms &amp; standing sires</span></button>
-    <button type="button" class="drawer-item" onclick="navigate('tracker')" title="Stud-fee changes, new retirees, farm moves"><strong>Tracker - Fee &amp; Roster</strong><span class="drawer-sub">Stud-fee changes, new retirees, farm moves</span></button>
+    <button type="button" class="drawer-item" onclick="navigate('tracker')"><strong>Tracker — Fee &amp; Roster</strong><span class="drawer-sub">Stud-fee changes, new retirees, farm moves</span></button>
     <button type="button" class="drawer-item" onclick="navigate('matcher')"><strong>Mare Matcher</strong><span class="drawer-sub">Sire-line &amp; outcross shortlists</span></button>
     <button type="button" class="drawer-item" onclick="navigate('submit')"><strong>Inquire / List</strong><span class="drawer-sub">Free inquiries &amp; owner placements</span></button>
   </aside>
@@ -163,25 +413,25 @@
   <main class="wrap">
     <section id="page-home" class="page active">
       <div class="hero">
-        <h1>2027 Thoroughbred Stallion Registry</h1>
-        <p>Compare 2027 stud fees, sire lines, earnings leaderboards, farm rosters, and live roster movements across North America, Europe, and the UAE.</p>
+        <div class="hero-eyebrow">2027 Breeding Season &middot; Updated Dec 2026</div>
+        <h1>Stallions &amp; Stud Farms Across 5 Countries</h1>
         <form class="hero-search" onsubmit="runHeroSearch(event)">
-          <input id="heroSearchInput" type="search" placeholder="Search stallion, farm, country, or sire line..." />
-          <button type="submit" class="btn btn-primary">Search Registry</button>
+          <input id="heroSearchInput" type="search" placeholder="Search stallion, sire, or farm..." />
+          <button type="submit" class="btn btn-primary">Search</button>
         </form>
         <div class="hero-actions">
+          <button type="button" class="btn btn-secondary" onclick="openMatcher()">Stallion Matcher</button>
           <button id="heroBrowseSiresBtn" type="button" class="btn btn-secondary" onclick="navigate('directory')">Directory</button>
+          <button type="button" class="btn btn-secondary" onclick="navigate('leaderboard')">Leaderboard</button>
           <button id="heroBrowseFarmsBtn" type="button" class="btn btn-secondary" onclick="navigate('farms')">Farms</button>
-          <button type="button" class="btn btn-secondary" onclick="navigate('tracker')">Tracker - Fee &amp; Roster</button>
-          <button type="button" class="btn btn-secondary" onclick="openRoleForm('inquiry')">Free Stud Inquiry</button>
         </div>
       </div>
 
       <div id="statsStrip" class="stats-strip"></div>
 
       <div class="section-head">
-        <h2>Leading Sires (2026–2027)</h2>
-        <button type="button" class="btn btn-sm btn-secondary" onclick="navigate('leaderboard')">Full Leaderboard</button>
+        <h2>Leading Sires (2026 Earnings &amp; 2027 Fees)</h2>
+        <button type="button" class="btn btn-sm btn-secondary" onclick="navigate('directory')">Full Directory &rarr;</button>
       </div>
       <div id="leadingSwipeRow" class="swipe-row"></div>
 
@@ -196,9 +446,9 @@
       </div>
       <div id="regionGrid" class="region-grid"></div>
 
-      <div id="mareMatcherSection" class="hero" style="margin-top: 26px;">
+      <div id="mareMatcherSection" class="hero" style="margin-top: 28px;">
         <h2 style="margin: 0 0 6px;">Mare Matcher (Sire-Line &amp; Outcross Filter)</h2>
-        <p class="meta" style="margin: 0 0 14px;">Enter a broodmare name and optional sire line to shortlist active 2027 stallions.</p>
+        <p class="meta" style="margin: 0 0 14px; color:#e2ece6;">Enter a broodmare name and optional sire line to shortlist active 2027 stallions.</p>
         <form class="form-grid" onsubmit="runMareMatcher(event)">
           <label>Broodmare Name
             <input id="mareNameInput" type="text" required placeholder="e.g., Bella Mare" />
@@ -228,15 +478,13 @@
             <button type="submit" class="btn btn-primary">Generate Shortlist</button>
           </div>
         </form>
-        <p id="mareResultsSummary" class="meta" style="margin-top: 14px;"></p>
+        <p id="mareResultsSummary" class="meta" style="margin-top: 14px; color:#f2d992;"></p>
         <div id="mareResultsGrid" class="cards-grid" style="margin-top: 12px;"></div>
       </div>
     </section>
 
     <section id="page-directory" class="page">
-      <div class="section-head">
-        <h2>Stallion Directory</h2>
-      </div>
+      <div class="section-head"><h2>Stallion Directory</h2></div>
       <div class="controls">
         <input id="searchInput" type="search" placeholder="Filter by stallion, farm, or line..." oninput="resetAndRenderDirectory()" />
         <select id="regionFilter" onchange="resetAndRenderDirectory()">
@@ -263,8 +511,8 @@
       <div class="section-head">
         <h2>Sire Leaderboard</h2>
         <select id="leaderboardSort" onchange="renderLeaderboard()">
-          <option value="EARNINGS">Sort by Earnings</option>
-          <option value="FEE">Sort by 2027 Fee (USD Eq.)</option>
+          <option value="EARNINGS">Sort: 2026 Progeny Earnings</option>
+          <option value="FEE">Sort: 2027 Fee (USD Eq.)</option>
         </select>
       </div>
       <div class="table-wrap">
@@ -274,7 +522,7 @@
               <th>Rank</th>
               <th>Stallion</th>
               <th>Country</th>
-              <th>Farm</th>
+              <th>Standing Farm</th>
               <th>2027 Fee</th>
               <th>Earnings / Highlight</th>
             </tr>
@@ -285,9 +533,7 @@
     </section>
 
     <section id="page-farms" class="page">
-      <div class="section-head">
-        <h2>Stud Farms</h2>
-      </div>
+      <div class="section-head"><h2>Stud Farms</h2></div>
       <div class="controls">
         <input id="farmSearchInput" type="search" placeholder="Filter farms or standing stallions..." oninput="renderFarms()" />
         <select id="farmRegionFilter" onchange="renderFarms()">
@@ -303,9 +549,7 @@
     </section>
 
     <section id="page-tracker" class="page">
-      <div class="section-head">
-        <h2>Tracker - Fee &amp; Roster</h2>
-      </div>
+      <div class="section-head"><h2>Tracker — Fee &amp; Roster</h2></div>
       <div class="controls">
         <input id="trackerSearchInput" type="search" placeholder="Search tracker by stallion, farm, or note..." oninput="renderTracker()" />
         <select id="trackerTypeFilter" onchange="renderTracker()">
@@ -320,9 +564,7 @@
     </section>
 
     <section id="page-submit" class="page">
-      <div class="section-head">
-        <h2>Stud Inquiries &amp; Owner Placements</h2>
-      </div>
+      <div class="section-head"><h2>Stud Inquiries &amp; Owner Placements</h2></div>
       <div class="mode-tabs">
         <button id="tab-inquiry" type="button" class="mode-tab active" onclick="switchFormMode('inquiry')">Visitor Inquiry</button>
         <button id="tab-farm_owner" type="button" class="mode-tab" onclick="switchFormMode('farm_owner')">Farm Owner</button>
@@ -332,32 +574,16 @@
       <div class="card" style="margin-bottom: 14px;">
         <div class="card-top">
           <strong id="modeCardTitle">Visitor Stud Inquiry</strong>
-          <span id="modeCardBadge" class="badge">For Breeders &amp; Visitors · Free</span>
+          <span id="modeCardBadge" class="badge">For Breeders &amp; Visitors &middot; Free</span>
         </div>
         <p id="modeCardDesc" class="meta" style="margin: 6px 0 0;"></p>
       </div>
 
       <div id="ownerPackagesSection" class="packages-grid" style="display:none;">
-        <div class="card">
-          <strong>Standard Stallion ($298/yr)</strong>
-          <p class="meta">Annual registry listing.</p>
-          <button type="button" class="btn btn-sm btn-secondary" onclick="openRoleForm('stallion_owner', 'standard_stallion')">Select</button>
-        </div>
-        <div class="card featured-card">
-          <strong>Featured Stallion ($695/yr)</strong>
-          <p class="meta">Priority placement &amp; badges.</p>
-          <button type="button" class="btn btn-sm btn-primary" onclick="openRoleForm('stallion_owner', 'featured_stallion')">Select</button>
-        </div>
-        <div class="card">
-          <strong>Standard Farm ($595/yr)</strong>
-          <p class="meta">Farm profile &amp; roster.</p>
-          <button type="button" class="btn btn-sm btn-secondary" onclick="openRoleForm('farm_owner', 'standard_farm')">Select</button>
-        </div>
-        <div class="card featured-card">
-          <strong>Featured Farm ($1,495/yr)</strong>
-          <p class="meta">Featured farm hub &amp; inquiry routing.</p>
-          <button type="button" class="btn btn-sm btn-primary" onclick="openRoleForm('farm_owner', 'featured_farm')">Select</button>
-        </div>
+        <div class="card"><strong>Standard Stallion ($298/yr)</strong><p class="meta">Annual registry listing.</p><button type="button" class="btn btn-sm btn-secondary" onclick="openRoleForm('stallion_owner', 'standard_stallion')">Select</button></div>
+        <div class="card featured-card"><strong>Featured Stallion ($695/yr)</strong><p class="meta">Priority placement &amp; badges.</p><button type="button" class="btn btn-sm btn-primary" onclick="openRoleForm('stallion_owner', 'featured_stallion')">Select</button></div>
+        <div class="card"><strong>Standard Farm ($595/yr)</strong><p class="meta">Farm profile &amp; roster.</p><button type="button" class="btn btn-sm btn-secondary" onclick="openRoleForm('farm_owner', 'standard_farm')">Select</button></div>
+        <div class="card featured-card"><strong>Featured Farm ($1,495/yr)</strong><p class="meta">Featured farm hub &amp; inquiry routing.</p><button type="button" class="btn btn-sm btn-primary" onclick="openRoleForm('farm_owner', 'featured_farm')">Select</button></div>
       </div>
 
       <form id="listingForm" class="card" onsubmit="handleSubmit(event)">
@@ -372,12 +598,8 @@
               <option value="featured_farm">Featured Farm Placement ($1,495 / yr)</option>
             </select>
           </label>
-          <label><span id="nameFieldLabel">Stallion Name</span>
-            <input id="stallionName" type="text" required placeholder="Enter stallion name" />
-          </label>
-          <label><span id="lineFieldLabel">Standing Farm / Sire Line</span>
-            <input id="pedigreeLine" type="text" required placeholder="e.g., Spendthrift Farm, KY · By Harlan's Holiday" />
-          </label>
+          <label><span id="nameFieldLabel">Stallion Name</span><input id="stallionName" type="text" required placeholder="Enter stallion name" /></label>
+          <label><span id="lineFieldLabel">Standing Farm / Sire Line</span><input id="pedigreeLine" type="text" required placeholder="e.g., Spendthrift Farm, KY · By Harlan's Holiday" /></label>
           <label>Country / Region
             <select id="stallionRegion">
               <option value="United States">United States</option>
@@ -387,12 +609,8 @@
               <option value="United Arab Emirates">United Arab Emirates</option>
             </select>
           </label>
-          <label>Your Email
-            <input id="contactEmail" type="email" required placeholder="you@example.com" />
-          </label>
-          <label class="full"><span id="notesFieldLabel">Breeding / Stud Inquiry Details</span>
-            <textarea id="stallionNotes" rows="4" placeholder="Share your mare details, 2027 breeding plans, or questions..."></textarea>
-          </label>
+          <label>Your Email<input id="contactEmail" type="email" required placeholder="you@example.com" /></label>
+          <label class="full"><span id="notesFieldLabel">Breeding / Stud Inquiry Details</span><textarea id="stallionNotes" rows="4" placeholder="Share your mare details, 2027 breeding plans, or questions..."></textarea></label>
           <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
           <div class="full toolbar-actions">
             <button id="submitListingBtn" type="submit" class="btn btn-primary">Send Stud Inquiry</button>
@@ -407,29 +625,20 @@
   <div id="detailModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <div class="modal-head">
-        <div>
-          <span id="modalBadge" class="badge"></span>
-          <h3 id="modalTitle"></h3>
-          <div id="modalSubtitle" class="meta"></div>
-        </div>
+        <div><span id="modalBadge" class="badge"></span><h3 id="modalTitle"></h3><div id="modalSubtitle" class="meta"></div></div>
         <button id="modalCloseBtn" type="button" class="close-btn" onclick="closeDetailModal()">Close</button>
       </div>
-      <div id="modalFee" style="font-weight: 800; color: var(--red);"></div>
+      <div id="modalFee" style="font-weight: 800; color: var(--navy);"></div>
       <div id="modalRoster" class="meta"></div>
       <div id="modalDetail" class="meta"></div>
-      <div class="toolbar-actions">
-        <button id="modalInquireBtn" type="button" class="btn btn-primary">Inquire About Breeding</button>
-      </div>
+      <div class="toolbar-actions"><button id="modalInquireBtn" type="button" class="btn btn-primary">Inquire</button><button type="button" class="btn btn-secondary" onclick="closeDetailModal()">Close</button></div>
     </div>
   </div>
 
   <div id="thankYouModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="thankYouTitle">
     <div class="modal-card">
       <div class="modal-head">
-        <div>
-          <span id="thankYouBadge" class="badge featured"></span>
-          <h3 id="thankYouTitle"></h3>
-        </div>
+        <div><span id="thankYouBadge" class="badge featured"></span><h3 id="thankYouTitle"></h3></div>
         <button id="thankYouCloseBtn" type="button" class="close-btn" onclick="closeThankYouModal()">Close</button>
       </div>
       <p id="thankYouMessage" style="margin: 0;"></p>
@@ -439,10 +648,10 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <div><strong>StallionRegistry.com</strong> · 2027 Thoroughbred Stallion &amp; Farm Directory</div>
+      <div><strong>StallionRegistry.com</strong> &middot; 2027 Thoroughbred Stallion &amp; Farm Directory</div>
       <div class="footer-links">
         <a href="#directory" onclick="navigate('directory'); return false;">Directory</a>
-        <a href="#tracker" onclick="navigate('tracker'); return false;">Tracker - Fee &amp; Roster</a>
+        <a href="#tracker" onclick="navigate('tracker'); return false;">Tracker</a>
         <a href="#farms" onclick="navigate('farms'); return false;">Farms</a>
         <a href="/2027-stud-fee-report.html">2027 Fee Report</a>
         <a href="/sitemap.xml">Sitemap</a>
@@ -473,7 +682,10 @@
     let currentFormMode = "inquiry";
 
     function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
-    function sire(name, region, line, farm, fee = "", bt = "Active Sire", earningsVal = 0, earningsText = "", featured = false, feeUsd = 0, isNew2027 = false) { const normalizedFee = fee ? fee.replace(/\('27 Three Chimneys\)/g, "(2027)").replace(/\('27\)/g, "(2027)") : "Verify with farm"; return { name, region, line, farm, fee: normalizedFee, bt, earningsVal, earningsText: earningsText || (fee ? `${normalizedFee} · ${bt}` : `${bt} · ${farm}`), featured, feeUsd, isNew2027 }; }
+    function sire(name, region, line, farm, fee = "", bt = "Active Sire", earningsVal = 0, earningsText = "", featured = false, feeUsd = 0, isNew2027 = false) {
+      const normalizedFee = fee ? fee.replace(/\('27 Three Chimneys\)/g, "(2027)").replace(/\('27\)/g, "(2027)") : "Verify with farm";
+      return { name, region, line, farm, fee: normalizedFee, bt, earningsVal, earningsText: earningsText || (fee ? `${normalizedFee} · ${bt}` : `${bt} · ${farm}`), featured, feeUsd, isNew2027 };
+    }
     function makeFarm(name, location, region, focus, standingSires, featured = false) { return { name, location, region, focus, standingSires, featured }; }
 
     const rawStallions = [
@@ -788,25 +1000,18 @@
       const cardBadge = document.getElementById("modeCardBadge");
       const cardDesc = document.getElementById("modeCardDesc");
       if (currentFormMode === "inquiry") {
-        pkgRow.style.display = "none";
-        ownerSection.style.display = "none";
-        pkgSelect.value = "free_inquiry";
-        cardTitle.textContent = "Visitor Stud Inquiry";
-        cardBadge.textContent = "For Breeders & Visitors · Free";
+        pkgRow.style.display = "none"; ownerSection.style.display = "none"; pkgSelect.value = "free_inquiry";
+        cardTitle.textContent = "Visitor Stud Inquiry"; cardBadge.textContent = "For Breeders & Visitors · Free";
         cardDesc.textContent = "Ask about 2027 stud fees, nomination availability, or mare suitability. Visitors are never charged or asked to buy a listing package.";
       } else if (currentFormMode === "farm_owner") {
-        pkgRow.style.display = "block";
-        ownerSection.style.display = "grid";
+        pkgRow.style.display = "block"; ownerSection.style.display = "grid";
         pkgSelect.value = packageOverride || (["standard_farm", "featured_farm", "free_update"].includes(pkgSelect.value) ? pkgSelect.value : "featured_farm");
-        cardTitle.textContent = "Farm Owner — List or Feature a Farm";
-        cardBadge.textContent = "For Stud Farm Owners";
+        cardTitle.textContent = "Farm Owner — List or Feature a Farm"; cardBadge.textContent = "For Stud Farm Owners";
         cardDesc.textContent = "For stud farm owners listing their farm or upgrading to a Featured Farm placement on StallionRegistry.com.";
       } else {
-        pkgRow.style.display = "block";
-        ownerSection.style.display = "grid";
+        pkgRow.style.display = "block"; ownerSection.style.display = "grid";
         pkgSelect.value = packageOverride || (["standard_stallion", "featured_stallion", "free_update"].includes(pkgSelect.value) ? pkgSelect.value : "featured_stallion");
-        cardTitle.textContent = "Farm Owner — Feature a Stallion";
-        cardBadge.textContent = "For Stallion & Farm Owners";
+        cardTitle.textContent = "Farm Owner — Feature a Stallion"; cardBadge.textContent = "For Stallion & Farm Owners";
         cardDesc.textContent = "For farm/stallion owners who stand a stallion and want to list or pay for a Featured Stallion placement.";
       }
       if (!preserveNotice) {
@@ -920,11 +1125,9 @@
       document.getElementById("modalTitle").textContent = s.name;
       document.getElementById("modalSubtitle").textContent = `${s.line} (${branch.label})`;
       const feeEl = document.getElementById("modalFee");
-      feeEl.textContent = `2027 Fee / Terms: ${s.fee}`;
-      feeEl.style.display = "block";
+      feeEl.textContent = `2027 Fee / Terms: ${s.fee}`; feeEl.style.display = "block";
       const rosterEl = document.getElementById("modalRoster");
-      rosterEl.innerHTML = `<strong>Standing Farm:</strong> ${escapeHtml(s.farm)}`;
-      rosterEl.style.display = "block";
+      rosterEl.innerHTML = `<strong>Standing Farm:</strong> ${escapeHtml(s.farm)}`; rosterEl.style.display = "block";
       document.getElementById("modalDetail").textContent = `Highlight: ${s.bt} | Record / Earnings: ${s.earningsText}`;
       document.getElementById("modalInquireBtn").onclick = () => inquireAboutStallion(idx);
       document.getElementById("detailModal").classList.add("open");
@@ -940,8 +1143,7 @@
       document.getElementById("modalTitle").textContent = f.name;
       document.getElementById("modalSubtitle").textContent = f.location;
       const feeEl = document.getElementById("modalFee");
-      feeEl.textContent = "";
-      feeEl.style.display = "none";
+      feeEl.textContent = ""; feeEl.style.display = "none";
       const rosterEl = document.getElementById("modalRoster");
       rosterEl.innerHTML = standing.length ? `<strong>2027 Standing Stallions (${standing.length}):</strong> ${escapeHtml(standing.join(", "))}` : `<strong>Standing Stallions:</strong> Inquiries welcome.`;
       rosterEl.style.display = "block";
@@ -1019,7 +1221,7 @@
       const filtered = getSortedFilteredStallions();
       const visible = filtered.slice(0, directoryLimit);
       if (!visible.length) { listEl.innerHTML = `<div class="card"><p class="meta">No matching stallions found.</p></div>`; moreWrap.innerHTML = ""; return; }
-      listEl.innerHTML = visible.map(({ s, idx }) => `<div class="dir-row ${s.featured ? 'featured-row' : ''}" tabindex="0" role="button" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))"><div class="dir-left"><div class="dir-title-line"><span class="dir-name">${escapeHtml(s.name)}</span><span class="dir-fee">${escapeHtml(s.fee)}</span>${s.featured ? '<span class="badge featured">Featured</span>' : ''}${s.isNew2027 ? '<span class="badge new27">New 2027</span>' : ''}</div><div class="dir-sub">${escapeHtml(s.farm)} · ${escapeHtml(s.region)} · <span style="color: var(--red); font-weight: 700;">Tap for profile &amp; inquiry</span></div></div><div class="dir-right"><button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); inquireAboutStallion(${idx})">Inquire &rsaquo;</button></div></div>`).join("");
+      listEl.innerHTML = visible.map(({ s, idx }) => `<div class="dir-row ${s.featured ? 'featured-row' : ''}" tabindex="0" role="button" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))"><div class="dir-left"><div class="dir-title-line"><span class="dir-name">${escapeHtml(s.name)}</span><span class="dir-fee">${escapeHtml(s.fee)}</span>${s.featured ? '<span class="badge featured">Featured</span>' : ''}${s.isNew2027 ? '<span class="badge new27">New 2027</span>' : ''}</div><div class="dir-sub">${escapeHtml(s.farm)} · ${escapeHtml(s.region)} · <span style="color: var(--crimson); font-weight: 700;">Tap for profile &amp; inquiry</span></div></div><div class="dir-right"><button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); inquireAboutStallion(${idx})">Inquire &rsaquo;</button></div></div>`).join("");
       const remaining = filtered.length - visible.length;
       moreWrap.innerHTML = remaining > 0 ? `<button type="button" class="btn btn-secondary" onclick="showMoreDirectory()">Show more (${remaining} remaining)</button>` : "";
     }
@@ -1034,7 +1236,7 @@
       tbody.innerHTML = sorted.map(({ s, idx }) => {
         const isRanked = sortMode === "FEE" ? (Number(s.feeUsd) || 0) > 0 : (Number(s.earningsVal) || 0) > 0;
         if (isRanked) rankCounter += 1;
-        return `<tr tabindex="0" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))"><td><strong>${isRanked ? `#${rankCounter}` : "-"}</strong></td><td><div class="sire-cell-main"><span class="sire-link">${escapeHtml(s.name)} &rsaquo;</span><button type="button" class="btn-inquire-inline" onclick="event.stopPropagation(); inquireAboutStallion(${idx})">Inquire</button></div><span class="sire-hint">Tap to view &amp; inquire${s.isNew2027 ? ' · New 2027' : ''}</span></td><td>${escapeHtml(s.region)}</td><td>${escapeHtml(s.farm)}</td><td><strong>${escapeHtml(s.fee)}</strong></td><td>${escapeHtml(s.earningsText)}</td></tr>`;
+        return `<tr tabindex="0" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))"><td><strong>${isRanked ? `#${rankCounter}` : "-"}</strong></td><td><div class="sire-cell-main"><span class="sire-link">${escapeHtml(s.name)}</span>${s.isNew2027 ? '<span class="badge new27">New 2027</span>' : ''}</div></td><td>${escapeHtml(s.region)}</td><td>${escapeHtml(s.farm)}</td><td><strong>${escapeHtml(s.fee)}</strong></td><td>${escapeHtml(s.earningsText)}</td></tr>`;
       }).join("");
     }
 
@@ -1063,20 +1265,14 @@
         const profile = getStallionProfile(s);
         const sameDirectSire = nickLower && (s.name.toLowerCase() === nickLower || s.line.toLowerCase().includes(`by ${nickLower}`));
         const sameBranch = mareBranch.code !== "UNKNOWN" && mareBranch.code === sireBranch.code;
-        let crossType = "Stallion Power Fit";
-        let badgeClass = "badge";
-        let sortPriority = 1;
+        let crossType = "Stallion Power Fit", badgeClass = "badge", sortPriority = 1;
         if (mareBranch.code !== "UNKNOWN") {
           if (sameBranch) { crossType = "Same Sire Line"; badgeClass = "badge linebred"; sortPriority = 0; }
           else { crossType = "Outcross Line"; badgeClass = "badge"; sortPriority = 2; }
         }
         return { s, idx, sireBranch, profile, crossType, badgeClass, sortPriority, sameDirectSire };
       }).filter(({ s, profile, sameDirectSire }) => !s.fee.toLowerCase().includes("deceased") && !sameDirectSire && (mareRegion === "ALL" || s.region === mareRegion) && (mareGoal === "ALL" || profile === mareGoal)).sort((a, b) => (b.sortPriority - a.sortPriority) || ((b.s.featured ? 1 : 0) - (a.s.featured ? 1 : 0)) || ((Number(b.s.earningsVal) || 0) - (Number(a.s.earningsVal) || 0)) || ((Number(b.s.feeUsd) || 0) - (Number(a.s.feeUsd) || 0)) || a.s.name.localeCompare(b.s.name)).slice(0, 6);
-      if (!matches.length) {
-        summaryEl.textContent = `No active stallions matched those exact Stallion Power filters for "${mareName}". Try switching Country or Profile to All.`;
-        gridEl.innerHTML = "";
-        return;
-      }
+      if (!matches.length) { summaryEl.textContent = `No active stallions matched those exact Stallion Power filters for "${mareName}". Try switching Country or Profile to All.`; gridEl.innerHTML = ""; return; }
       summaryEl.textContent = mareBranch.code !== "UNKNOWN" ? `Stallion Power shortlist for Broodmare "${mareName}" (Dam Sire Branch: ${mareBranch.label}) — prioritizing outcross tail-male lines:` : `Stallion Power shortlist for Broodmare "${mareName}" (enter a broodmare sire above to compare outcross vs. line-breeding branches):`;
       const safeMare = `${mareName}${mareNick ? ` (by ${mareNick})` : ""}`;
       gridEl.innerHTML = matches.map(({ s, idx, sireBranch, profile, crossType, badgeClass }) => `<article class="card interactive" tabindex="0" role="button" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))"><div><div class="card-top"><span class="card-title">${escapeHtml(s.name)}</span><span class="${badgeClass}">${escapeHtml(crossType)}</span></div><p class="meta" style="margin-top: 4px;">${escapeHtml(s.farm)} · ${escapeHtml(s.region)}</p><p class="meta" style="margin-top: 4px; font-size: 12px;"><strong>Line:</strong> ${escapeHtml(sireBranch.label)} · <strong>Profile:</strong> ${escapeHtml(profile)}</p><p class="fee-line" style="margin-top: 6px;">${escapeHtml(s.fee)}</p></div><button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); inquireAboutStallion(${idx}, ${JSON.stringify(safeMare)})">Inquire &rsaquo;</button></article>`).join("");
@@ -1104,9 +1300,7 @@
       const notice = document.getElementById("submitNotice");
       const btn = document.getElementById("submitListingBtn");
       if (!name || !line || !contactEmail) return;
-      notice.className = "notice";
-      notice.textContent = "";
-      btn.disabled = true;
+      notice.className = "notice"; notice.textContent = ""; btn.disabled = true;
       btn.textContent = pkgCfg.isPaid ? "Saving & Opening Checkout..." : "Sending...";
       try {
         const res = await fetch("https://api.web3forms.com/submit", {
@@ -1117,45 +1311,20 @@
         const data = await res.json();
         if (res.ok && data.success) {
           const checkoutUrl = pkgCfg.isPaid ? buildStripeCheckoutUrl(STRIPE_LINKS[packageKey], contactEmail) : "";
-          if (checkoutUrl) {
-            notice.textContent = `Details received for "${name}". Redirecting to Stripe Checkout...`;
-            notice.className = "notice show";
-            window.location.href = checkoutUrl;
-            return;
-          }
-          const submittedMode = currentFormMode;
-          form.reset();
-          switchFormMode(submittedMode, "", true);
-          openThankYouModal(submittedMode, name, contactEmail);
-        } else {
-          notice.textContent = "Could not send submission right now. Please try again in a moment.";
-          notice.className = "notice show error";
-        }
-      } catch (_) {
-        notice.textContent = "Network error while sending submission. Please check your connection and try again.";
-        notice.className = "notice show error";
-      } finally {
-        btn.disabled = false;
-        syncPackageUi();
-      }
+          if (checkoutUrl) { notice.textContent = `Details received for "${name}". Redirecting to Stripe Checkout...`; notice.className = "notice show"; window.location.href = checkoutUrl; return; }
+          const submittedMode = currentFormMode; form.reset(); switchFormMode(submittedMode, "", true); openThankYouModal(submittedMode, name, contactEmail);
+        } else { notice.textContent = "Could not send submission right now. Please try again in a moment."; notice.className = "notice show error"; }
+      } catch (_) { notice.textContent = "Network error while sending submission. Please check your connection and try again."; notice.className = "notice show error"; }
+      finally { btn.disabled = false; syncPackageUi(); }
     }
 
     document.addEventListener("keydown", e => { if (e.key === "Escape") { closeThankYouModal(); closeDetailModal(); toggleMenu(false); } });
     window.addEventListener("hashchange", () => { const hashPage = (window.location.hash || "").replace(/^#/, ""); applyPageView(hashPage || "home", { resetForm: hashPage === "submit" }); });
     try {
-      renderStatsAndRegions();
-      renderLeadingSwipeRow();
-      renderTrackerPreview();
-      renderTracker();
-      renderDirectory();
-      renderLeaderboard();
-      renderFarms();
-      switchFormMode("inquiry");
+      renderStatsAndRegions(); renderLeadingSwipeRow(); renderTrackerPreview(); renderTracker(); renderDirectory(); renderLeaderboard(); renderFarms(); switchFormMode("inquiry");
       const initialHash = (window.location.hash || "").replace(/^#/, "");
       if (initialHash) applyPageView(initialHash, { resetForm: initialHash === "submit" });
-    } catch (err) {
-      console.error("Init error:", err);
-    }
+    } catch (err) { console.error("Init error:", err); }
   </script>
 </body>
 </html>
