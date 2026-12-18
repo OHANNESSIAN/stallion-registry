@@ -392,7 +392,7 @@
       <button type="button" class="nav-btn" data-page="leaderboard" onclick="navigate('leaderboard')">Leaderboard</button>
       <button type="button" class="nav-btn" data-page="farms" onclick="navigate('farms')">Farms</button>
       <button type="button" class="nav-btn" data-page="tracker" onclick="navigate('tracker')" title="Stud-fee changes, new retirees, farm moves">Tracker</button>
-      <button type="button" class="nav-btn" data-page="matcher" onclick="navigate('matcher')">Mare Matcher</button>
+      <button type="button" class="nav-btn" data-page="power" onclick="navigate('power')">Stallion Power</button>
       <button type="button" class="nav-btn" data-page="submit" onclick="navigate('submit')">Inquire / List</button>
     </nav>
     <button type="button" class="menu-btn" onclick="toggleMenu(true)" aria-label="Open Menu">&#9776;</button>
@@ -406,7 +406,7 @@
     <button type="button" class="drawer-item" onclick="navigate('leaderboard')"><strong>Leaderboard</strong><span class="drawer-sub">Earnings &amp; stud fee rankings</span></button>
     <button type="button" class="drawer-item" onclick="navigate('farms')"><strong>Farms</strong><span class="drawer-sub">Stud farms &amp; standing sires</span></button>
     <button type="button" class="drawer-item" onclick="navigate('tracker')"><strong>Tracker — Fee &amp; Roster</strong><span class="drawer-sub">Stud-fee changes, new retirees, farm moves</span></button>
-    <button type="button" class="drawer-item" onclick="navigate('matcher')"><strong>Mare Matcher</strong><span class="drawer-sub">Sire-line &amp; outcross shortlists</span></button>
+    <button type="button" class="drawer-item" onclick="navigate('power')"><strong>Stallion Power</strong><span class="drawer-sub">Sire-line &amp; outcross shortlists</span></button>
     <button type="button" class="drawer-item" onclick="navigate('submit')"><strong>Inquire / List</strong><span class="drawer-sub">Free inquiries &amp; owner placements</span></button>
   </aside>
 
@@ -420,7 +420,7 @@
           <button type="submit" class="btn btn-primary">Search</button>
         </form>
         <div class="hero-actions">
-          <button type="button" class="btn btn-secondary" onclick="openMatcher()">Stallion Matcher</button>
+          <button type="button" class="btn btn-secondary" onclick="openStallionPower()">Stallion Power</button>
           <button id="heroBrowseSiresBtn" type="button" class="btn btn-secondary" onclick="navigate('directory')">Directory</button>
           <button type="button" class="btn btn-secondary" onclick="navigate('leaderboard')">Leaderboard</button>
           <button id="heroBrowseFarmsBtn" type="button" class="btn btn-secondary" onclick="navigate('farms')">Farms</button>
@@ -446,10 +446,10 @@
       </div>
       <div id="regionGrid" class="region-grid"></div>
 
-      <div id="mareMatcherSection" class="hero" style="margin-top: 28px;">
-        <h2 style="margin: 0 0 6px;">Mare Matcher (Sire-Line &amp; Outcross Filter)</h2>
+      <div id="stallionPowerSection" class="hero" style="margin-top: 28px;">
+        <h2 style="margin: 0 0 6px;">Stallion Power (Sire-Line &amp; Outcross Filter)</h2>
         <p class="meta" style="margin: 0 0 14px; color:#e2ece6;">Enter a broodmare name and optional sire line to shortlist active 2027 stallions.</p>
-        <form class="form-grid" onsubmit="runMareMatcher(event)">
+        <form class="form-grid" onsubmit="runStallionPower(event)">
           <label>Broodmare Name
             <input id="mareNameInput" type="text" required placeholder="e.g., Bella Mare" />
           </label>
@@ -478,8 +478,8 @@
             <button type="submit" class="btn btn-primary">Generate Shortlist</button>
           </div>
         </form>
-        <p id="mareResultsSummary" class="meta" style="margin-top: 14px; color:#f2d992;"></p>
-        <div id="mareResultsGrid" class="cards-grid" style="margin-top: 12px;"></div>
+        <p id="powerResultsSummary" class="meta" style="margin-top: 14px; color:#f2d992;"></p>
+        <div id="powerResultsGrid" class="cards-grid" style="margin-top: 12px;"></div>
       </div>
     </section>
 
@@ -652,6 +652,7 @@
       <div class="footer-links">
         <a href="#directory" onclick="navigate('directory'); return false;">Directory</a>
         <a href="#tracker" onclick="navigate('tracker'); return false;">Tracker</a>
+        <a href="#power" onclick="navigate('power'); return false;">Stallion Power</a>
         <a href="#farms" onclick="navigate('farms'); return false;">Farms</a>
         <a href="/2027-stud-fee-report.html">2027 Fee Report</a>
         <a href="/sitemap.xml">Sitemap</a>
@@ -675,7 +676,7 @@
       standard_farm: { label: "Standard Farm Placement ($595 / yr)", buttonText: "Continue to Stripe Checkout ($595)", isPaid: true, nameLabel: "Stud Farm Name", namePlaceholder: "Enter stud farm name", lineLabel: "City / State or Region", linePlaceholder: "e.g., Lexington, KY or Newmarket, Suffolk", notesLabel: "Standing Stallions & Farm Notes", notesPlaceholder: "List standing stallions or farm listing notes..." },
       featured_farm: { label: "Featured Farm Placement ($1,495 / yr)", buttonText: "Continue to Stripe Checkout ($1,495)", isPaid: true, nameLabel: "Stud Farm Name", namePlaceholder: "Enter stud farm name", lineLabel: "City / State or Region", linePlaceholder: "e.g., Lexington, KY or Newmarket, Suffolk", notesLabel: "Standing Stallions & Featured Farm Notes", notesPlaceholder: "List standing stallions or featured farm placement notes..." }
     };
-    const VALID_PAGES = ["home", "directory", "leaderboard", "farms", "tracker", "matcher", "submit"];
+    const VALID_PAGES = ["home", "directory", "leaderboard", "farms", "tracker", "power", "submit"];
     const PAGE_SIZE = 12;
     let directoryLimit = PAGE_SIZE;
     let lastFocusedElement = null;
@@ -1056,7 +1057,7 @@
     }
 
     function applyPageView(pageId, opts = {}) {
-      if (pageId === "matcher") { openMatcher(); return; }
+      if (pageId === "matcher" || pageId === "power") { openStallionPower(); return; }
       const id = VALID_PAGES.includes(pageId) ? pageId : "home";
       if (id === "submit" && opts.resetForm) {
         const form = document.getElementById("listingForm");
@@ -1073,19 +1074,20 @@
     function navigate(pageId, opts = {}) {
       const id = VALID_PAGES.includes(pageId) ? pageId : "home";
       applyPageView(id, opts);
-      if (window.location.hash !== "#" + id) {
-        try { history.pushState(null, "", "#" + id); } catch (_) { window.location.hash = id; }
+      const targetHash = id === "power" ? "#power" : "#" + id;
+      if (window.location.hash !== targetHash) {
+        try { history.pushState(null, "", targetHash); } catch (_) { window.location.hash = targetHash.slice(1); }
       }
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (id !== "power") window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function openMatcher() {
+    function openStallionPower() {
       applyPageView("home");
-      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.page === "matcher"));
-      if (window.location.hash !== "#matcher") {
-        try { history.pushState(null, "", "#matcher"); } catch (_) { window.location.hash = "matcher"; }
+      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.page === "power"));
+      if (window.location.hash !== "#power") {
+        try { history.pushState(null, "", "#power"); } catch (_) { window.location.hash = "power"; }
       }
-      const section = document.getElementById("mareMatcherSection");
+      const section = document.getElementById("stallionPowerSection");
       if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
@@ -1249,14 +1251,14 @@
       grid.innerHTML = filtered.map(({ f, idx, standing }) => `<article class="card interactive ${f.featured ? 'featured-card' : ''}" tabindex="0" role="button" onclick="openFarmModal(${idx})" onkeydown="handleCardKey(event, () => openFarmModal(${idx}))"><div><div class="card-top"><span class="card-title">${escapeHtml(f.name)}</span>${f.featured ? '<span class="badge featured">Featured</span>' : `<span class="badge">${escapeHtml(f.region)}</span>`}</div><p class="meta" style="margin-top: 4px;">${escapeHtml(f.location)}</p></div><div class="roster-line"><strong>Standing Stallions (${standing.length}):</strong> ${escapeHtml(standing.join(", "))}</div><div class="swipe-cta">View roster &amp; inquire &rsaquo;</div></article>`).join("") || `<div class="card"><p class="meta">No matching stud farms found.</p></div>`;
     }
 
-    function runMareMatcher(e) {
+    function runStallionPower(e) {
       e.preventDefault();
       const mareName = (document.getElementById("mareNameInput").value || "").trim();
       const mareNick = (document.getElementById("mareNickInput").value || "").trim();
       const mareGoal = document.getElementById("mareGoalFilter").value;
       const mareRegion = document.getElementById("mareRegionFilter").value;
-      const summaryEl = document.getElementById("mareResultsSummary");
-      const gridEl = document.getElementById("mareResultsGrid");
+      const summaryEl = document.getElementById("powerResultsSummary");
+      const gridEl = document.getElementById("powerResultsGrid");
       if (!mareName || !summaryEl || !gridEl) return;
       const mareBranch = classifySireLine(mareNick);
       const nickLower = mareNick.toLowerCase();
