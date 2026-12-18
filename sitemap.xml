@@ -88,7 +88,7 @@
     <lastmod>2026-12-18</lastmod>
   </url>
 
-  <!-- Repo HTML Stallion Profiles (deduplicated) -->
+  <!-- Repo HTML Stallion Profiles (deduplicated + tracker sync) -->
   <url>
     <loc>https://stallionregistry.com/stallions/ace-impact.html</loc>
     <lastmod>2026-12-18</lastmod>
@@ -107,6 +107,10 @@
   </url>
   <url>
     <loc>https://stallionregistry.com/stallions/ard-doon.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/audible.html</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
