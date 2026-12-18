@@ -30,13 +30,17 @@
     <lastmod>2026-12-18</lastmod>
   </url>
 
-  <!-- Repo Folder-Only Sires (no .html file visible in screenshots) -->
+  <!-- Repo Folder-Only Sires (verify index.html or redirect returns 200) -->
   <url>
     <loc>https://stallionregistry.com/stallions/american-pharoah/</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://stallionregistry.com/stallions/candy-ride/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/city-of-light/</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
@@ -60,6 +64,10 @@
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
+    <loc>https://stallionregistry.com/stallions/into-mischief/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
     <loc>https://stallionregistry.com/stallions/kantharos/</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
@@ -76,7 +84,15 @@
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
+    <loc>https://stallionregistry.com/stallions/not-this-time/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
     <loc>https://stallionregistry.com/stallions/nyquist/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/practical-joke/</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
@@ -85,6 +101,10 @@
   </url>
   <url>
     <loc>https://stallionregistry.com/stallions/tapit/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/twirling-candy/</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
 
@@ -147,6 +167,10 @@
   </url>
   <url>
     <loc>https://stallionregistry.com/stallions/chaldean.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/charlotte-stocker.html</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
