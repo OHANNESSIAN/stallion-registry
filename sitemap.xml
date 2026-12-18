@@ -1,43 +1,96 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Core & Regional Hubs -->
   <url>
-    <loc>https://stallionregistry.com/stallions/cyber-knife.html</loc>
+    <loc>https://stallionregistry.com/</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
-    <loc>https://stallionregistry.com/stallions/taiba.html</loc>
+    <loc>https://stallionregistry.com/2027-stud-fee-report.html</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
-    <loc>https://stallionregistry.com/stallions/ghaiyyath.html</loc>
+    <loc>https://stallionregistry.com/states/kentucky.html</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
-    <loc>https://stallionregistry.com/stallions/hukum.html</loc>
+    <loc>https://stallionregistry.com/country/ireland.html</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
-    <loc>https://stallionregistry.com/stallions/almanzor.html</loc>
+    <loc>https://stallionregistry.com/country/england.html</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
-    <loc>https://stallionregistry.com/stallions/kameko.html</loc>
+    <loc>https://stallionregistry.com/country/france.html</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
-    <loc>https://stallionregistry.com/stallions/gleneagles.html</loc>
+    <loc>https://stallionregistry.com/country/japan.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+
+  <!-- Repo Folder-Only Sires (no .html file visible in screenshots) -->
+  <url>
+    <loc>https://stallionregistry.com/stallions/american-pharoah/</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
-    <loc>https://stallionregistry.com/stallions/calyx.html</loc>
+    <loc>https://stallionregistry.com/stallions/candy-ride/</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
-    <loc>https://stallionregistry.com/stallions/churchill.html</loc>
+    <loc>https://stallionregistry.com/stallions/constitution/</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
-    <loc>https://stallionregistry.com/stallions/ten-sovereigns.html</loc>
+    <loc>https://stallionregistry.com/stallions/curlin/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/essential-quality/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/flightline/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/gun-runner/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/kantharos/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/liams-map/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/mckinzie/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/medaglia-doro/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/nyquist/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/quality-road/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/tapit/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+
+  <!-- Repo HTML Stallion Profiles (deduplicated) -->
+  <url>
+    <loc>https://stallionregistry.com/stallions/ace-impact.html</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
@@ -45,11 +98,67 @@
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
+    <loc>https://stallionregistry.com/stallions/almanzor.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/annapolis.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
     <loc>https://stallionregistry.com/stallions/ard-doon.html</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
-    <loc>https://stallionregistry.com/stallions/kodiac.html</loc>
+    <loc>https://stallionregistry.com/stallions/baaeed.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/baeza.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/bated-breath.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/blue-point.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/bolt-doro.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/bucchero.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/calyx.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/camelot.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/chaldean.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/churchill.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/city-of-light.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/codys-wish.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/cyber-knife.html</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
@@ -57,15 +166,19 @@
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
-    <loc>https://stallionregistry.com/stallions/le-havre.html</loc>
+    <loc>https://stallionregistry.com/stallions/daryz.html</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
-    <loc>https://stallionregistry.com/stallions/kizuna.html</loc>
+    <loc>https://stallionregistry.com/stallions/diego-velazquez.html</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
-    <loc>https://stallionregistry.com/stallions/epiphaneia.html</loc>
+    <loc>https://stallionregistry.com/stallions/dornoch.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/dubawi.html</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
@@ -73,11 +186,51 @@
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
+    <loc>https://stallionregistry.com/stallions/epiphaneia.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/equinox.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/fierceness.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/frankel.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
     <loc>https://stallionregistry.com/stallions/fusaichi-pegasus.html</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
-    <loc>https://stallionregistry.com/stallions/twirling-candy.html</loc>
+    <loc>https://stallionregistry.com/stallions/ghaiyyath.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/ghostzapper.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/gleneagles.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/goldencents.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/good-magic.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/hard-spun.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/havana-grey.html</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
@@ -85,7 +238,87 @@
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
-    <loc>https://stallionregistry.com/stallions/city-of-light.html</loc>
+    <loc>https://stallionregistry.com/stallions/hukum.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/imagination.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/into-mischief.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/journalism.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/justify.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/kameko.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/kind-of-blue.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/kingman.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/kizuna.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/knightsbridge.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/kodiac.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/le-havre.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/life-is-good.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/locked.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/lope-de-vega.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/macleans-music.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/magnitude.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/maxfield.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/mehmas.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/mendelssohn.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/mindframe.html</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
@@ -97,15 +330,147 @@
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
-    <loc>https://stallionregistry.com/stallions/goldencents.html</loc>
+    <loc>https://stallionregistry.com/stallions/munnings.html</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
-    <loc>https://stallionregistry.com/stallions/mendelssohn.html</loc>
+    <loc>https://stallionregistry.com/stallions/new-bay.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/night-of-thunder.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/no-nay-never.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/not-this-time.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/nysos.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/omaha-beach.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/palace-pier.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/pappacap.html</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://stallionregistry.com/stallions/paynter.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/pinatubo.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/practical-joke.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/saudi-crown.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/sea-the-stars.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/seize-the-grey.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/showcasing.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/sierra-leone.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/siyouni.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/sovereignty.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/st-marks-basilica.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/starman.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/street-sense.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/taiba.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/ten-sovereigns.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/teofilo.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/tiz-the-law.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/too-darn-hot.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/twirling-candy.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/uncle-mo.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/vekoma.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/violence.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/white-abarrio.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/wise-approach.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/wootton-bassett.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/yaupon.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://stallionregistry.com/stallions/zarak.html</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
 </urlset>
