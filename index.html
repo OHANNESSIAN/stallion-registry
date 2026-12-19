@@ -147,13 +147,11 @@
     }
     .menu-btn:hover { color: var(--navy); opacity: 0.72; }
 
-    /* Hermès-inspired editorial menu drawer */
     .backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(17, 36, 27, 0.34);
-      backdrop-filter: blur(2px);
+      background: rgba(13, 38, 26, 0.62);
       z-index: 40;
     }
     .backdrop.open { display: block; }
@@ -162,146 +160,46 @@
       position: fixed;
       top: 0;
       right: 0;
-      width: 100vw;
-      max-width: 440px;
+      width: 300px;
+      max-width: 88vw;
       height: 100vh;
-      background: var(--bg);
-      color: var(--ink);
+      background: linear-gradient(135deg, #0d261a 0%, #163d2a 60%, #2a4a2d 100%);
+      color: #f8fafc;
+      border-left: 1px solid rgba(229, 198, 117, 0.35);
       z-index: 50;
-      padding: 28px 24px 36px;
+      padding: 18px;
       flex-direction: column;
+      gap: 8px;
       overflow-y: auto;
-      box-shadow: -16px 0 40px rgba(17, 36, 27, 0.12);
-    }
-    @media (min-width: 640px) {
-      .drawer { border-left: 1px solid var(--line); }
+      box-shadow: -12px 0 32px rgba(0, 0, 0, 0.32);
     }
     .drawer.open { display: flex; }
-    .drawer-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 24px;
+    .drawer .close-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
     }
-    .drawer-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-    .drawer-close {
-      border: none;
-      background: transparent;
-      color: var(--ink);
-      font-size: 26px;
-      line-height: 1;
-      width: 36px;
-      height: 36px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 0;
-      opacity: 0.85;
-    }
-    .drawer-close:hover { opacity: 1; color: var(--crimson); }
-    .drawer-nav {
+    .drawer .close-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .drawer-item {
       display: flex;
       flex-direction: column;
+      align-items: flex-start;
       gap: 2px;
-    }
-    .drawer-group {
-      display: flex;
-      flex-direction: column;
-    }
-    .drawer-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       width: 100%;
-      border: none;
-      background: transparent;
-      color: var(--ink);
-      padding: 18px 2px;
       text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
       cursor: pointer;
-      transition: opacity 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .drawer-row:hover { opacity: 0.68; }
-    .drawer-label {
-      font-size: 13.5px;
-      font-weight: 500;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--ink);
+    .drawer-item:hover {
+      border-color: var(--gold);
+      background: rgba(255, 255, 255, 0.16);
     }
-    .drawer-plus {
-      font-size: 20px;
-      font-weight: 300;
-      line-height: 1;
-      color: var(--ink);
-      padding-left: 16px;
-      transition: transform 0.2s ease;
-    }
-    .drawer-group.open .drawer-plus { transform: rotate(45deg); }
-    .drawer-panel {
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-      padding: 0 2px 18px;
-    }
-    .drawer-group.open .drawer-panel { display: flex; }
-    .drawer-panel-desc {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
-      margin: 0 0 8px;
-    }
-    .drawer-panel-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-    }
-    .drawer-link {
-      border: none;
-      background: transparent;
-      padding: 4px 0;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--navy);
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .drawer-link:hover { color: var(--crimson); }
-    .drawer-spacer {
-      height: 24px;
-    }
-    .drawer-utility {
-      margin-top: auto;
-      padding-top: 28px;
-      border-top: 1px solid rgba(17, 36, 27, 0.1);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .drawer-utility-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      border: none;
-      background: transparent;
-      padding: 2px 0;
-      font-size: 13.5px;
-      color: var(--ink);
-      text-decoration: none;
-      text-align: left;
-      cursor: pointer;
-    }
-    .drawer-utility-item:hover { color: var(--navy); opacity: 0.75; }
+    .drawer-sub { font-size: 11px; color: var(--gold-bright); }
 
     .wrap {
       width: 100%;
@@ -493,6 +391,7 @@
       font-size: 12px;
       margin-top: 8px;
       display: inline-block;
+      text-decoration: none;
     }
     .btn-inquire-inline {
       border: 1px solid #c7d9cf;
@@ -503,7 +402,9 @@
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
+      text-decoration: none;
     }
+    .dir-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .dir-list { display: flex; flex-direction: column; gap: 8px; }
     .dir-row {
@@ -736,134 +637,14 @@
 
   <div id="backdrop" class="backdrop" onclick="toggleMenu(false)"></div>
   <aside id="drawer" class="drawer" aria-label="Mobile Navigation">
-    <div class="drawer-top">
-      <span class="drawer-title">MENU</span>
-      <button type="button" class="drawer-close" onclick="toggleMenu(false)" aria-label="Close Menu">&times;</button>
-    </div>
-
-    <nav class="drawer-nav">
-      <div class="drawer-group">
-        <button type="button" class="drawer-row" onclick="toggleDrawerGroup(this, 'home')">
-          <span class="drawer-label">HOME</span>
-          <span class="drawer-plus" aria-hidden="true">+</span>
-        </button>
-        <div class="drawer-panel">
-          <p class="drawer-panel-desc">2027 season overview, leading sires, and regional hubs.</p>
-          <div class="drawer-panel-links">
-            <button type="button" class="drawer-link" onclick="navigate('home')">Open Home</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="drawer-group">
-        <button type="button" class="drawer-row" onclick="toggleDrawerGroup(this, 'directory')">
-          <span class="drawer-label">DIRECTORY</span>
-          <span class="drawer-plus" aria-hidden="true">+</span>
-        </button>
-        <div class="drawer-panel">
-          <p class="drawer-panel-desc">Searchable roster across 7 countries with 2027 fee tiers.</p>
-          <div class="drawer-panel-links">
-            <button type="button" class="drawer-link" onclick="navigate('directory')">All Sires</button>
-            <button type="button" class="drawer-link" onclick="browseRegion('United States')">United States</button>
-            <button type="button" class="drawer-link" onclick="browseRegion('Ireland')">Ireland</button>
-            <button type="button" class="drawer-link" onclick="browseRegion('England')">England</button>
-            <button type="button" class="drawer-link" onclick="browseRegion('France')">France</button>
-            <button type="button" class="drawer-link" onclick="browseRegion('Japan')">Japan</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="drawer-group">
-        <button type="button" class="drawer-row" onclick="toggleDrawerGroup(this, 'leaderboard')">
-          <span class="drawer-label">LEADERBOARD</span>
-          <span class="drawer-plus" aria-hidden="true">+</span>
-        </button>
-        <div class="drawer-panel">
-          <p class="drawer-panel-desc">2026 progeny earnings and 2027 stud-fee rankings.</p>
-          <div class="drawer-panel-links">
-            <button type="button" class="drawer-link" onclick="navigate('leaderboard')">View Rankings</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="drawer-group">
-        <button type="button" class="drawer-row" onclick="toggleDrawerGroup(this, 'farms')">
-          <span class="drawer-label">FARMS</span>
-          <span class="drawer-plus" aria-hidden="true">+</span>
-        </button>
-        <div class="drawer-panel">
-          <p class="drawer-panel-desc">Stud farms, standing rosters, and breeding inquiries.</p>
-          <div class="drawer-panel-links">
-            <button type="button" class="drawer-link" onclick="navigate('farms')">Browse Farms</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="drawer-group">
-        <button type="button" class="drawer-row" onclick="toggleDrawerGroup(this, 'tracker')">
-          <span class="drawer-label">TRACKER &mdash; FEE &amp; ROSTER</span>
-          <span class="drawer-plus" aria-hidden="true">+</span>
-        </button>
-        <div class="drawer-panel">
-          <p class="drawer-panel-desc">Stud-fee changes, new 2027 retirees, farm moves, and status notes.</p>
-          <div class="drawer-panel-links">
-            <button type="button" class="drawer-link" onclick="navigate('tracker')">Open Tracker</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="drawer-group">
-        <button type="button" class="drawer-row" onclick="toggleDrawerGroup(this, 'power')">
-          <span class="drawer-label">STALLION POWER</span>
-          <span class="drawer-plus" aria-hidden="true">+</span>
-        </button>
-        <div class="drawer-panel">
-          <p class="drawer-panel-desc">Sire-line and outcross shortlists for your broodmare.</p>
-          <div class="drawer-panel-links">
-            <button type="button" class="drawer-link" onclick="navigate('power')">Launch Filter</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="drawer-group">
-        <button type="button" class="drawer-row" onclick="toggleDrawerGroup(this, 'submit')">
-          <span class="drawer-label">INQUIRE / LIST</span>
-          <span class="drawer-plus" aria-hidden="true">+</span>
-        </button>
-        <div class="drawer-panel">
-          <p class="drawer-panel-desc">Free visitor breeding inquiries and owner placement tiers.</p>
-          <div class="drawer-panel-links">
-            <button type="button" class="drawer-link" onclick="navigate('submit')">Open Form</button>
-          </div>
-        </div>
-      </div>
-    </nav>
-
-    <div class="drawer-spacer"></div>
-
-    <div class="drawer-utility">
-      <a class="drawer-utility-item" href="/2027-stud-fee-report.html">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-          <polyline points="14 2 14 8 20 8" />
-        </svg>
-        <span>2027 Fee Report</span>
-      </a>
-      <a class="drawer-utility-item" href="/sitemap.xml">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
-        </svg>
-        <span>Sitemap</span>
-      </a>
-      <button type="button" class="drawer-utility-item" onclick="navigate('submit')">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <path d="M4 4h16v16H4z" />
-          <path d="m22 6-10 7L2 6" />
-        </svg>
-        <span>Stud Desk Inquiry</span>
-      </button>
-    </div>
+    <button type="button" class="close-btn" onclick="toggleMenu(false)" style="align-self:flex-end;">Close</button>
+    <button type="button" class="drawer-item" onclick="navigate('home')"><strong>Home</strong><span class="drawer-sub">Overview &amp; 2027 highlights</span></button>
+    <button type="button" class="drawer-item" onclick="navigate('directory')"><strong>Directory</strong><span class="drawer-sub">Searchable stallion roster</span></button>
+    <button type="button" class="drawer-item" onclick="navigate('leaderboard')"><strong>Leaderboard</strong><span class="drawer-sub">Earnings &amp; stud fee rankings</span></button>
+    <button type="button" class="drawer-item" onclick="navigate('farms')"><strong>Farms</strong><span class="drawer-sub">Stud farms &amp; standing sires</span></button>
+    <button type="button" class="drawer-item" onclick="navigate('tracker')"><strong>Tracker — Fee &amp; Roster</strong><span class="drawer-sub">Stud-fee changes, new retirees, farm moves</span></button>
+    <button type="button" class="drawer-item" onclick="navigate('power')"><strong>Stallion Power</strong><span class="drawer-sub">Sire-line &amp; outcross shortlists</span></button>
+    <button type="button" class="drawer-item" onclick="navigate('submit')"><strong>Inquire / List</strong><span class="drawer-sub">Free inquiries &amp; owner placements</span></button>
   </aside>
 
   <main class="wrap">
@@ -1097,6 +878,7 @@
       <div id="modalRoster" class="meta"></div>
       <div id="modalDetail" class="meta"></div>
       <div class="toolbar-actions">
+        <a id="modalProfileLink" href="#directory" class="btn btn-secondary" style="display:none;">Full Profile Page &rarr;</a>
         <button id="modalInquireBtn" type="button" class="btn btn-primary">Inquire</button>
         <button type="button" class="btn btn-secondary" onclick="closeDetailModal()">Close</button>
       </div>
@@ -1207,6 +989,37 @@
         notesPlaceholder: "List standing stallions or featured farm placement notes..."
       }
     };
+
+    const CONFIRMED_STALLION_PAGES = new Set([
+      "ace-impact", "almanzor", "american-pharoah", "annapolis", "baaeed", "baeza",
+      "bated-breath", "blue-point", "bolt-doro", "bucchero", "camelot", "candy-ride",
+      "chaldean", "city-of-light", "codys-wish", "constitution", "curlin", "cyber-knife",
+      "dark-angel", "daryz", "diego-velazquez", "dubawi", "duramente", "epiphaneia",
+      "equinox", "essential-quality", "fierceness", "fightline", "frankel", "ghaiyyath",
+      "gleneagles", "goldencents", "good-magic", "gun-runner", "hard-spun", "havana-grey",
+      "into-mischief", "journalism", "justify", "kantharos", "kingman", "kizuna",
+      "knightsbridge", "kodiac", "le-havre", "liams-map", "life-is-good", "locked",
+      "lope-de-vega", "macleans-music", "magnitude", "maxfield", "mckinzie", "medaglia-doro",
+      "mehmas", "mendelssohn", "mindframe", "mineshaft", "munnings", "new-bay",
+      "night-of-thunder", "no-nay-never", "not-this-time", "nysos", "nyquist", "omaha-beach",
+      "pinatubo", "practical-joke", "quality-road", "saudi-crown", "sea-the-stars",
+      "showcasing", "sierra-leone", "siyouni", "sovereignty", "st-marks-basilica",
+      "street-sense", "tapit", "teofilo", "tiz-the-law", "too-darn-hot", "twirling-candy",
+      "uncle-mo", "vekoma", "white-abarrio", "wootton-bassett", "yaupon", "zarak"
+    ]);
+
+    function getStallionProfileUrl(name) {
+      const slug = String(name || "")
+        .toLowerCase()
+        .replace(/\(.*?\)/g, "")
+        .replace(/'/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+      if (CONFIRMED_STALLION_PAGES.has(slug)) return `/stallions/${slug}.html`;
+      if (slug === "medaglia-doro") return "/stallions/medaglia-doro.html";
+      if (slug === "cyberknife") return "/stallions/cyber-knife.html";
+      return "";
+    }
 
     const VALID_PAGES = ["home", "directory", "leaderboard", "farms", "tracker", "power", "submit"];
     const PAGE_SIZE = 12;
@@ -1478,7 +1291,7 @@
       { date: "2026-12-18", type: "New 2027", stallion: "Journalism", slug: "journalism.html", farm: "Ashford Stud (Coolmore)", region: "United States", change: "Entering stud at $60,000 (2027)", sourceNote: "Public 2027 roster summary — confirm stud fees with the farm." },
       { date: "2026-12-18", type: "New 2027", stallion: "Saudi Crown", slug: "saudi-crown.html", farm: "Darby Dan Farm", region: "United States", change: "Listed at $12,500 LFSN (2027)", sourceNote: "Public 2027 roster summary — confirm stud fees with the farm." },
       { date: "2026-12-18", type: "Fee Change", stallion: "Yaupon", slug: "yaupon.html", farm: "Spendthrift Farm", region: "United States", change: "Updated to $100,000 S&N (2027)", sourceNote: "Confirm stud fees with the farm." },
-      { date: "2026-12-18", type: "Farm Move", stallion: "Audible", slug: "audible.html", farm: "Lake Hamilton Equine", region: "United States", change: "Relocated to AR · $3,000 (2027)", sourceNote: "Confirm stud fees and station details with the farm." },
+      { date: "2026-12-18", type: "Farm Move", stallion: "Audible", slug: "", farm: "Lake Hamilton Equine", region: "United States", change: "Relocated to AR · $3,000 (2027)", sourceNote: "Confirm stud fees and station details with the farm." },
       { date: "2026-12-18", type: "Deceased / Export", stallion: "Medaglia d'Oro", slug: "medaglia-doro.html", farm: "Jonabell Farm (Godolphin / Darley)", region: "United States", change: "Verify status · Reference sire", sourceNote: "Retained in registry for sire-line & pedigree reference." }
     ];
 
@@ -1601,23 +1414,6 @@
     function toggleMenu(open) {
       document.getElementById("drawer").classList.toggle("open", open);
       document.getElementById("backdrop").classList.toggle("open", open);
-      if (!open) {
-        document.querySelectorAll("#drawer .drawer-group.open").forEach(g => g.classList.remove("open"));
-      }
-    }
-
-    function toggleDrawerGroup(btn, pageId) {
-      const group = btn.closest(".drawer-group");
-      if (!group) return;
-      const isOpen = group.classList.contains("open");
-      document.querySelectorAll("#drawer .drawer-group.open").forEach(g => {
-        if (g !== group) g.classList.remove("open");
-      });
-      if (isOpen) {
-        navigate(pageId);
-      } else {
-        group.classList.add("open");
-      }
     }
 
     function switchFormMode(mode, packageOverride = "", preserveNotice = false) {
@@ -1790,7 +1586,8 @@
     function renderTrackerRow(item) {
       const badgeClass = item.type === "New 2027" ? "badge new27" : (item.type === "Fee Change" ? "badge featured" : "badge");
       const profileHref = item.slug ? `/stallions/${escapeHtml(item.slug)}` : "#directory";
-      return `<div class="dir-row" tabindex="0" role="button" onclick="openStallionByName(${JSON.stringify(item.stallion)}, ${JSON.stringify(item.slug || "")})" onkeydown="handleCardKey(event, () => openStallionByName(${JSON.stringify(item.stallion)}, ${JSON.stringify(item.slug || "")}))"><div class="dir-left"><div class="dir-title-line"><span class="dir-name">${escapeHtml(item.stallion)}</span><span class="${badgeClass}">${escapeHtml(item.type)}</span><span class="dir-fee">${escapeHtml(item.change)}</span></div><div class="dir-sub">${escapeHtml(item.date)} &middot; ${escapeHtml(item.farm)} &middot; ${escapeHtml(item.region)} &middot; ${escapeHtml(item.sourceNote)}</div></div><div class="dir-right"><a class="tracker-item-link" href="${profileHref}" onclick="event.stopPropagation();">Profile</a></div></div>`;
+      const linkHtml = item.slug ? `<a class="tracker-item-link" href="${profileHref}" onclick="event.stopPropagation();">Profile</a>` : "";
+      return `<div class="dir-row" tabindex="0" role="button" onclick="openStallionByName(${JSON.stringify(item.stallion)}, ${JSON.stringify(item.slug || "")})" onkeydown="handleCardKey(event, () => openStallionByName(${JSON.stringify(item.stallion)}, ${JSON.stringify(item.slug || "")}))"><div class="dir-left"><div class="dir-title-line"><span class="dir-name">${escapeHtml(item.stallion)}</span><span class="${badgeClass}">${escapeHtml(item.type)}</span><span class="dir-fee">${escapeHtml(item.change)}</span></div><div class="dir-sub">${escapeHtml(item.date)} &middot; ${escapeHtml(item.farm)} &middot; ${escapeHtml(item.region)} &middot; ${escapeHtml(item.sourceNote)}</div></div><div class="dir-right">${linkHtml}</div></div>`;
     }
 
     function renderTrackerPreview() {
@@ -1843,6 +1640,16 @@
       rosterEl.innerHTML = `<strong>Standing Farm:</strong> ${escapeHtml(s.farm)}`;
       rosterEl.style.display = "block";
       document.getElementById("modalDetail").textContent = `Highlight: ${s.bt} | Record / Earnings: ${s.earningsText}`;
+      const profileLink = document.getElementById("modalProfileLink");
+      const profileUrl = getStallionProfileUrl(s.name);
+      if (profileLink) {
+        if (profileUrl) {
+          profileLink.href = profileUrl;
+          profileLink.style.display = "inline-flex";
+        } else {
+          profileLink.style.display = "none";
+        }
+      }
       document.getElementById("modalInquireBtn").onclick = () => inquireAboutStallion(idx);
       document.getElementById("detailModal").classList.add("open");
       document.getElementById("modalCloseBtn").focus();
@@ -1865,6 +1672,8 @@
         : `<strong>Standing Stallions:</strong> Inquiries welcome.`;
       rosterEl.style.display = "block";
       document.getElementById("modalDetail").textContent = `Farm Profile: ${f.focus} | Country: ${f.region} | Confirm stud fees with the farm.`;
+      const profileLink = document.getElementById("modalProfileLink");
+      if (profileLink) profileLink.style.display = "none";
       document.getElementById("modalInquireBtn").onclick = () => {
         closeDetailModal();
         const form = document.getElementById("listingForm");
@@ -1946,9 +1755,11 @@
         .map((s, idx) => ({ s, idx }))
         .sort((a, b) => (Number(b.s.earningsVal) || 0) - (Number(a.s.earningsVal) || 0) || a.s.name.localeCompare(b.s.name))
         .slice(0, 10);
-      row.innerHTML = top.map(({ s, idx }) =>
-        `<article class="swipe-card" tabindex="0" role="button" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))"><div><div class="swipe-name">${escapeHtml(s.name)}</div><div class="swipe-fee">${escapeHtml(s.fee)}</div><div class="swipe-meta" style="margin-top: 4px;">${escapeHtml(s.farm)} · ${escapeHtml(s.region)}</div></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;"><span class="swipe-cta">View &amp; Inquire &rsaquo;</span><button type="button" class="btn-inquire-inline" onclick="event.stopPropagation(); inquireAboutStallion(${idx})">Inquire</button></div></article>`
-      ).join("");
+      row.innerHTML = top.map(({ s, idx }) => {
+        const profileUrl = getStallionProfileUrl(s.name);
+        const profileLinkHtml = profileUrl ? `<a class="swipe-cta" href="${profileUrl}" onclick="event.stopPropagation();">Profile &rsaquo;</a>` : `<span class="swipe-cta">View &rsaquo;</span>`;
+        return `<article class="swipe-card" tabindex="0" role="button" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))"><div><div class="swipe-name">${escapeHtml(s.name)}</div><div class="swipe-fee">${escapeHtml(s.fee)}</div><div class="swipe-meta" style="margin-top: 4px;">${escapeHtml(s.farm)} · ${escapeHtml(s.region)}</div></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;">${profileLinkHtml}<button type="button" class="btn-inquire-inline" onclick="event.stopPropagation(); inquireAboutStallion(${idx})">Inquire</button></div></article>`;
+      }).join("");
     }
 
     function getSortedFilteredStallions() {
@@ -1991,9 +1802,11 @@
         moreWrap.innerHTML = "";
         return;
       }
-      listEl.innerHTML = visible.map(({ s, idx }) =>
-        `<div class="dir-row ${s.featured ? 'featured-row' : ''}" tabindex="0" role="button" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))"><div class="dir-left"><div class="dir-title-line"><span class="dir-name">${escapeHtml(s.name)}</span><span class="dir-fee">${escapeHtml(s.fee)}</span>${s.featured ? '<span class="badge featured">Featured</span>' : ''}${s.isNew2027 ? '<span class="badge new27">New 2027</span>' : ''}</div><div class="dir-sub">${escapeHtml(s.farm)} · ${escapeHtml(s.region)} · <span style="color: var(--crimson); font-weight: 700;">Tap for profile &amp; inquiry</span></div></div><div class="dir-right"><button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); inquireAboutStallion(${idx})">Inquire &rsaquo;</button></div></div>`
-      ).join("");
+      listEl.innerHTML = visible.map(({ s, idx }) => {
+        const profileUrl = getStallionProfileUrl(s.name);
+        const profileBtn = profileUrl ? `<a class="tracker-item-link" href="${profileUrl}" onclick="event.stopPropagation();">Profile</a>` : "";
+        return `<div class="dir-row ${s.featured ? 'featured-row' : ''}" tabindex="0" role="button" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))"><div class="dir-left"><div class="dir-title-line"><span class="dir-name">${escapeHtml(s.name)}</span><span class="dir-fee">${escapeHtml(s.fee)}</span>${s.featured ? '<span class="badge featured">Featured</span>' : ''}${s.isNew2027 ? '<span class="badge new27">New 2027</span>' : ''}</div><div class="dir-sub">${escapeHtml(s.farm)} · ${escapeHtml(s.region)} · <span style="color: var(--crimson); font-weight: 700;">Tap for profile &amp; inquiry</span></div></div><div class="dir-right">${profileBtn}<button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); inquireAboutStallion(${idx})">Inquire &rsaquo;</button></div></div>`;
+      }).join("");
       const remaining = filtered.length - visible.length;
       moreWrap.innerHTML = remaining > 0
         ? `<button type="button" class="btn btn-secondary" onclick="showMoreDirectory()">Show more (${remaining} remaining)</button>`
