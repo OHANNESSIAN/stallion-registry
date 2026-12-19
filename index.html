@@ -151,7 +151,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(17, 36, 27, 0.55);
+      background: rgba(13, 38, 26, 0.62);
       z-index: 40;
     }
     .backdrop.open { display: block; }
@@ -163,15 +163,23 @@
       width: 300px;
       max-width: 88vw;
       height: 100vh;
-      background: var(--surface);
-      border-left: 2px solid var(--navy);
+      background: linear-gradient(135deg, #0d261a 0%, #163d2a 60%, #2a4a2d 100%);
+      color: #f8fafc;
+      border-left: 1px solid rgba(229, 198, 117, 0.35);
       z-index: 50;
       padding: 18px;
       flex-direction: column;
       gap: 8px;
-      box-shadow: -12px 0 32px rgba(0, 0, 0, 0.18);
+      overflow-y: auto;
+      box-shadow: -12px 0 32px rgba(0, 0, 0, 0.32);
     }
     .drawer.open { display: flex; }
+    .drawer .close-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+    .drawer .close-btn:hover { background: rgba(255, 255, 255, 0.22); }
     .drawer-item {
       display: flex;
       flex-direction: column;
@@ -181,12 +189,17 @@
       text-align: left;
       padding: 10px 12px;
       border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
       cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .drawer-item:hover { border-color: var(--navy); background: var(--gold-soft); }
-    .drawer-sub { font-size: 11px; color: var(--muted); }
+    .drawer-item:hover {
+      border-color: var(--gold);
+      background: rgba(255, 255, 255, 0.16);
+    }
+    .drawer-sub { font-size: 11px; color: var(--gold-bright); }
 
     .wrap {
       width: 100%;
