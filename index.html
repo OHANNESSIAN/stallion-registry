@@ -112,7 +112,7 @@
       white-space: nowrap;
     }
     .brand-top {
-      color: #d60f26;
+      color: var(--navy);
       font-weight: 900;
       font-size: 19px;
       letter-spacing: 0.07em;
@@ -120,16 +120,20 @@
     }
     .brand-rule {
       width: 100%;
-      border-top: 2px solid #d60f26;
+      border-top: 2px solid var(--gold);
       margin: 3px 0 4px;
     }
     .brand-bottom {
-      color: #0b5d2a;
+      color: var(--navy);
+      background: var(--gold-soft);
+      border: 1px solid #c7d9cf;
+      border-radius: 6px;
       font-weight: 700;
       font-size: 9.5px;
-      letter-spacing: 0.28em;
+      letter-spacing: 0.24em;
       text-align: center;
-      padding-left: 0.28em;
+      padding: 2px 6px;
+    }
     }
     .nav { display: flex; flex-wrap: wrap; gap: 5px; }
     .nav-btn {
@@ -389,6 +393,14 @@
     .btn:hover { transform: translateY(-1px); }
     .btn-primary {
       background: var(--crimson);
+          .hero-search .btn-primary {
+      background: var(--gold-soft);
+      border-color: #c7d9cf;
+      color: var(--navy);
+    }
+    .hero-search .btn-primary:hover {
+      background: var(--gold-bright);
+    }
       border-color: var(--crimson);
       color: #ffffff;
     }
