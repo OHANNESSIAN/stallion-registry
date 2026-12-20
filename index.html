@@ -877,7 +877,7 @@
   <main class="wrap">
     <section id="page-home" class="page active">
       <div class="hero">
-        <div class="hero-eyebrow">2027 Breeding Season &middot; Updated Dec 19, 2026</div>
+        <div class="hero-eyebrow">2027 Breeding Season &middot; Updated Dec 20, 2026</div>
         <h1>Stallions &amp; Stud Farms Across 7 Countries</h1>
         <form class="hero-search" onsubmit="runHeroSearch(event)">
           <input id="heroSearchInput" type="search" placeholder="Search stallion, sire, or farm..." />
@@ -1163,6 +1163,7 @@
     </div>
   </footer>
 
+  <script src="/tracker-updates.js"></script>
   <script>
     const WEB3FORMS_ACCESS_KEY = "55d58fb1-0132-4394-aa48-9c8842fa79f6";
     const STRIPE_LINKS = {
@@ -1538,19 +1539,7 @@
       return true;
     });
 
-    const FEE_ROSTER_UPDATES = [
-      { date: "2026-12-19", type: "Deceased / Export", stallion: "Uncle Mo", slug: "uncle-mo.html", farm: "Ashford Stud (Coolmore)", region: "United States", change: "Died Dec 2024 (Age 16) · Reference sire", sourceNote: "Retained in registry for sire-line & broodmare-sire reference." },
-      { date: "2026-12-19", type: "Farm Move", stallion: "Maclean's Music", slug: "macleans-music.html", farm: "Hill 'n' Dale Farms", region: "United States", change: "Listed at Hill 'n' Dale Farms · $30,000 S&N (2027)", sourceNote: "Synced with BloodHorse 2027 roster — confirm terms with the farm." },
-      { date: "2026-12-19", type: "New 2027", stallion: "Daryz", slug: "daryz.html", farm: "Haras de Bonneval (Aga Khan Studs)", region: "France", change: "Added to France roster at EUR 25,000 (2027)", sourceNote: "Regional expansion — confirm stud fees with the farm." },
-      { date: "2026-12-19", type: "Fee Change", stallion: "Equinox", slug: "equinox.html", farm: "Shadai Stallion Station", region: "Japan", change: "Featured at ¥25,000,000 (2027)", sourceNote: "Japan expansion — confirm stud fees with the farm." },
-      { date: "2026-12-18", type: "New 2027", stallion: "Sovereignty", slug: "sovereignty.html", farm: "Jonabell Farm (Godolphin / Darley)", region: "United States", change: "Entering stud at $150,000 (2027)", sourceNote: "Public 2027 roster summary — confirm stud fees with the farm." },
-      { date: "2026-12-18", type: "New 2027", stallion: "Magnitude", slug: "magnitude.html", farm: "Ashford Stud (Coolmore)", region: "United States", change: "Entering stud at $70,000 LFSN (2027)", sourceNote: "Public 2027 roster summary — confirm stud fees with the farm." },
-      { date: "2026-12-18", type: "New 2027", stallion: "Journalism", slug: "journalism.html", farm: "Ashford Stud (Coolmore)", region: "United States", change: "Entering stud at $60,000 (2027)", sourceNote: "Public 2027 roster summary — confirm stud fees with the farm." },
-      { date: "2026-12-18", type: "New 2027", stallion: "Saudi Crown", slug: "saudi-crown.html", farm: "Darby Dan Farm", region: "United States", change: "Listed at $12,500 LFSN (2027)", sourceNote: "Public 2027 roster summary — confirm stud fees with the farm." },
-      { date: "2026-12-18", type: "Fee Change", stallion: "Yaupon", slug: "yaupon.html", farm: "Spendthrift Farm", region: "United States", change: "Updated to $100,000 S&N (2027)", sourceNote: "Confirm stud fees with the farm." },
-      { date: "2026-12-18", type: "Farm Move", stallion: "Audible", slug: "", farm: "Lake Hamilton Equine", region: "United States", change: "Relocated to AR · $3,000 (2027)", sourceNote: "Confirm stud fees and station details with the farm." },
-      { date: "2026-12-18", type: "Deceased / Export", stallion: "Medaglia d'Oro", slug: "medaglia-doro.html", farm: "Jonabell Farm (Godolphin / Darley)", region: "United States", change: "Verify status · Reference sire", sourceNote: "Retained in registry for sire-line & pedigree reference." }
-    ];
+    const FEE_ROSTER_UPDATES = Array.isArray(window.FEE_ROSTER_UPDATES) ? window.FEE_ROSTER_UPDATES : [];
 
     const rawFarms = [
       makeFarm("Spendthrift Farm", "Lexington, KY, United States", "United States", "Commercial & Classic Sires", ["Into Mischief", "Vekoma", "Yaupon", "Omaha Beach", "Ted Noffey", "Forte", "Baeza", "Bolt d'Oro", "Jackie's Warrior", "Maximus Mischief", "Authentic", "Cyberknife", "Goldencents", "Vino Rosso"], true),
