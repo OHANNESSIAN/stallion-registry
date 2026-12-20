@@ -7,7 +7,7 @@
   <meta name="description" content="2027 Thoroughbred stallion directory, stud fee &amp; roster tracker, farm profiles, leaderboards, and breeding inquiries." />
   <link rel="canonical" href="https://stallionregistry.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-<meta name="theme-color" content="#4a2e1b" />
+  <meta name="theme-color" content="#4a2e1b" />
   <meta property="og:title" content="StallionRegistry.com — 2027 Thoroughbred Stallion Directory" />
   <meta property="og:description" content="2027 Thoroughbred stallion directory, stud fee &amp; roster tracker, farm profiles, leaderboards, and breeding inquiries." />
   <meta property="og:url" content="https://stallionregistry.com/" />
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="StallionRegistry.com" />
   <meta property="og:image" content="https://stallionregistry.com/og-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23143326'/><text x='16' y='21.5' text-anchor='middle' fill='%23d60f26' font-size='13.5' font-weight='900' letter-spacing='0.5' font-family='Plus Jakarta Sans,Arial,sans-serif'>SR</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%234a2e1b'/><text x='16' y='21.5' text-anchor='middle' fill='%23cbb49d' font-size='13.5' font-weight='900' letter-spacing='0.5' font-family='Plus Jakarta Sans,Arial,sans-serif'>SR</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -53,23 +53,23 @@
   </script>
   <style>
     :root {
-  --bg: #f7f3ed;
-  --surface: #ffffff;
-  --surface-2: #efe8de;
-  --ink: #2c1d13;
-  --muted: #6b5647;
-  --line: #dfd4c5;
-  --navy: #4a2e1b;
-  --navy-2: #362113;
-  --crimson: #5c3922;
-  --crimson-2: #3d2414;
-  --gold: #cbb49d;
-  --gold-bright: #e7d8c7;
-  --gold-soft: #efe6da;
-  --turf: #6d4b33;
-  --radius: 16px;
-  --shadow: 0 8px 24px rgba(44, 29, 19, 0.08);
-}
+      --bg: #f7f3ed;
+      --surface: #ffffff;
+      --surface-2: #efe8de;
+      --ink: #2c1d13;
+      --muted: #6b5647;
+      --line: #dfd4c5;
+      --navy: #4a2e1b;
+      --navy-2: #362113;
+      --crimson: #5c3922;
+      --crimson-2: #3d2414;
+      --gold: #cbb49d;
+      --gold-bright: #e7d8c7;
+      --gold-soft: #efe6da;
+      --turf: #6d4b33;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(44, 29, 19, 0.08);
+    }
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
@@ -99,7 +99,7 @@
       padding: 10px 18px;
       background: #ffffff;
       color: var(--ink);
-      border-bottom: 1px solid #e5e7eb;
+      border-bottom: 1px solid var(--line);
       max-width: 100vw;
     }
     .brand-link {
@@ -110,6 +110,7 @@
       line-height: 1;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .brand-top {
       color: var(--navy);
@@ -123,8 +124,8 @@
       border-top: 2px solid var(--gold);
       margin: 3px 0 4px;
     }
-        .brand-bottom {
-      color: #cbb49d;
+    .brand-bottom {
+      color: var(--gold);
       background: transparent;
       border: none;
       border-radius: 0;
@@ -133,7 +134,6 @@
       letter-spacing: 0.28em;
       text-align: center;
       padding-left: 0.28em;
-        }
     }
     .nav { display: flex; flex-wrap: wrap; gap: 5px; }
     .nav-btn {
@@ -148,7 +148,7 @@
       transition: all 0.15s ease;
     }
     .nav-btn:hover { background: var(--gold-soft); color: var(--navy); }
-    .nav-btn.active { background: var(--gold-soft); border-color: #c7d9cf; color: var(--navy); }
+    .nav-btn.active { background: var(--gold-soft); border-color: var(--line); color: var(--navy); }
     .menu-btn {
       display: inline-flex;
       align-items: center;
@@ -170,7 +170,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(17, 36, 27, 0.34);
+      background: rgba(44, 29, 19, 0.34);
       backdrop-filter: blur(2px);
       z-index: 40;
     }
@@ -189,7 +189,7 @@
       padding: 28px 24px 36px;
       flex-direction: column;
       overflow-y: auto;
-      box-shadow: -16px 0 40px rgba(17, 36, 27, 0.12);
+      box-shadow: -16px 0 40px rgba(44, 29, 19, 0.12);
     }
     @media (min-width: 640px) {
       .drawer { border-left: 1px solid var(--line); }
@@ -278,7 +278,7 @@
     .drawer-utility {
       margin-top: auto;
       padding-top: 28px;
-      border-top: 1px solid rgba(17, 36, 27, 0.1);
+      border-top: 1px solid rgba(44, 29, 19, 0.12);
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -340,7 +340,7 @@
       position: relative;
       z-index: 1;
       margin: 0 0 16px;
-      color: #e2ece6;
+      color: var(--gold-bright);
       max-width: 72ch;
     }
     .hero-search {
@@ -393,21 +393,21 @@
     .btn:hover { transform: translateY(-1px); }
     .btn-primary {
       background: var(--crimson);
-          .hero-search .btn-primary {
+      border-color: var(--crimson);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--crimson-2); }
+    .hero-search .btn-primary {
       background: var(--gold-soft);
-      border-color: #c7d9cf;
+      border-color: var(--line);
       color: var(--navy);
     }
     .hero-search .btn-primary:hover {
       background: var(--gold-bright);
     }
-      border-color: var(--crimson);
-      color: #ffffff;
-    }
-    .btn-primary:hover { background: var(--crimson-2); }
     .btn-secondary {
       background: var(--surface);
-      border-color: #c7d9cf;
+      border-color: var(--line);
       color: var(--navy);
     }
     .hero .btn-secondary {
@@ -429,7 +429,7 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 13px 16px;
-      box-shadow: 0 2px 8px rgba(17, 36, 27, 0.04);
+      box-shadow: 0 2px 8px rgba(44, 29, 19, 0.04);
     }
     .stats-item { font-size: 13px; font-weight: 700; color: var(--ink); }
     .section-head {
@@ -458,7 +458,7 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-      box-shadow: 0 3px 10px rgba(17, 36, 27, 0.04);
+      box-shadow: 0 3px 10px rgba(44, 29, 19, 0.04);
     }
     .region-tile:hover { border-color: var(--navy); transform: translateY(-1px); }
     .stripe-ie { border-left-color: var(--turf); }
@@ -479,7 +479,7 @@
       justify-content: space-between;
       gap: 12px;
       cursor: pointer;
-      box-shadow: 0 3px 10px rgba(17, 36, 27, 0.04);
+      box-shadow: 0 3px 10px rgba(44, 29, 19, 0.04);
     }
     .swipe-card:hover { border-color: var(--navy); }
     .swipe-name { font-weight: 800; font-size: 16px; color: var(--ink); }
@@ -493,7 +493,7 @@
       display: inline-block;
     }
     .btn-inquire-inline {
-      border: 1px solid #c7d9cf;
+      border: 1px solid var(--line);
       background: var(--gold-soft);
       color: var(--navy);
       border-radius: 6px;
@@ -518,11 +518,11 @@
       padding: 13px 16px;
       cursor: pointer;
       flex-wrap: wrap;
-      box-shadow: 0 2px 8px rgba(17, 36, 27, 0.03);
+      box-shadow: 0 2px 8px rgba(44, 29, 19, 0.03);
     }
     .dir-row:hover { border-color: var(--navy); }
     .dir-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .featured-row { border-left: 5px solid var(--navy); background: #f8fbf9; }
+    .featured-row { border-left: 5px solid var(--navy); background: #fcfaf7; }
     .dir-title-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .dir-name { font-weight: 800; color: var(--ink); }
     .dir-fee { font-size: 13px; font-weight: 700; color: var(--navy); }
@@ -533,7 +533,7 @@
       color: var(--navy);
       text-decoration: none;
       padding: 6px 10px;
-      border: 1px solid #c7d9cf;
+      border: 1px solid var(--line);
       border-radius: 8px;
       background: var(--gold-soft);
     }
@@ -542,7 +542,7 @@
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
-      background: #eef5f1;
+      background: var(--gold-soft);
       color: var(--navy);
     }
     .badge.featured { background: #fdf2e9; color: #9a5b13; border: 1px solid #e7c6a0; }
@@ -562,10 +562,10 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 3px 10px rgba(17, 36, 27, 0.04);
+      box-shadow: 0 3px 10px rgba(44, 29, 19, 0.04);
     }
     .card.interactive { cursor: pointer; }
-    .featured-card { border-top: 4px solid var(--navy); background: #f8fbf9; }
+    .featured-card { border-top: 4px solid var(--navy); background: #fcfaf7; }
     .card-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
     .card-title { font-weight: 800; font-size: 16px; color: var(--ink); }
     .roster-line, .fee-line { font-size: 13px; color: var(--muted); }
@@ -594,14 +594,14 @@
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: left; }
     th {
-      background: #f4f7f5;
+      background: var(--surface-2);
       color: var(--ink);
       font-size: 11px;
       letter-spacing: 0.05em;
       text-transform: uppercase;
     }
     tbody tr { cursor: pointer; }
-    tbody tr:hover { background: #f9fbfa; }
+    tbody tr:hover { background: #faf7f2; }
     .sire-cell-main { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .sire-link { font-weight: 800; color: var(--ink); }
 
@@ -662,7 +662,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(17, 36, 27, 0.58);
+      background: rgba(44, 29, 19, 0.58);
       z-index: 60;
       align-items: center;
       justify-content: center;
@@ -693,9 +693,9 @@
       cursor: pointer;
     }
     .footer {
-      border-top: 1px solid #d9e0dc;
+      border-top: 1px solid var(--line);
       background: var(--navy);
-      color: #e2ece6;
+      color: var(--gold-bright);
       padding: 22px 18px;
       margin-top: 34px;
     }
@@ -935,7 +935,7 @@
 
       <div id="stallionPowerSection" class="hero" style="margin-top: 28px;">
         <h2 style="margin: 0 0 6px;">Stallion Power (Sire-Line &amp; Outcross Filter)</h2>
-        <p class="meta" style="margin: 0 0 14px; color:#e2ece6;">Enter a broodmare name and optional sire line to shortlist active 2027 stallions. Confirm stud fees with the farm.</p>
+        <p class="meta" style="margin: 0 0 14px; color: var(--gold-bright);">Enter a broodmare name and optional sire line to shortlist active 2027 stallions. Confirm stud fees with the farm.</p>
         <form class="form-grid" onsubmit="runStallionPower(event)">
           <label>Broodmare Name
             <input id="mareNameInput" type="text" required placeholder="e.g., Bella Mare" />
@@ -967,7 +967,7 @@
             <button type="submit" class="btn btn-primary">Generate Shortlist</button>
           </div>
         </form>
-        <p id="powerResultsSummary" class="meta" style="margin-top: 14px; color:#f2d992;"></p>
+        <p id="powerResultsSummary" class="meta" style="margin-top: 14px; color: var(--gold);"></p>
         <div id="powerResultsGrid" class="cards-grid" style="margin-top: 12px;"></div>
       </div>
     </section>
