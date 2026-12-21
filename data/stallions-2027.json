@@ -1,0 +1,41 @@
+[
+  {
+    "name": "Into Mischief",
+    "region": "United States",
+    "line": "By Harlan's Holiday - Spendthrift Farm, KY",
+    "farm": "Spendthrift Farm",
+    "fee": "$250,000 S&N (2027)",
+    "bt": "27 BT winners · #1 Global Sire (2026)",
+    "earningsVal": 32594958,
+    "earningsText": "$32,594,958 (BloodHorse Dec 18, 2026)",
+    "featured": true,
+    "feeUsd": 250000,
+    "isNew2027": false
+  },
+  {
+    "name": "Instagrand",
+    "region": "United States",
+    "line": "By Into Mischief - Taylor Made Farm / Stallions, KY",
+    "farm": "Taylor Made Farm / Stallions",
+    "fee": "$3,500 (2027)",
+    "bt": "G2 Best Pal Winner · 2027 Value Sire Pick",
+    "earningsVal": 0,
+    "earningsText": "$3,500 (2027)",
+    "featured": false,
+    "feeUsd": 3500,
+    "isNew2027": false
+  },
+  {
+    "name": "Complexity",
+    "region": "United States",
+    "line": "By Maclean's Music - Airdrie Stud, KY",
+    "farm": "Airdrie Stud",
+    "fee": "$15,000 (2027)",
+    "bt": "G1 Champagne Stakes Winner · 2027 Value Sire Pick",
+    "earningsVal": 0,
+    "earningsText": "$15,000 (2027 · Airdrie Stud)",
+    "featured": false,
+    "feeUsd": 15000,
+    "isNew2027": false
+  }
+]
