@@ -570,6 +570,14 @@
     .card-title { font-weight: 800; font-size: 16px; color: var(--ink); }
     .roster-line, .fee-line { font-size: 13px; color: var(--muted); }
 
+    /* Keep Stallion Power recommendation details readable on light cards. */
+    #powerResultsGrid .card { color: #302218; }
+    #powerResultsGrid .card .meta,
+    #powerResultsGrid .card .fee-line { color: #514238; }
+    #powerResultsGrid .card .card-title { color: #2b1d15; }
+    #powerResultsGrid .card .badge { color: #493326; }
+    #powerResultsGrid .card .badge.linebred { color: #1a3f85; }
+
     .seo-hub {
       margin-top: 22px;
       background: var(--surface);
@@ -958,6 +966,7 @@
           <label>Broodmare Sire / Line
             <input id="mareNickInput" type="text" placeholder="e.g., Tapit, Galileo, Dubawi" />
           </label>
+          <p class="meta full" style="margin: -6px 0 4px; color: var(--gold-bright);">For a meaningful sire-line and outcross comparison, enter the broodmare's sire. Leaving this blank shows general stallion matches.</p>
           <label>Profile Goal
             <select id="mareGoalFilter">
               <option value="ALL">All Profiles</option>
