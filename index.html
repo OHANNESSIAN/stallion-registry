@@ -436,6 +436,7 @@
     .stripe-fr { border-left-color: #2b5998; }
     .stripe-jp { border-left-color: #b71c1c; }
     .stripe-uae { border-left-color: #c6973c; }
+    .stripe-international { border-left-color: var(--crimson); }
     .swipe-row { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 10px; }
     .swipe-card {
       min-width: 245px;
@@ -749,7 +750,7 @@
           <span class="drawer-plus" aria-hidden="true">+</span>
         </button>
         <div class="drawer-panel">
-          <p class="drawer-panel-desc">Searchable roster across 7 countries with 2027 fee tiers.</p>
+          <p class="drawer-panel-desc">Searchable international roster with published fees and season labels.</p>
           <div class="drawer-panel-links">
             <button type="button" class="drawer-link" onclick="navigate('directory')">All Sires</button>
             <button type="button" class="drawer-link" onclick="browseRegion('United States')">United States</button>
@@ -879,10 +880,12 @@
           <button id="heroBrowseSiresBtn" type="button" class="btn btn-secondary" onclick="navigate('directory')">Directory</button>
           <button type="button" class="btn btn-secondary" onclick="navigate('leaderboard')">Leaderboard</button>
           <button id="heroBrowseFarmsBtn" type="button" class="btn btn-secondary" onclick="navigate('farms')">Farms</button>
+          <a class="btn btn-secondary" href="/country/argentina.html">Argentina · Padrillos y Haras</a>
         </div>
       </div>
 
       <div id="statsStrip" class="stats-strip"></div>
+      <div class="seo-hub"><strong>Explore international breeding markets</strong><div class="seo-links"><a href="/country/argentina.html">Argentina · Padrillos y Haras</a><a href="/country/australia.html">Australia</a><a href="/country/new-zealand.html">New Zealand</a><a href="/country/germany.html">Germany</a></div></div>
 
       <div class="section-head">
         <h2>Leading Sires (2026 Earnings &amp; 2027 Fees)</h2>
@@ -958,6 +961,10 @@
               <option value="Japan">Japan</option>
               <option value="Canada">Canada</option>
               <option value="United Arab Emirates">United Arab Emirates</option>
+          <option value="Argentina">Argentina</option>
+          <option value="Australia">Australia</option>
+          <option value="New Zealand">New Zealand</option>
+          <option value="Germany">Germany</option>
             </select>
           </label>
           <div class="full">
@@ -971,6 +978,7 @@
 
     <section id="page-directory" class="page">
       <div class="section-head"><h2>Stallion Directory</h2></div>
+      <p class="meta" style="margin-bottom:12px">Listings include regional/shuttle placements and earlier seasons. Confirm 2027 availability and fees directly with each farm.</p>
       <div class="controls">
         <input id="searchInput" type="search" placeholder="Filter by stallion, farm, or line..." oninput="resetAndRenderDirectory()" />
         <select id="regionFilter" onchange="resetAndRenderDirectory()">
@@ -982,6 +990,10 @@
           <option value="Japan">Japan</option>
           <option value="Canada">Canada</option>
           <option value="United Arab Emirates">United Arab Emirates</option>
+          <option value="Argentina">Argentina</option>
+          <option value="Australia">Australia</option>
+          <option value="New Zealand">New Zealand</option>
+          <option value="Germany">Germany</option>
         </select>
         <select id="tierFilter" onchange="resetAndRenderDirectory()">
           <option value="ALL">All Fee Tiers</option>
@@ -1000,7 +1012,7 @@
         <h2>Sire Leaderboard</h2>
         <select id="leaderboardSort" onchange="renderLeaderboard()">
           <option value="EARNINGS">Sort: 2026 Progeny Earnings</option>
-          <option value="FEE">Sort: 2027 Fee (USD Eq.)</option>
+          <option value="FEE">Sort: Fee (USD Eq. where recorded)</option>
         </select>
       </div>
       <div class="table-wrap">
@@ -1011,7 +1023,7 @@
               <th>Stallion</th>
               <th>Country</th>
               <th>Standing Farm</th>
-              <th>2027 Fee</th>
+              <th>Published Fee / Season</th>
               <th>Earnings / Highlight</th>
             </tr>
           </thead>
@@ -1033,6 +1045,10 @@
           <option value="Japan">Japan</option>
           <option value="Canada">Canada</option>
           <option value="United Arab Emirates">United Arab Emirates</option>
+          <option value="Argentina">Argentina</option>
+          <option value="Australia">Australia</option>
+          <option value="New Zealand">New Zealand</option>
+          <option value="Germany">Germany</option>
         </select>
       </div>
       <div id="farmsGrid" class="cards-grid"></div>
@@ -1099,6 +1115,10 @@
               <option value="Japan">Japan</option>
               <option value="Canada">Canada</option>
               <option value="United Arab Emirates">United Arab Emirates</option>
+          <option value="Argentina">Argentina</option>
+          <option value="Australia">Australia</option>
+          <option value="New Zealand">New Zealand</option>
+          <option value="Germany">Germany</option>
             </select>
           </label>
           <label>Your Email<input id="contactEmail" type="email" required placeholder="you@example.com" /></label>
@@ -1167,6 +1187,7 @@
   </footer>
 
   <script src="/tracker-updates.js"></script>
+  <script src="/data/registry-expansion.js?v=20270101"></script>
   <script>
     const WEB3FORMS_ACCESS_KEY = "55d58fb1-0132-4394-aa48-9c8842fa79f6";
     const STRIPE_LINKS = {
@@ -1409,6 +1430,7 @@
       return { name, location, region, focus, standingSires, featured };
     }
 
+    const expansion = window.REGISTRY_EXPANSION || { stallions: [], farms: [] };
     const rawStallions = [
       sire("Into Mischief", "United States", "By Harlan's Holiday - Spendthrift Farm, KY", "Spendthrift Farm", "$250,000 S&N ('27)", "27 BT winners · #1 Global Sire (2026)", 32594958, "$32,594,958 (BloodHorse Dec 18, 2026)", true, 250000),
       sire("Not This Time", "United States", "By Giant's Causeway - Taylor Made Farm / Stallions, KY", "Taylor Made Farm / Stallions", "$300,000 S&N ('27)", "25 BT winners · #1 US Stud Fee (2027)", 31959623, "$31,959,623 (BloodHorse Dec 18, 2026)", true, 300000),
@@ -1638,6 +1660,7 @@
       sire("AF Maher (Arabian / Endurance Ref)", "United Arab Emirates", "By Marwan Al Shaqab - Al Wathba / Emirates Bloodstock Hub, UAE", "Emirates Bloodstock & Endurance Hub", "Verify with farm", "Regional Racing & Bloodstock Reference", 0, "Emirates Hub (UAE)", false, 0)
     ];
 
+    rawStallions.push(...expansion.stallions.map(e => ({...sire(e.name, e.region, e.line, e.farm, e.fee, e.sourceNote, 0, "Earnings not entered", false, e.feeUsd), ...e, expansionEntry: true})));
     const seenSireKeys = new Set();
     const stallions = rawStallions.filter(item => {
       const key = `${item.name.toLowerCase()}||${item.region.toLowerCase()}`;
@@ -1721,6 +1744,7 @@
       makeFarm("Emirates Bloodstock & Endurance Hub", "Abu Dhabi / Al Wathba, UAE", "United Arab Emirates", "Regional Bloodstock, Racing & Endurance Hub", ["AF Maher (Arabian / Endurance Ref)"])
     ];
 
+    rawFarms.push(...expansion.farms.map(f => ({...makeFarm(f.name, f.location, f.region, f.focus, f.standingSires), ...f})));
     const seenFarmKeys = new Set();
     const farms = rawFarms.filter(f => {
       const key = `${f.name.toLowerCase()}||${f.region.toLowerCase()}`;
@@ -2000,7 +2024,7 @@
       const s = stallions[idx];
       if (!s) return;
       const branch = classifySireLine(`${s.name} ${s.line}`);
-      const profileUrl = getStallionProfileUrl(s.name);
+      const profileUrl = s.profileUrl || getStallionProfileUrl(s.name);
       lastFocusedElement = document.activeElement;
       document.getElementById("modalBadge").textContent = s.isNew2027
         ? `${s.region} · New to Stud 2027`
@@ -2008,12 +2032,12 @@
       document.getElementById("modalTitle").textContent = s.name;
       document.getElementById("modalSubtitle").textContent = `${s.line} (${branch.label})`;
       const feeEl = document.getElementById("modalFee");
-      feeEl.textContent = `2027 Fee / Terms: ${s.fee} · Confirm stud fees with the farm.`;
+      feeEl.textContent = `${s.expansionEntry ? "Fee / Terms" : "2027 Fee / Terms"}: ${s.fee} · Confirm stud fees with the farm.`;
       feeEl.style.display = "block";
       const rosterEl = document.getElementById("modalRoster");
-      rosterEl.innerHTML = `<strong>Standing Farm:</strong> ${escapeHtml(s.farm)}`;
+      rosterEl.innerHTML = `<strong>Standing Farm:</strong> ${escapeHtml(s.farm)}` + (s.sourceUrl ? `<p class="meta" style="margin-top:8px"><a href="${escapeHtml(s.sourceUrl)}" target="_blank" rel="noopener noreferrer">Published roster / source</a></p>` : "");
       rosterEl.style.display = "block";
-      document.getElementById("modalDetail").textContent = `Highlight: ${s.bt} | Record / Earnings: ${s.earningsText}`;
+      document.getElementById("modalDetail").textContent = s.expansionEntry ? s.sourceNote : `Highlight: ${s.bt} | Record / Earnings: ${s.earningsText}`;
       const profileLink = document.getElementById("modalProfileLink");
       if (profileUrl) {
         profileLink.href = profileUrl;
@@ -2041,8 +2065,9 @@
       if (profileLink) profileLink.style.display = "none";
       const rosterEl = document.getElementById("modalRoster");
       rosterEl.innerHTML = standing.length
-        ? `<strong>2027 Standing Stallions (${standing.length}):</strong> ${escapeHtml(standing.join(", "))}`
-        : `<strong>Standing Stallions:</strong> Inquiries welcome.`;
+        ? `<strong>${f.sourceUrl ? "Listed stallions" : "2027 Standing Stallions"} (${standing.length}):</strong> ${escapeHtml(standing.join(", "))}`
+        : `<strong>Standing roster:</strong> ${f.sourceUrl ? "Pending confirmation." : "Inquiries welcome."}`;
+      if (f.sourceUrl) rosterEl.innerHTML += `<p class="meta" style="margin-top:8px"><a href="${escapeHtml(f.sourceUrl)}" target="_blank" rel="noopener noreferrer">Roster / association source</a></p>`;
       rosterEl.style.display = "block";
       document.getElementById("modalDetail").textContent = `Farm Profile: ${f.focus} | Country: ${f.region} | Confirm stud fees with the farm.`;
       document.getElementById("modalInquireBtn").onclick = () => {
@@ -2097,12 +2122,16 @@
         { key: "France", label: "France (Normandy)", stripe: "stripe-fr" },
         { key: "Japan", label: "Japan (Hokkaido)", stripe: "stripe-jp" },
         { key: "Canada", label: "Canada (ON · AB · BC)", stripe: "stripe-ca" },
-        { key: "United Arab Emirates", label: "UAE", stripe: "stripe-uae" }
+        { key: "United Arab Emirates", label: "UAE", stripe: "stripe-uae" },
+        { key: "Argentina", label: "Argentina", stripe: "stripe-international" },
+        { key: "Australia", label: "Australia", stripe: "stripe-international" },
+        { key: "New Zealand", label: "New Zealand", stripe: "stripe-international" },
+        { key: "Germany", label: "Germany", stripe: "stripe-international" }
       ];
-      const activeCount = stallions.filter(s => !/deceased|died/i.test(s.fee)).length;
+      const regionCount = new Set([...stallions.map(s => s.region), ...farms.map(f => f.region)]).size;
       const strip = document.getElementById("statsStrip");
       if (strip) {
-        strip.innerHTML = `<span class="stats-item">${activeCount} Active Sires (2027 Fees)</span><span class="stats-item">${farms.length} Stud Farms</span><span class="stats-item">7 Countries (USA · IRE · GB · FRA · JPN · CAN · UAE)</span>`;
+        strip.innerHTML = `<span class="stats-item">${stallions.length} Stallion Listings</span><span class="stats-item">${farms.length} Farm Listings</span><span class="stats-item">${regionCount} Countries &amp; Markets</span>`;
       }
       const sireBtn = document.getElementById("heroBrowseSiresBtn");
       if (sireBtn) sireBtn.textContent = `Directory (${stallions.length})`;
@@ -2127,7 +2156,7 @@
         .sort((a, b) => (Number(b.s.earningsVal) || 0) - (Number(a.s.earningsVal) || 0) || a.s.name.localeCompare(b.s.name))
         .slice(0, 10);
       row.innerHTML = top.map(({ s, idx }) => {
-        const profileUrl = getStallionProfileUrl(s.name);
+        const profileUrl = s.profileUrl || getStallionProfileUrl(s.name);
         const profileBtn = profileUrl
           ? `<a class="btn-inquire-inline" href="${profileUrl}" onclick="event.stopPropagation();">Profile</a>`
           : `<button type="button" class="btn-inquire-inline" onclick="event.stopPropagation(); inquireAboutStallion(${idx})">Inquire</button>`;
@@ -2176,7 +2205,7 @@
         return;
       }
       listEl.innerHTML = visible.map(({ s, idx }) => {
-        const profileUrl = getStallionProfileUrl(s.name);
+        const profileUrl = s.profileUrl || getStallionProfileUrl(s.name);
         const profileLink = profileUrl
           ? `<a class="tracker-item-link" href="${profileUrl}" onclick="event.stopPropagation();">Profile</a>`
           : "";
@@ -2264,6 +2293,7 @@
         })
         .filter(({ s, profile, sameDirectSire }) =>
           !/deceased|died/i.test(s.fee) &&
+          (!s.expansionEntry || (s.season === "2027" && classifySireLine(`${s.name} ${s.line}`).code !== "UNKNOWN" && mareGoal === "ALL")) &&
           !sameDirectSire &&
           (mareRegion === "ALL" || s.region === mareRegion) &&
           (mareGoal === "ALL" || profile === mareGoal)
@@ -2278,7 +2308,7 @@
         .slice(0, 6);
 
       if (!matches.length) {
-        summaryEl.textContent = `No active stallions matched those exact Stallion Power filters for "${mareName}". Try switching Country or Profile to All.`;
+        summaryEl.textContent = `No eligible stallions matched those exact Stallion Power filters for "${mareName}". Try switching Country or Profile to All.`;
         gridEl.innerHTML = "";
         return;
       }
@@ -2397,6 +2427,18 @@
       switchFormMode("inquiry");
       const initialHash = (window.location.hash || "").replace(/^#/, "");
       if (initialHash) applyPageView(initialHash, { resetForm: initialHash === "submit" });
+      const params = new URLSearchParams(window.location.search);
+      const region = params.get("region");
+      if (region && stallions.some(s => s.region === region)) {
+        if (initialHash === "directory") { document.getElementById("regionFilter").value = region; resetAndRenderDirectory(); }
+        if (initialHash === "farms") { document.getElementById("farmRegionFilter").value = region; renderFarms(); }
+        if (initialHash === "submit") {
+          const name = params.get("stallion");
+          const idx = stallions.findIndex(s => s.name === name && s.region === region);
+          if (idx !== -1) inquireAboutStallion(idx);
+          else document.getElementById("stallionRegion").value = region;
+        }
+      }
     } catch (err) {
       console.error("Init error:", err);
     }
