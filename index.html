@@ -53,20 +53,20 @@
   </script>
   <style>
     :root {
-      --bg: #f7f3ed;
-      --surface: #ffffff;
-      --surface-2: #efe8de;
-      --ink: #2c1d13;
-      --muted: #6b5647;
-      --line: #dfd4c5;
-      --navy: #4a2e1b;
-      --navy-2: #362113;
-      --crimson: #5c3922;
-      --crimson-2: #3d2414;
-      --gold: #cbb49d;
-      --gold-bright: #e7d8c7;
-      --gold-soft: #efe6da;
-      --turf: #6d4b33;
+      --bg: var(--sr-bg);
+      --surface: var(--sr-surface);
+      --surface-2: var(--sr-surface-2);
+      --ink: var(--sr-ink);
+      --muted: var(--sr-muted);
+      --line: var(--sr-line);
+      --navy: var(--sr-brown);
+      --navy-2: var(--sr-brown-dark);
+      --crimson: var(--sr-primary);
+      --crimson-2: var(--sr-primary-dark);
+      --gold: var(--sr-champagne);
+      --gold-bright: var(--sr-champagne-bright);
+      --gold-soft: var(--sr-champagne-soft);
+      --turf: var(--sr-warm);
       --radius: 16px;
       --shadow: 0 8px 24px rgba(44, 29, 19, 0.08);
     }
@@ -101,39 +101,6 @@
       color: var(--ink);
       border-bottom: 1px solid var(--line);
       max-width: 100vw;
-    }
-    .brand-link {
-      text-decoration: none;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      line-height: 1;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .brand-top {
-      color: var(--navy);
-      font-weight: 900;
-      font-size: 19px;
-      letter-spacing: 0.07em;
-      padding: 0 2px;
-    }
-    .brand-rule {
-      width: 100%;
-      border-top: 2px solid var(--gold);
-      margin: 3px 0 4px;
-    }
-    .brand-bottom {
-      color: var(--gold);
-      background: transparent;
-      border: none;
-      border-radius: 0;
-      font-weight: 700;
-      font-size: 9.5px;
-      letter-spacing: 0.28em;
-      text-align: center;
-      padding-left: 0.28em;
     }
     .nav { display: flex; flex-wrap: wrap; gap: 5px; }
     .nav-btn {
@@ -724,6 +691,7 @@
       .hero { padding: 20px; }
     }
   </style>
+  <link rel="stylesheet" href="/brand.css?v=20270101" />
 </head>
 <body>
   <header class="topbar">
