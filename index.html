@@ -2187,11 +2187,11 @@
           let sortPriority = 1;
           if (mareBranch.code !== "UNKNOWN") {
             if (sameBranch) {
-              crossType = "Same Sire Line";
+              crossType = "Same Classified Branch";
               badgeClass = "badge linebred";
               sortPriority = 0;
             } else {
-              crossType = "Outcross Line";
+              crossType = "Different Classified Branch";
               badgeClass = "badge";
               sortPriority = 2;
             }
@@ -2220,8 +2220,8 @@
       }
 
       summaryEl.textContent = mareBranch.code !== "UNKNOWN"
-        ? `Stallion Power shortlist for Broodmare "${mareName}" (Dam Sire Branch: ${mareBranch.label}) — prioritizing outcross tail-male lines:`
-        : `Stallion Power shortlist for Broodmare "${mareName}" (enter a broodmare sire above to compare outcross vs. line-breeding branches):`;
+        ? `Stallion Power shortlist for Broodmare "${mareName}" (Dam Sire Branch: ${mareBranch.label}) — prioritizing candidates in different classified sire-line groups:`
+        : `Stallion Power shortlist for Broodmare "${mareName}" (enter a broodmare sire above to compare classified sire-line groups):`;
       const safeMare = `${mareName}${mareNick ? ` (by ${mareNick})` : ""}`;
       gridEl.innerHTML = matches.map(({ s, idx, sireBranch, profile, crossType, badgeClass }) =>
         `<article class="card interactive" tabindex="0" role="button" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))"><div><div class="card-top"><span class="card-title">${escapeHtml(s.name)}</span><span class="${badgeClass}">${escapeHtml(crossType)}</span></div><p class="meta" style="margin-top: 4px;">${escapeHtml(s.farm)} · ${escapeHtml(s.region)}</p><p class="meta" style="margin-top: 4px; font-size: 12px;"><strong>Line:</strong> ${escapeHtml(sireBranch.label)} · <strong>Profile:</strong> ${escapeHtml(profile)}</p><p class="fee-line" style="margin-top: 6px;">${escapeHtml(s.fee)}</p></div><button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); inquireAboutStallion(${idx}, ${JSON.stringify(safeMare)})">Inquire &rsaquo;</button></article>`
