@@ -1,0 +1,5 @@
+# The owner's backup remains available but is excluded from search results.
+/index.backup
+  X-Robots-Tag: noindex, nofollow
+/index.backup.html
+  X-Robots-Tag: noindex, nofollow

@@ -1,1 +1,31 @@
-
+# Consolidate duplicate/legacy stallion routes to the preferred live URLs.
+/stallions/american-pharoah.html /stallions/american-pharoah/ 301
+/stallions/candy-ride.html /stallions/candy-ride/ 301
+/stallions/city-of-light/ /stallions/city-of-light 301
+/stallions/city-of-light/index.html /stallions/city-of-light 301
+/stallions/constitution.html /stallions/constitution/ 301
+/stallions/curlin.html /stallions/curlin/ 301
+/stallions/essential-quality.html /stallions/essential-quality/ 301
+/stallions/flightline/good-magic/ /stallions/good-magic 301
+/stallions/flightline/good-magic/index.html /stallions/good-magic 301
+/stallions/flightline/good-magic/life-is-good/ /stallions/life-is-good 301
+/stallions/flightline/good-magic/life-is-good/index.html /stallions/life-is-good 301
+/stallions/flightline.html /stallions/flightline/ 301
+/stallions/gun-runner.html /stallions/gun-runner/ 301
+/stallions/kantharos.html /stallions/kantharos/ 301
+/stallions/into-mischief/ /stallions/into-mischief 301
+/stallions/into-mischief/index.html /stallions/into-mischief 301
+/stallions/justify/ /stallions/justify 301
+/stallions/justify/index.html /stallions/justify 301
+/stallions/liams-map.html /stallions/liams-map/ 301
+/stallions/medaglia-doro.html /stallions/medaglia-doro/ 301
+/stallions/mckinzie.html /stallions/mckinzie/ 301
+/stallions/not-this-time/ /stallions/not-this-time 301
+/stallions/not-this-time/index.html /stallions/not-this-time 301
+/stallions/nyquist.html /stallions/nyquist/ 301
+/stallions/practical-joke/ /stallions/practical-joke 301
+/stallions/practical-joke/index.html /stallions/practical-joke 301
+/stallions/quality-road.html /stallions/quality-road/ 301
+/stallions/tapit.html /stallions/tapit/ 301
+/stallions/twirling-candy/ /stallions/twirling-candy 301
+/stallions/twirling-candy/index.html /stallions/twirling-candy 301

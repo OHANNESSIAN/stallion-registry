@@ -1,4 +1,4 @@
-// Sourced regional directory expansion — 2027-01-01. Season labels are explicit; no inferred FX, earnings or availability.
+// Sourced regional directory expansion — 2027-01-01. Explicit season labels.
 window.REGISTRY_EXPANSION = {
   "stallions": [
     {
@@ -10,7 +10,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.haraselparaisoargentina.com/padrillos-2026",
-      "profileUrl": "/stallions/angiolo.html",
+      "profileUrl": "/stallions/angiolo",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -22,7 +22,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.haraselparaisoargentina.com/padrillos-2026",
-      "profileUrl": "/stallions/el-musical.html",
+      "profileUrl": "/stallions/el-musical",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -34,7 +34,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.haraselparaisoargentina.com/padrillos-2026",
-      "profileUrl": "/stallions/ex-minister.html",
+      "profileUrl": "/stallions/ex-minister",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -46,7 +46,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.haraselparaisoargentina.com/padrillos-2026",
-      "profileUrl": "/stallions/il-campione.html",
+      "profileUrl": "/stallions/il-campione",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -58,7 +58,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.haraselparaisoargentina.com/padrillos-2026",
-      "profileUrl": "/stallions/le-blues.html",
+      "profileUrl": "/stallions/le-blues",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -70,7 +70,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.haraselparaisoargentina.com/padrillos-2026",
-      "profileUrl": "/stallions/luthier-blues.html",
+      "profileUrl": "/stallions/luthier-blues",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -82,7 +82,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.haraselparaisoargentina.com/padrillos-2026",
-      "profileUrl": "/stallions/master-of-hounds.html",
+      "profileUrl": "/stallions/master-of-hounds",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -94,7 +94,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.haraselparaisoargentina.com/padrillos-2026",
-      "profileUrl": "/stallions/mootasadir.html",
+      "profileUrl": "/stallions/mootasadir",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -106,7 +106,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.haraselparaisoargentina.com/padrillos-2026",
-      "profileUrl": "/stallions/springdom.html",
+      "profileUrl": "/stallions/springdom",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -118,7 +118,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.haraselparaisoargentina.com/padrillos-2026",
-      "profileUrl": "/stallions/strategos.html",
+      "profileUrl": "/stallions/strategos",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -130,7 +130,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://haraslapasion.com/padrillos",
-      "profileUrl": "/stallions/gouverneur-morris.html",
+      "profileUrl": "/stallions/gouverneur-morris",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -142,7 +142,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://haraslapasion.com/padrillos",
-      "profileUrl": "/stallions/hiper-happy.html",
+      "profileUrl": "/stallions/hiper-happy",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -154,7 +154,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://haraslapasion.com/padrillos",
-      "profileUrl": "/stallions/il-mercato.html",
+      "profileUrl": "/stallions/il-mercato",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -166,7 +166,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://haraslapasion.com/padrillos",
-      "profileUrl": "/stallions/king-guillermo.html",
+      "profileUrl": "/stallions/king-guillermo",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -178,7 +178,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://haraslapasion.com/padrillos",
-      "profileUrl": "/stallions/mutasaabeq.html",
+      "profileUrl": "/stallions/mutasaabeq",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -190,7 +190,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://haraslapasion.com/padrillos",
-      "profileUrl": "/stallions/red-route-one.html",
+      "profileUrl": "/stallions/red-route-one",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -202,7 +202,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://pasionturfistica.com.ar/seis-estrellas-en-las-padrilleras-de-haras-vacacion/",
-      "profileUrl": "/stallions/fortify.html",
+      "profileUrl": "/stallions/fortify",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -214,7 +214,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://pasionturfistica.com.ar/seis-estrellas-en-las-padrilleras-de-haras-vacacion/",
-      "profileUrl": "/stallions/remote.html",
+      "profileUrl": "/stallions/remote",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -226,7 +226,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://pasionturfistica.com.ar/seis-estrellas-en-las-padrilleras-de-haras-vacacion/",
-      "profileUrl": "/stallions/hi-happy.html",
+      "profileUrl": "/stallions/hi-happy",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -238,7 +238,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://pasionturfistica.com.ar/seis-estrellas-en-las-padrilleras-de-haras-vacacion/",
-      "profileUrl": "/stallions/cityscape.html",
+      "profileUrl": "/stallions/cityscape",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -250,7 +250,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://pasionturfistica.com.ar/seis-estrellas-en-las-padrilleras-de-haras-vacacion/",
-      "profileUrl": "/stallions/satono-flag.html",
+      "profileUrl": "/stallions/satono-flag",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -262,7 +262,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://pasionturfistica.com.ar/seis-estrellas-en-las-padrilleras-de-haras-vacacion/",
-      "profileUrl": "/stallions/disarm.html",
+      "profileUrl": "/stallions/disarm",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -274,7 +274,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://criaderosar.com.ar/criaderos/haras-firmamento-mar-del-plata",
-      "profileUrl": "/stallions/the-great-day.html",
+      "profileUrl": "/stallions/the-great-day",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -286,7 +286,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://criaderosar.com.ar/criaderos/haras-firmamento-mar-del-plata",
-      "profileUrl": "/stallions/maxfield-argentina.html",
+      "profileUrl": "/stallions/maxfield-argentina",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -298,7 +298,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://criaderosar.com.ar/criaderos/haras-firmamento-mar-del-plata",
-      "profileUrl": "/stallions/slow-down-andy.html",
+      "profileUrl": "/stallions/slow-down-andy",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -310,7 +310,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://criaderosar.com.ar/criaderos/haras-carampangue-san-antonio-de-areco",
-      "profileUrl": "/stallions/senor-candy.html",
+      "profileUrl": "/stallions/senor-candy",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -322,7 +322,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://criaderosar.com.ar/criaderos/haras-carampangue-san-antonio-de-areco",
-      "profileUrl": "/stallions/ivar.html",
+      "profileUrl": "/stallions/ivar",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -334,7 +334,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://criaderosar.com.ar/criaderos/haras-carampangue-san-antonio-de-areco",
-      "profileUrl": "/stallions/simplification.html",
+      "profileUrl": "/stallions/simplification",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -346,7 +346,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://criaderosar.com.ar/criaderos/haras-carampangue-san-antonio-de-areco",
-      "profileUrl": "/stallions/forge.html",
+      "profileUrl": "/stallions/forge",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -358,7 +358,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://criaderosar.com.ar/criaderos/haras-carampangue-san-antonio-de-areco",
-      "profileUrl": "/stallions/suggestive-boy.html",
+      "profileUrl": "/stallions/suggestive-boy",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -370,7 +370,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://criaderosar.com.ar/criaderos/haras-carampangue-san-antonio-de-areco",
-      "profileUrl": "/stallions/seek-again.html",
+      "profileUrl": "/stallions/seek-again",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -382,7 +382,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://criaderosar.com.ar/criaderos/haras-la-leyenda-san-antonio-de-areco",
-      "profileUrl": "/stallions/capensis.html",
+      "profileUrl": "/stallions/capensis",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -394,7 +394,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://criaderosar.com.ar/criaderos/haras-la-leyenda-san-antonio-de-areco",
-      "profileUrl": "/stallions/marsalis.html",
+      "profileUrl": "/stallions/marsalis",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -406,7 +406,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://criaderosar.com.ar/criaderos/haras-la-leyenda-san-antonio-de-areco",
-      "profileUrl": "/stallions/cima-de-triomphe.html",
+      "profileUrl": "/stallions/cima-de-triomphe",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -418,7 +418,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://criaderosar.com.ar/criaderos/haras-la-leyenda-san-antonio-de-areco",
-      "profileUrl": "/stallions/lucullan.html",
+      "profileUrl": "/stallions/lucullan",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -430,7 +430,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://criaderosar.com.ar/criaderos/haras-la-leyenda-san-antonio-de-areco",
-      "profileUrl": "/stallions/storm-embrujado.html",
+      "profileUrl": "/stallions/storm-embrujado",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -442,7 +442,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.newgate.com.au/request-a-season/",
-      "profileUrl": "/stallions/artorius.html",
+      "profileUrl": "/stallions/artorius",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -454,7 +454,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.newgate.com.au/request-a-season/",
-      "profileUrl": "/stallions/brutal.html",
+      "profileUrl": "/stallions/brutal",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -466,7 +466,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.newgate.com.au/request-a-season/",
-      "profileUrl": "/stallions/capitalist.html",
+      "profileUrl": "/stallions/capitalist",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -478,7 +478,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.newgate.com.au/request-a-season/",
-      "profileUrl": "/stallions/cosmic-force.html",
+      "profileUrl": "/stallions/cosmic-force",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -490,7 +490,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.newgate.com.au/request-a-season/",
-      "profileUrl": "/stallions/extreme-choice.html",
+      "profileUrl": "/stallions/extreme-choice",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -502,7 +502,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.newgate.com.au/request-a-season/",
-      "profileUrl": "/stallions/in-the-congo.html",
+      "profileUrl": "/stallions/in-the-congo",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -514,7 +514,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.newgate.com.au/request-a-season/",
-      "profileUrl": "/stallions/kings-gambit.html",
+      "profileUrl": "/stallions/kings-gambit",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -526,7 +526,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.newgate.com.au/request-a-season/",
-      "profileUrl": "/stallions/ozzmosis.html",
+      "profileUrl": "/stallions/ozzmosis",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -538,7 +538,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.newgate.com.au/request-a-season/",
-      "profileUrl": "/stallions/profiteer.html",
+      "profileUrl": "/stallions/profiteer",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -550,7 +550,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.newgate.com.au/request-a-season/",
-      "profileUrl": "/stallions/russian-revolution.html",
+      "profileUrl": "/stallions/russian-revolution",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -562,7 +562,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.newgate.com.au/request-a-season/",
-      "profileUrl": "/stallions/state-of-rest.html",
+      "profileUrl": "/stallions/state-of-rest",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -574,7 +574,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.newgate.com.au/request-a-season/",
-      "profileUrl": "/stallions/stay-inside.html",
+      "profileUrl": "/stallions/stay-inside",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -586,7 +586,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.newgate.com.au/request-a-season/",
-      "profileUrl": "/stallions/tassort.html",
+      "profileUrl": "/stallions/tassort",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -598,7 +598,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.newgate.com.au/request-a-season/",
-      "profileUrl": "/stallions/tiger-of-malay.html",
+      "profileUrl": "/stallions/tiger-of-malay",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -610,7 +610,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.newgate.com.au/request-a-season/",
-      "profileUrl": "/stallions/wild-ruler.html",
+      "profileUrl": "/stallions/wild-ruler",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -622,7 +622,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.newgate.com.au/request-a-season/",
-      "profileUrl": "/stallions/wodeton.html",
+      "profileUrl": "/stallions/wodeton",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -634,7 +634,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://arrowfield.com.au/news/the-autumn-sun-heads-2026-arrowfield-roster/",
-      "profileUrl": "/stallions/the-autumn-sun.html",
+      "profileUrl": "/stallions/the-autumn-sun",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -646,7 +646,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://arrowfield.com.au/news/the-autumn-sun-heads-2026-arrowfield-roster/",
-      "profileUrl": "/stallions/dundeel.html",
+      "profileUrl": "/stallions/dundeel",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -658,7 +658,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://arrowfield.com.au/news/the-autumn-sun-heads-2026-arrowfield-roster/",
-      "profileUrl": "/stallions/castelvecchio.html",
+      "profileUrl": "/stallions/castelvecchio",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -670,7 +670,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://arrowfield.com.au/news/the-autumn-sun-heads-2026-arrowfield-roster/",
-      "profileUrl": "/stallions/hitotsu.html",
+      "profileUrl": "/stallions/hitotsu",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -682,7 +682,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.breednet.com.au/news/47494/coolmore-australia-announces-2026-service-fees",
-      "profileUrl": "/stallions/home-affairs.html",
+      "profileUrl": "/stallions/home-affairs",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -694,7 +694,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.breednet.com.au/news/47494/coolmore-australia-announces-2026-service-fees",
-      "profileUrl": "/stallions/super-seth.html",
+      "profileUrl": "/stallions/super-seth",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -706,7 +706,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.breednet.com.au/stud/australia/yulong-stud",
-      "profileUrl": "/stallions/diatonic.html",
+      "profileUrl": "/stallions/diatonic",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -718,7 +718,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.breednet.com.au/stud/australia/yulong-stud",
-      "profileUrl": "/stallions/first-settler.html",
+      "profileUrl": "/stallions/first-settler",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -730,7 +730,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.breednet.com.au/stud/australia/yulong-stud",
-      "profileUrl": "/stallions/growing-empire.html",
+      "profileUrl": "/stallions/growing-empire",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -742,7 +742,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.breednet.com.au/stud/australia/yulong-stud",
-      "profileUrl": "/stallions/grunt.html",
+      "profileUrl": "/stallions/grunt",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -754,7 +754,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.breednet.com.au/stud/australia/yulong-stud",
-      "profileUrl": "/stallions/panthalassa.html",
+      "profileUrl": "/stallions/panthalassa",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -766,7 +766,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.breednet.com.au/stud/australia/yulong-stud",
-      "profileUrl": "/stallions/pierata.html",
+      "profileUrl": "/stallions/pierata",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -778,7 +778,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.breednet.com.au/stud/australia/yulong-stud",
-      "profileUrl": "/stallions/tagaloa.html",
+      "profileUrl": "/stallions/tagaloa",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -790,7 +790,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.breednet.com.au/stud/australia/yulong-stud",
-      "profileUrl": "/stallions/vinrock.html",
+      "profileUrl": "/stallions/vinrock",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -802,7 +802,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.breednet.com.au/stud/australia/yulong-stud",
-      "profileUrl": "/stallions/written-tycoon.html",
+      "profileUrl": "/stallions/written-tycoon",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -814,7 +814,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.breednet.com.au/news/47600/vinery-announce-2026-fees-",
-      "profileUrl": "/stallions/ole-kirk.html",
+      "profileUrl": "/stallions/ole-kirk",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -826,7 +826,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.breednet.com.au/news/47600/vinery-announce-2026-fees-",
-      "profileUrl": "/stallions/farnan.html",
+      "profileUrl": "/stallions/farnan",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -838,7 +838,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.breednet.com.au/news/47600/vinery-announce-2026-fees-",
-      "profileUrl": "/stallions/captivant.html",
+      "profileUrl": "/stallions/captivant",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -850,7 +850,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.breednet.com.au/news/47600/vinery-announce-2026-fees-",
-      "profileUrl": "/stallions/tropicus.html",
+      "profileUrl": "/stallions/tropicus",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -862,7 +862,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.breednet.com.au/news/47919/aquis-stallions-announce-2026-fees",
-      "profileUrl": "/stallions/prost.html",
+      "profileUrl": "/stallions/prost",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -874,7 +874,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://waikatostud.com/waikato-stud-reveals-stallion-fees-for-2026/",
-      "profileUrl": "/stallions/ardrossan.html",
+      "profileUrl": "/stallions/ardrossan",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -886,7 +886,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://waikatostud.com/waikato-stud-reveals-stallion-fees-for-2026/",
-      "profileUrl": "/stallions/ocean-park.html",
+      "profileUrl": "/stallions/ocean-park",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -898,7 +898,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://waikatostud.com/waikato-stud-reveals-stallion-fees-for-2026/",
-      "profileUrl": "/stallions/banquo.html",
+      "profileUrl": "/stallions/banquo",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -910,7 +910,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://waikatostud.com/waikato-stud-reveals-stallion-fees-for-2026/",
-      "profileUrl": "/stallions/noverre.html",
+      "profileUrl": "/stallions/noverre",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -922,7 +922,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://waikatostud.com/waikato-stud-reveals-stallion-fees-for-2026/",
-      "profileUrl": "/stallions/return-to-conquer.html",
+      "profileUrl": "/stallions/return-to-conquer",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -934,7 +934,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.cambridgestud.co.nz/stallions?24cd95c0_page=1",
-      "profileUrl": "/stallions/almanzor-new-zealand.html",
+      "profileUrl": "/stallions/almanzor-new-zealand",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -946,7 +946,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.cambridgestud.co.nz/stallions?24cd95c0_page=1",
-      "profileUrl": "/stallions/chaldean-new-zealand.html",
+      "profileUrl": "/stallions/chaldean-new-zealand",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -958,7 +958,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.cambridgestud.co.nz/stallions?24cd95c0_page=1",
-      "profileUrl": "/stallions/charyn.html",
+      "profileUrl": "/stallions/charyn",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -970,7 +970,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.cambridgestud.co.nz/stallions?24cd95c0_page=1",
-      "profileUrl": "/stallions/embellish.html",
+      "profileUrl": "/stallions/embellish",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -982,7 +982,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.cambridgestud.co.nz/stallions?24cd95c0_page=1",
-      "profileUrl": "/stallions/hello-youmzain.html",
+      "profileUrl": "/stallions/hello-youmzain",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -994,7 +994,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.cambridgestud.co.nz/stallions?24cd95c0_page=1",
-      "profileUrl": "/stallions/sword-of-state.html",
+      "profileUrl": "/stallions/sword-of-state",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1006,7 +1006,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.richhillstud.co.nz/",
-      "profileUrl": "/stallions/ace-high.html",
+      "profileUrl": "/stallions/ace-high",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1018,7 +1018,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.richhillstud.co.nz/",
-      "profileUrl": "/stallions/proisir.html",
+      "profileUrl": "/stallions/proisir",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1030,7 +1030,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.richhillstud.co.nz/",
-      "profileUrl": "/stallions/satono-aladdin.html",
+      "profileUrl": "/stallions/satono-aladdin",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1042,7 +1042,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.richhillstud.co.nz/",
-      "profileUrl": "/stallions/shocking.html",
+      "profileUrl": "/stallions/shocking",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1054,7 +1054,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://www.nzthoroughbred.co.nz/stallions-at-stud/",
-      "profileUrl": "/stallions/el-roca.html",
+      "profileUrl": "/stallions/el-roca",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1066,7 +1066,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://www.nzthoroughbred.co.nz/stallions-at-stud/",
-      "profileUrl": "/stallions/redwood.html",
+      "profileUrl": "/stallions/redwood",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1078,7 +1078,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://www.nzthoroughbred.co.nz/stallions-at-stud/",
-      "profileUrl": "/stallions/swiss-ace.html",
+      "profileUrl": "/stallions/swiss-ace",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1090,7 +1090,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://www.nzthoroughbred.co.nz/stallions-at-stud/",
-      "profileUrl": "/stallions/tarzino.html",
+      "profileUrl": "/stallions/tarzino",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1102,7 +1102,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://www.nzthoroughbred.co.nz/stallions-at-stud/",
-      "profileUrl": "/stallions/divine-prophet.html",
+      "profileUrl": "/stallions/divine-prophet",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1114,7 +1114,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://www.nzthoroughbred.co.nz/stallions-at-stud/",
-      "profileUrl": "/stallions/santos.html",
+      "profileUrl": "/stallions/santos",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1126,7 +1126,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://www.nzthoroughbred.co.nz/stallions-at-stud/",
-      "profileUrl": "/stallions/wrote.html",
+      "profileUrl": "/stallions/wrote",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1138,7 +1138,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.theoaksstud.co.nz/page/stallions/",
-      "profileUrl": "/stallions/the-chosen-one.html",
+      "profileUrl": "/stallions/the-chosen-one",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1150,7 +1150,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.theoaksstud.co.nz/page/stallions/",
-      "profileUrl": "/stallions/u-s-navy-flag.html",
+      "profileUrl": "/stallions/u-s-navy-flag",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1162,7 +1162,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.windsorparkstud.co.nz/world-class-credentials-make-for-outstanding-roster",
-      "profileUrl": "/stallions/auguste-rodin.html",
+      "profileUrl": "/stallions/auguste-rodin",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1174,7 +1174,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.windsorparkstud.co.nz/world-class-credentials-make-for-outstanding-roster",
-      "profileUrl": "/stallions/profondo.html",
+      "profileUrl": "/stallions/profondo",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1186,7 +1186,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2026",
       "sourceUrl": "https://www.windsorparkstud.co.nz/world-class-credentials-make-for-outstanding-roster",
-      "profileUrl": "/stallions/vanbrugh.html",
+      "profileUrl": "/stallions/vanbrugh",
       "sourceNote": "2026 roster; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1198,7 +1198,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://www.nzthoroughbred.co.nz/stallions-at-stud/",
-      "profileUrl": "/stallions/ribchester.html",
+      "profileUrl": "/stallions/ribchester",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1210,7 +1210,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://www.nzthoroughbred.co.nz/stallions-at-stud/",
-      "profileUrl": "/stallions/dalghar.html",
+      "profileUrl": "/stallions/dalghar",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1222,7 +1222,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://www.nzthoroughbred.co.nz/stallions-at-stud/",
-      "profileUrl": "/stallions/eminent.html",
+      "profileUrl": "/stallions/eminent",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1234,7 +1234,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://www.nzthoroughbred.co.nz/stallions-at-stud/",
-      "profileUrl": "/stallions/preferment.html",
+      "profileUrl": "/stallions/preferment",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1246,7 +1246,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://www.nzthoroughbred.co.nz/stallions-at-stud/",
-      "profileUrl": "/stallions/savile-row.html",
+      "profileUrl": "/stallions/savile-row",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1258,7 +1258,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://www.nzthoroughbred.co.nz/stallions-at-stud/",
-      "profileUrl": "/stallions/armory.html",
+      "profileUrl": "/stallions/armory",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1270,7 +1270,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://www.nzthoroughbred.co.nz/stallions-at-stud/",
-      "profileUrl": "/stallions/savaglee.html",
+      "profileUrl": "/stallions/savaglee",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1282,7 +1282,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://www.nzthoroughbred.co.nz/stallions-at-stud/",
-      "profileUrl": "/stallions/whats-the-story.html",
+      "profileUrl": "/stallions/whats-the-story",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1294,7 +1294,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://www.nzthoroughbred.co.nz/stallions-at-stud/",
-      "profileUrl": "/stallions/king-of-comedy.html",
+      "profileUrl": "/stallions/king-of-comedy",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1306,7 +1306,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://www.nzthoroughbred.co.nz/stallions-at-stud/",
-      "profileUrl": "/stallions/staphanos.html",
+      "profileUrl": "/stallions/staphanos",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1318,7 +1318,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://www.nzthoroughbred.co.nz/stallions-at-stud/",
-      "profileUrl": "/stallions/sweynesse.html",
+      "profileUrl": "/stallions/sweynesse",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1330,7 +1330,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "listed",
       "sourceUrl": "https://www.nzthoroughbred.co.nz/stallions-at-stud/",
-      "profileUrl": "/stallions/the-foxes.html",
+      "profileUrl": "/stallions/the-foxes",
       "sourceNote": "Listed by source; 2027 standing and fees not yet confirmed"
     },
     {
@@ -1342,7 +1342,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2027",
       "sourceUrl": "https://galopponline.de/top/rubaiyat-wie-isfahan-champion-fuer-oschmann-und-faust-neue-taxe-steht/",
-      "profileUrl": "/stallions/rubaiyat.html",
+      "profileUrl": "/stallions/rubaiyat",
       "sourceNote": "Published 2027 roster; confirm availability"
     },
     {
@@ -1354,7 +1354,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2027",
       "sourceUrl": "https://galopponline.de/zucht/isfahan-deckt-2027-fuer-5-000-euro-in-ohlerweiherhof/",
-      "profileUrl": "/stallions/isfahan.html",
+      "profileUrl": "/stallions/isfahan",
       "sourceNote": "Published 2027 roster; confirm availability"
     },
     {
@@ -1366,7 +1366,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2027",
       "sourceUrl": "https://galopponline.de/zucht/decktaxe-von-zarak-sohn-straight-steht-fest-6-500-euro-im-gestuet-karlshof/",
-      "profileUrl": "/stallions/straight.html",
+      "profileUrl": "/stallions/straight",
       "sourceNote": "Published 2027 roster; confirm availability"
     },
     {
@@ -1378,7 +1378,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2027",
       "sourceUrl": "https://galopponline.de/top/2217911/",
-      "profileUrl": "/stallions/aali.html",
+      "profileUrl": "/stallions/aali",
       "sourceNote": "Published 2027 roster; confirm availability"
     },
     {
@@ -1390,7 +1390,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2027",
       "sourceUrl": "https://galopponline.de/top/2217911/",
-      "profileUrl": "/stallions/waldgeist.html",
+      "profileUrl": "/stallions/waldgeist",
       "sourceNote": "Published 2027 roster; confirm availability"
     },
     {
@@ -1402,7 +1402,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2027",
       "sourceUrl": "https://galopponline.de/top/2217911/",
-      "profileUrl": "/stallions/millowitsch.html",
+      "profileUrl": "/stallions/millowitsch",
       "sourceNote": "Published 2027 roster; confirm availability"
     },
     {
@@ -1414,7 +1414,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2027",
       "sourceUrl": "https://galopponline.de/top/2217911/",
-      "profileUrl": "/stallions/accon.html",
+      "profileUrl": "/stallions/accon",
       "sourceNote": "Published 2027 roster; confirm availability"
     },
     {
@@ -1426,7 +1426,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2027",
       "sourceUrl": "https://galopponline.de/top/2217911/",
-      "profileUrl": "/stallions/best-solution.html",
+      "profileUrl": "/stallions/best-solution",
       "sourceNote": "Published 2027 roster; confirm availability"
     },
     {
@@ -1438,7 +1438,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 0,
       "season": "2027",
       "sourceUrl": "https://galopponline.de/zucht/neu-in-erftmuehle-allenos-decktaxe-auf-2-500-euro-festgelegt/",
-      "profileUrl": "/stallions/alleno.html",
+      "profileUrl": "/stallions/alleno",
       "sourceNote": "Published 2027 roster; confirm availability"
     },
     {
@@ -1450,7 +1450,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 4000,
       "season": "2027",
       "sourceUrl": "https://www.theracingbiz.com/2026/11/17/northview-stallion-fees-hold-steady-for-2027/",
-      "profileUrl": "/stallions/post-time.html",
+      "profileUrl": "/stallions/post-time",
       "sourceNote": "Published 2027 roster; confirm availability"
     },
     {
@@ -1462,7 +1462,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 2500,
       "season": "2027",
       "sourceUrl": "https://www.theracingbiz.com/2026/11/17/northview-stallion-fees-hold-steady-for-2027/",
-      "profileUrl": "/stallions/endorsed.html",
+      "profileUrl": "/stallions/endorsed",
       "sourceNote": "Published 2027 roster; confirm availability"
     },
     {
@@ -1474,7 +1474,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 2500,
       "season": "2027",
       "sourceUrl": "https://www.theracingbiz.com/2026/11/17/northview-stallion-fees-hold-steady-for-2027/",
-      "profileUrl": "/stallions/engage.html",
+      "profileUrl": "/stallions/engage",
       "sourceNote": "Published 2027 roster; confirm availability"
     },
     {
@@ -1486,7 +1486,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 1000,
       "season": "2027",
       "sourceUrl": "https://www.theracingbiz.com/2026/11/17/northview-stallion-fees-hold-steady-for-2027/",
-      "profileUrl": "/stallions/first-mondays.html",
+      "profileUrl": "/stallions/first-mondays",
       "sourceNote": "Published 2027 roster; confirm availability"
     },
     {
@@ -1498,7 +1498,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 1000,
       "season": "2027",
       "sourceUrl": "https://www.theracingbiz.com/2026/11/17/northview-stallion-fees-hold-steady-for-2027/",
-      "profileUrl": "/stallions/galawi.html",
+      "profileUrl": "/stallions/galawi",
       "sourceNote": "Published 2027 roster; confirm availability"
     },
     {
@@ -1510,7 +1510,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 2500,
       "season": "2027",
       "sourceUrl": "https://www.theracingbiz.com/2026/11/17/northview-stallion-fees-hold-steady-for-2027/",
-      "profileUrl": "/stallions/golden-lad.html",
+      "profileUrl": "/stallions/golden-lad",
       "sourceNote": "Published 2027 roster; confirm availability"
     },
     {
@@ -1522,7 +1522,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 1500,
       "season": "2027",
       "sourceUrl": "https://www.theracingbiz.com/2026/11/17/northview-stallion-fees-hold-steady-for-2027/",
-      "profileUrl": "/stallions/uncle-lino.html",
+      "profileUrl": "/stallions/uncle-lino",
       "sourceNote": "Published 2027 roster; confirm availability"
     },
     {
@@ -1534,7 +1534,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 12500,
       "season": "2027",
       "sourceUrl": "https://walmacfarm.com/walmac-farm-announces-2027-stallion-roster-and-fees/",
-      "profileUrl": "/stallions/pappacap.html",
+      "profileUrl": "/stallions/pappacap",
       "sourceNote": "Published 2027 roster; confirm availability"
     },
     {
@@ -1546,7 +1546,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 10000,
       "season": "2027",
       "sourceUrl": "https://walmacfarm.com/walmac-farm-announces-2027-stallion-roster-and-fees/",
-      "profileUrl": "/stallions/stronghold.html",
+      "profileUrl": "/stallions/stronghold",
       "sourceNote": "Published 2027 roster; confirm availability"
     },
     {
@@ -1558,7 +1558,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 15000,
       "season": "2027",
       "sourceUrl": "https://www.nytbreeders.org/news/2026/11/23/mountain-view-farm-announces-2027-stud-fees-for-expanding-roster/",
-      "profileUrl": "/stallions/imagination.html",
+      "profileUrl": "/stallions/imagination",
       "sourceNote": "Published 2027 roster; confirm availability"
     },
     {
@@ -1570,7 +1570,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 8500,
       "season": "2027",
       "sourceUrl": "https://www.nytbreeders.org/news/2026/11/23/mountain-view-farm-announces-2027-stud-fees-for-expanding-roster/",
-      "profileUrl": "/stallions/leinster.html",
+      "profileUrl": "/stallions/leinster",
       "sourceNote": "Published 2027 roster; confirm availability"
     },
     {
@@ -1582,7 +1582,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 5000,
       "season": "2027",
       "sourceUrl": "https://www.nytbreeders.org/news/2026/11/23/mountain-view-farm-announces-2027-stud-fees-for-expanding-roster/",
-      "profileUrl": "/stallions/newgrange.html",
+      "profileUrl": "/stallions/newgrange",
       "sourceNote": "Published 2027 roster; confirm availability"
     },
     {
@@ -1594,7 +1594,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 2500,
       "season": "2027",
       "sourceUrl": "https://www.nytbreeders.org/news/2026/11/23/mountain-view-farm-announces-2027-stud-fees-for-expanding-roster/",
-      "profileUrl": "/stallions/fire-at-will.html",
+      "profileUrl": "/stallions/fire-at-will",
       "sourceNote": "Published 2027 roster; confirm availability"
     },
     {
@@ -1606,7 +1606,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 5000,
       "season": "2027",
       "sourceUrl": "https://www.louisianahorsemagazine.com/latest-news-1/creative-cause-copper-bullet-join-clear-creek-stud-stallion-roster",
-      "profileUrl": "/stallions/creative-cause.html",
+      "profileUrl": "/stallions/creative-cause",
       "sourceNote": "Published 2027 roster; confirm availability"
     },
     {
@@ -1618,7 +1618,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 3000,
       "season": "2027",
       "sourceUrl": "https://www.louisianahorsemagazine.com/latest-news-1/creative-cause-copper-bullet-join-clear-creek-stud-stallion-roster",
-      "profileUrl": "/stallions/copper-bullet.html",
+      "profileUrl": "/stallions/copper-bullet",
       "sourceNote": "Published 2027 roster; confirm availability"
     },
     {
@@ -1630,7 +1630,7 @@ window.REGISTRY_EXPANSION = {
       "feeUsd": 2000,
       "season": "2027",
       "sourceUrl": "https://www.countrylifefarm.com/stallion/provenance/",
-      "profileUrl": "/stallions/provenance.html",
+      "profileUrl": "/stallions/provenance",
       "sourceNote": "Published 2027 roster; confirm availability"
     }
   ],

@@ -123,3 +123,6 @@
   .sr-legacy header > .hamburger { width: 38px; height: 38px; gap: 5px; }
   .sr-legacy header > .hamburger span { width: 20px; height: 1.6px; background: var(--sr-ink); }
 }
+
+/* Crawlable contextual links on directory and profile pages. */
+.sr-related{display:block;border:1px solid var(--sr-line);border-radius:12px;background:var(--sr-surface);padding:16px;margin:20px 0 0;color:var(--sr-ink);font-size:14px}.sr-related strong{display:block;margin:0 0 9px}.sr-related>div{display:flex;flex-wrap:wrap;gap:8px 14px}.sr-related a{color:var(--sr-brown);text-decoration:underline;text-underline-offset:3px;font-weight:600;overflow-wrap:anywhere}.sr-related a:hover{color:var(--sr-primary)}
