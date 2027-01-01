@@ -53,20 +53,20 @@
   </script>
   <style>
     :root {
-      --bg: #f7f3ed;
-      --surface: #ffffff;
-      --surface-2: #efe8de;
-      --ink: #2c1d13;
-      --muted: #6b5647;
-      --line: #dfd4c5;
-      --navy: #4a2e1b;
-      --navy-2: #362113;
-      --crimson: #5c3922;
-      --crimson-2: #3d2414;
-      --gold: #cbb49d;
-      --gold-bright: #e7d8c7;
-      --gold-soft: #efe6da;
-      --turf: #6d4b33;
+      --bg: var(--sr-bg);
+      --surface: var(--sr-surface);
+      --surface-2: var(--sr-surface-2);
+      --ink: var(--sr-ink);
+      --muted: var(--sr-muted);
+      --line: var(--sr-line);
+      --navy: var(--sr-brown);
+      --navy-2: var(--sr-brown-dark);
+      --crimson: var(--sr-primary);
+      --crimson-2: var(--sr-primary-dark);
+      --gold: var(--sr-champagne);
+      --gold-bright: var(--sr-champagne-bright);
+      --gold-soft: var(--sr-champagne-soft);
+      --turf: var(--sr-warm);
       --radius: 16px;
       --shadow: 0 8px 24px rgba(44, 29, 19, 0.08);
     }
@@ -77,9 +77,9 @@
       background: var(--bg);
       color: var(--ink);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      overflow-x: hidden;
       max-width: 100%;
     }
+    body { overflow-x: clip; }
     button, input, select, textarea { font-family: inherit; }
     a { color: inherit; }
     h1, h2, h3, .section-head h2, .modal-head h3 {
@@ -101,39 +101,6 @@
       color: var(--ink);
       border-bottom: 1px solid var(--line);
       max-width: 100vw;
-    }
-    .brand-link {
-      text-decoration: none;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      line-height: 1;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .brand-top {
-      color: var(--navy);
-      font-weight: 900;
-      font-size: 19px;
-      letter-spacing: 0.07em;
-      padding: 0 2px;
-    }
-    .brand-rule {
-      width: 100%;
-      border-top: 2px solid var(--gold);
-      margin: 3px 0 4px;
-    }
-    .brand-bottom {
-      color: var(--gold);
-      background: transparent;
-      border: none;
-      border-radius: 0;
-      font-weight: 700;
-      font-size: 9.5px;
-      letter-spacing: 0.28em;
-      text-align: center;
-      padding-left: 0.28em;
     }
     .nav { display: flex; flex-wrap: wrap; gap: 5px; }
     .nav-btn {
@@ -405,6 +372,8 @@
     .hero-search .btn-primary:hover {
       background: var(--gold-bright);
     }
+    #stallionPowerSection .form-grid .btn-primary { background: var(--gold-soft); color: var(--navy); border-color: var(--gold); }
+    #stallionPowerSection .form-grid .btn-primary:hover { background: var(--gold-bright); }
     .btn-secondary {
       background: var(--surface);
       border-color: var(--line);
@@ -572,6 +541,8 @@
 
     /* Keep Stallion Power recommendation details readable on light cards. */
     #powerResultsGrid .card { color: #302218; }
+    #powerResultsGrid .card .btn-secondary { background: var(--surface); color: var(--navy); border-color: var(--line); }
+    #powerResultsGrid .card .btn-secondary:hover { background: var(--gold-soft); }
     #powerResultsGrid .card .meta,
     #powerResultsGrid .card .fee-line { color: #514238; }
     #powerResultsGrid .card .card-title { color: #2b1d15; }
@@ -724,6 +695,7 @@
       .hero { padding: 20px; }
     }
   </style>
+  <link rel="stylesheet" href="/brand.css?v=20270101" />
 </head>
 <body>
   <header class="topbar">
@@ -1272,27 +1244,120 @@
       }
     };
 
-    const CONFIRMED_STALLION_SLUGS = new Set([
-      "ace-impact", "al-kazeem", "almanzor", "american-pharoah", "annapolis", "ard-doon",
-      "baaeed", "baeza", "bated-breath", "blue-point", "bolt-doro", "bucchero", "calyx",
-      "camelot", "chaldean", "charlotte-stocker", "churchill", "city-of-light", "codys-wish",
-      "constitution", "curlin", "cyber-knife", "dark-angel", "daryz", "diego-velazquez",
-      "domoch", "dubawi", "duramente", "epiphaneia", "equinox", "essential-quality",
-      "fierceness", "fightline", "frankel", "fusaichi-pegasus", "ghaiyyath", "ghostzapper",
-      "gleneagles", "goldencents", "good-magic", "gun-runner", "hard-spun", "havana-grey",
-      "honor-code", "hukum", "imagination", "into-mischief", "journalism", "justify",
-      "kameko", "kantharos", "kind-of-blue", "kingman", "kizuna", "knightsbridge",
-      "kodiac", "le-havre", "liams-map", "life-is-good", "locked", "lope-de-vega",
-      "macleans-music", "magnitude", "maxfield", "mckinzie", "medaglia-doro", "mehmas",
-      "mendelssohn", "mindframe", "mineshaft", "mshawish", "munnings", "new-bay",
-      "night-of-thunder", "no-nay-never", "not-this-time", "nysos", "omaha-beach",
-      "palace-pier", "pappacap", "paynter", "pinatubo", "practical-joke", "quality-road",
-      "saudi-crown", "sea-the-stars", "seize-the-grey", "showcasing", "sierra-leone",
-      "siyouni", "sovereignty", "st-marks-basilica", "starman", "street-sense", "taiba",
-      "tapit", "ten-sovereigns", "teofilo", "tiz-the-law", "too-darn-hot", "twirling-candy",
-      "uncle-mo", "vekoma", "violence", "white-abarrio", "wise-approach", "wootton-bassett",
-      "yaupon", "zarak"
-    ]);
+    // Built from the actual populated profile files in the repository.
+    const STALLION_PROFILE_PATHS = Object.freeze({
+      "ace-impact": "/stallions/ace-impact.html",
+      "al-kazeem": "/stallions/al-kazeem.html",
+      "almanzor": "/stallions/almanzor.html",
+      "american-pharoah": "/stallions/american-pharoah/",
+      "annapolis": "/stallions/annapolis.html",
+      "ard-doon": "/stallions/ard-doon.html",
+      "baaeed": "/stallions/baaeed.html",
+      "baeza": "/stallions/baeza.html",
+      "bated-breath": "/stallions/bated-breath.html",
+      "blue-point": "/stallions/blue-point.html",
+      "bolt-doro": "/stallions/bolt-doro.html",
+      "bucchero": "/stallions/bucchero.html",
+      "calyx": "/stallions/calyx.html",
+      "camelot": "/stallions/camelot.html",
+      "candy-ride": "/stallions/candy-ride/",
+      "chaldean": "/stallions/chaldean.html",
+      "churchill": "/stallions/churchill.html",
+      "city-of-light": "/stallions/city-of-light.html",
+      "codys-wish": "/stallions/codys-wish.html",
+      "constitution": "/stallions/constitution/",
+      "curlin": "/stallions/curlin/",
+      "cyber-knife": "/stallions/cyber-knife.html",
+      "cyberknife": "/stallions/cyber-knife.html",
+      "dark-angel": "/stallions/dark-angel.html",
+      "daryz": "/stallions/daryz.html",
+      "diego-velazquez": "/stallions/diego-velazquez.html",
+      "dornoch": "/stallions/dornoch.html",
+      "dubawi": "/stallions/dubawi.html",
+      "duramente": "/stallions/duramente.html",
+      "epiphaneia": "/stallions/epiphaneia.html",
+      "equinox": "/stallions/equinox.html",
+      "essential-quality": "/stallions/essential-quality/",
+      "fierceness": "/stallions/fierceness.html",
+      "flightline": "/stallions/flightline/",
+      "frankel": "/stallions/frankel.html",
+      "fusaichi-pegasus": "/stallions/fusaichi-pegasus.html",
+      "ghaiyyath": "/stallions/ghaiyyath.html",
+      "ghostzapper": "/stallions/ghostzapper.html",
+      "gleneagles": "/stallions/gleneagles.html",
+      "goldencents": "/stallions/goldencents.html",
+      "good-magic": "/stallions/good-magic.html",
+      "gun-runner": "/stallions/gun-runner/",
+      "hard-spun": "/stallions/hard-spun.html",
+      "havana-grey": "/stallions/havana-grey.html",
+      "honor-code": "/stallions/honor-code.html",
+      "hukum": "/stallions/hukum.html",
+      "imagination": "/stallions/imagination.html",
+      "into-mischief": "/stallions/into-mischief.html",
+      "journalism": "/stallions/journalism.html",
+      "justify": "/stallions/justify.html",
+      "kameko": "/stallions/kameko.html",
+      "kantharos": "/stallions/kantharos/",
+      "kind-of-blue": "/stallions/kind-of-blue.html",
+      "kingman": "/stallions/kingman.html",
+      "kizuna": "/stallions/kizuna.html",
+      "knightsbridge": "/stallions/knightsbridge.html",
+      "kodiac": "/stallions/kodiac.html",
+      "le-havre": "/stallions/le-havre.html",
+      "liams-map": "/stallions/liams-map/",
+      "life-is-good": "/stallions/life-is-good.html",
+      "locked": "/stallions/locked.html",
+      "lope-de-vega": "/stallions/lope-de-vega.html",
+      "macleans-music": "/stallions/macleans-music.html",
+      "magnitude": "/stallions/magnitude.html",
+      "maxfield": "/stallions/maxfield.html",
+      "mckinzie": "/stallions/mckinzie/",
+      "medaglia-doro": "/stallions/medaglia-doro/",
+      "mehmas": "/stallions/mehmas.html",
+      "mendelssohn": "/stallions/mendelssohn.html",
+      "mindframe": "/stallions/mindframe.html",
+      "mineshaft": "/stallions/mineshaft.html",
+      "mshawish": "/stallions/mshawish.html",
+      "munnings": "/stallions/munnings.html",
+      "new-bay": "/stallions/new-bay.html",
+      "night-of-thunder": "/stallions/night-of-thunder.html",
+      "no-nay-never": "/stallions/no-nay-never.html",
+      "not-this-time": "/stallions/not-this-time.html",
+      "nyquist": "/stallions/nyquist/",
+      "nysos": "/stallions/nysos.html",
+      "omaha-beach": "/stallions/omaha-beach.html",
+      "palace-pier": "/stallions/palace-pier.html",
+      "pappacap": "/stallions/pappacap.html",
+      "paynter": "/stallions/paynter.html",
+      "pinatubo": "/stallions/pinatubo.html",
+      "practical-joke": "/stallions/practical-joke.html",
+      "quality-road": "/stallions/quality-road/",
+      "saudi-crown": "/stallions/saudi-crown.html",
+      "sea-the-stars": "/stallions/sea-the-stars.html",
+      "seize-the-grey": "/stallions/seize-the-grey.html",
+      "showcasing": "/stallions/showcasing.html",
+      "sierra-leone": "/stallions/sierra-leone.html",
+      "siyouni": "/stallions/siyouni.html",
+      "sovereignty": "/stallions/sovereignty.html",
+      "st-marks-basilica": "/stallions/st-marks-basilica.html",
+      "starman": "/stallions/starman.html",
+      "street-sense": "/stallions/street-sense.html",
+      "taiba": "/stallions/taiba.html",
+      "tapit": "/stallions/tapit/",
+      "ten-sovereigns": "/stallions/ten-sovereigns.html",
+      "teofilo": "/stallions/teofilo.html",
+      "tiz-the-law": "/stallions/tiz-the-law.html",
+      "too-darn-hot": "/stallions/too-darn-hot.html",
+      "twirling-candy": "/stallions/twirling-candy.html",
+      "uncle-mo": "/stallions/uncle-mo.html",
+      "vekoma": "/stallions/vekoma.html",
+      "violence": "/stallions/violence.html",
+      "white-abarrio": "/stallions/white-abarrio.html",
+      "wise-approach": "/stallions/wise-approach.html",
+      "wootton-bassett": "/stallions/wootton-bassett.html",
+      "yaupon": "/stallions/yaupon.html",
+      "zarak": "/stallions/zarak.html"
+    });
 
     function getStallionProfileUrl(name) {
       const base = String(name || "")
@@ -1301,13 +1366,9 @@
         .replace(/['’]/g, "")
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-+|-+$/g, "");
-      if (CONFIRMED_STALLION_SLUGS.has(base)) return `/stallions/${base}.html`;
-      if (base === "liam-s-map") return "/stallions/liams-map.html";
-      if (base === "cody-s-wish") return "/stallions/codys-wish.html";
-      if (base === "st-mark-s-basilica") return "/stallions/st-marks-basilica.html";
-      if (base === "medaglia-d-oro") return "/stallions/medaglia-d-oro.html";
-      if (base === "bolt-d-oro") return "/stallions/bolt-d-oro.html";
-      return "";
+      return Object.prototype.hasOwnProperty.call(STALLION_PROFILE_PATHS, base)
+        ? STALLION_PROFILE_PATHS[base]
+        : "";
     }
 
     const VALID_PAGES = ["home", "directory", "leaderboard", "farms", "tracker", "power", "submit"];
@@ -1859,6 +1920,7 @@
     }
 
     function handleCardKey(e, fn) {
+      if (e.target !== e.currentTarget) return;
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         fn();
@@ -1890,13 +1952,15 @@
         openStallionModal(idx);
         return;
       }
-      if (slug) window.location.href = `/stallions/${slug}`;
+      const profileUrl = getStallionProfileUrl(name);
+      if (profileUrl) window.location.href = profileUrl;
+      else if (slug) window.location.href = `/stallions/${slug}`;
     }
 
     function renderTrackerRow(item) {
       const badgeClass = item.type === "New 2027" ? "badge new27" : (item.type === "Fee Change" ? "badge featured" : "badge");
-      const profileHref = item.slug ? `/stallions/${escapeHtml(item.slug)}` : "#directory";
-      return `<div class="dir-row" tabindex="0" role="button" onclick="openStallionByName(${JSON.stringify(item.stallion)}, ${JSON.stringify(item.slug || "")})" onkeydown="handleCardKey(event, () => openStallionByName(${JSON.stringify(item.stallion)}, ${JSON.stringify(item.slug || "")}))"><div class="dir-left"><div class="dir-title-line"><span class="dir-name">${escapeHtml(item.stallion)}</span><span class="${badgeClass}">${escapeHtml(item.type)}</span><span class="dir-fee">${escapeHtml(item.change)}</span></div><div class="dir-sub">${escapeHtml(item.date)} &middot; ${escapeHtml(item.farm)} &middot; ${escapeHtml(item.region)} &middot; ${escapeHtml(item.sourceNote)}</div></div><div class="dir-right"><a class="tracker-item-link" href="${profileHref}" onclick="event.stopPropagation();">Profile</a></div></div>`;
+      const profileHref = getStallionProfileUrl(item.stallion) || (item.slug ? `/stallions/${escapeHtml(item.slug)}` : "#directory");
+      return `<div class="dir-row" tabindex="0" role="button" onclick="openStallionByName(${escapeHtml(JSON.stringify(item.stallion))}, ${escapeHtml(JSON.stringify(item.slug || ""))})" onkeydown="handleCardKey(event, () => openStallionByName(${escapeHtml(JSON.stringify(item.stallion))}, ${escapeHtml(JSON.stringify(item.slug || ""))}))"><div class="dir-left"><div class="dir-title-line"><span class="dir-name">${escapeHtml(item.stallion)}</span><span class="${badgeClass}">${escapeHtml(item.type)}</span><span class="dir-fee">${escapeHtml(item.change)}</span></div><div class="dir-sub">${escapeHtml(item.date)} &middot; ${escapeHtml(item.farm)} &middot; ${escapeHtml(item.region)} &middot; ${escapeHtml(item.sourceNote)}</div></div><div class="dir-right"><a class="tracker-item-link" href="${profileHref}" onclick="event.stopPropagation();">Profile</a></div></div>`;
     }
 
     function renderTrackerPreview() {
@@ -2224,7 +2288,7 @@
         : `Stallion Power shortlist for Broodmare "${mareName}" (enter a broodmare sire above to compare classified sire-line groups):`;
       const safeMare = `${mareName}${mareNick ? ` (by ${mareNick})` : ""}`;
       gridEl.innerHTML = matches.map(({ s, idx, sireBranch, profile, crossType, badgeClass }) =>
-        `<article class="card interactive" tabindex="0" role="button" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))"><div><div class="card-top"><span class="card-title">${escapeHtml(s.name)}</span><span class="${badgeClass}">${escapeHtml(crossType)}</span></div><p class="meta" style="margin-top: 4px;">${escapeHtml(s.farm)} · ${escapeHtml(s.region)}</p><p class="meta" style="margin-top: 4px; font-size: 12px;"><strong>Line:</strong> ${escapeHtml(sireBranch.label)} · <strong>Profile:</strong> ${escapeHtml(profile)}</p><p class="fee-line" style="margin-top: 6px;">${escapeHtml(s.fee)}</p></div><button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); inquireAboutStallion(${idx}, ${JSON.stringify(safeMare)})">Inquire &rsaquo;</button></article>`
+        `<article class="card interactive" tabindex="0" role="button" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))"><div><div class="card-top"><span class="card-title">${escapeHtml(s.name)}</span><span class="${badgeClass}">${escapeHtml(crossType)}</span></div><p class="meta" style="margin-top: 4px;">${escapeHtml(s.farm)} · ${escapeHtml(s.region)}</p><p class="meta" style="margin-top: 4px; font-size: 12px;"><strong>Line:</strong> ${escapeHtml(sireBranch.label)} · <strong>Profile:</strong> ${escapeHtml(profile)}</p><p class="fee-line" style="margin-top: 6px;">${escapeHtml(s.fee)}</p></div><button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); inquireAboutStallion(${idx}, ${escapeHtml(JSON.stringify(safeMare))})">Inquire &rsaquo;</button></article>`
       ).join("");
     }
 

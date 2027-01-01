@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="sr-legacy">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,25 +11,21 @@
   <meta property="og:description" content="Frankel stands at Banstead Manor Stud (Juddmonte), Newmarket, UK for £350,000 (excl. VAT) in 2027." />
   <meta property="og:url" content="https://stallionregistry.com/stallions/frankel.html" />
   <meta property="og:type" content="website" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23143326'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='30' fill='%23ffffff'>SR</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%234a2e1b'/><text x='16' y='21.5' text-anchor='middle' fill='%23cbb49d' font-size='13.5' font-weight='900' letter-spacing='0.5' font-family='Plus Jakarta Sans,Arial,sans-serif'>SR</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root { --red:#d60f26; --green:#0b5d2a; --green-dark:#143326; --bg:#fde7e5; --surface:#ffffff; --text:#18221e; --muted:#4f5d56; --border:#e4dfd5; }
+    :root { --red:var(--sr-primary); --green:var(--sr-brown); --green-dark:var(--sr-brown); --bg:var(--sr-bg); --surface:var(--sr-surface); --text:var(--sr-ink); --muted:var(--sr-muted); --border:var(--sr-line); }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:'Plus Jakarta Sans',-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
     header { background:var(--surface); border-bottom:1px solid var(--border); padding:12px 18px; display:flex; align-items:center; justify-content:space-between; }
-    .brand { text-decoration:none; display:inline-flex; flex-direction:column; align-items:center; line-height:1; }
-    .brand-top { color:var(--red); font-weight:900; font-size:20px; }
-    .brand-rule { width:100%; border-top:2px solid var(--red); margin:3px 0; }
-    .brand-bottom { color:var(--green); font-weight:700; font-size:9px; letter-spacing:3px; }
     .nav-links { display:flex; gap:12px; flex-wrap:wrap; font-size:13px; }
     .nav-links a { color:var(--green-dark); text-decoration:none; font-weight:700; }
     main { max-width:900px; margin:0 auto; padding:20px 14px 48px; }
     .hero { background:var(--green-dark); color:#fff; border-radius:12px; padding:24px 20px; margin-bottom:18px; }
     .hero h1 { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(2rem,5vw,2.6rem); line-height:1.1; margin-bottom:6px; }
-    .hero .sub { color:#dce9e2; font-size:14.5px; margin-bottom:14px; }
+    .hero .sub { color:var(--sr-champagne-bright); font-size:14.5px; margin-bottom:14px; }
     .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:18px; }
     .stat { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px; }
     .stat-label { font-size:11px; text-transform:uppercase; color:var(--muted); font-weight:700; letter-spacing:0.5px; }
@@ -43,11 +39,18 @@
     footer { max-width:900px; margin:0 auto 24px; padding:14px 16px; background:#fff; border:1px solid var(--border); border-radius:10px; font-size:12px; color:var(--muted); }
     footer a { color:var(--green-dark); text-decoration:none; font-weight:600; }
   </style>
+  <link rel="stylesheet" href="/brand.css?v=20270101" />
+  <meta name="theme-color" content="#4a2e1b" />
 </head>
 <body>
   <header>
     <a href="https://stallionregistry.com/" class="brand"><span class="brand-top">STALLION</span><span class="brand-rule"></span><span class="brand-bottom">REGISTRY</span></a>
     <nav class="nav-links"><a href="https://stallionregistry.com/country/england.html">England / UK Sires</a><a href="https://stallionregistry.com/#directory">Full Directory</a><a href="https://stallionregistry.com/#submit">Stud Inquiry</a></nav>
+  
+    <details class="sr-mobile-nav">
+      <summary aria-label="Navigation menu"><span></span><span></span><span></span></summary>
+      <nav class="sr-mobile-links" aria-label="Mobile navigation"><a href="https://stallionregistry.com/country/england.html">England / UK Sires</a><a href="https://stallionregistry.com/#directory">Full Directory</a><a href="https://stallionregistry.com/#submit">Stud Inquiry</a></nav>
+    </details>
   </header>
   <main>
     <section class="hero">
