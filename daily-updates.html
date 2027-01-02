@@ -140,6 +140,10 @@
 /* Direct access to the daily editorial edition on mobile. */
 .sr-brief-shortcut{display:none;white-space:nowrap;background:var(--sr-brown);color:white!important;font-size:12px;font-weight:750;text-decoration:none;padding:8px 10px;border-radius:8px;margin-left:auto;align-items:center;min-height:36px}
 @media(max-width:860px){.sr-brief-shortcut{display:inline-flex}.topbar{gap:8px!important}.sr-mobile-nav summary{width:44px;height:44px}.sr-mobile-links{max-height:calc(100dvh - 85px);overflow-y:auto;overscroll-behavior:contain}.sr-mobile-links a{padding:12px 10px;font-size:13px;min-height:44px}}@media(max-width:350px){.sr-brief-shortcut{padding:7px 6px;font-size:11px}}
+.mobile-dock{display:none}
+@media(max-width:860px){body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}.mobile-dock{position:fixed;bottom:0;left:0;right:0;z-index:35;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px 4px calc(5px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #dfd4c5;box-shadow:0 -4px 16px #2c1d1310}.mobile-dock a{display:flex;min-width:0;min-height:54px;align-items:center;justify-content:center;flex-direction:column;gap:3px;color:#6b5647;text-decoration:none;font-size:10px;font-weight:700;text-align:center;line-height:1.15;border-radius:8px;padding:5px 1px}.mobile-dock a[aria-current="page"]{background:#efe6da;color:#4a2e1b}.mobile-dock a:focus-visible{outline:2px solid #4a2e1b;outline-offset:-2px}}
+@media(max-width:350px){.mobile-dock a{font-size:9px}}
+
 </style>
   <link rel="stylesheet" href="/brand.css?v=20270101-seo" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%234a2e1b'/><text x='16' y='21.5' text-anchor='middle' fill='%23cbb49d' font-size='13.5' font-weight='900' letter-spacing='0.5' font-family='Plus Jakarta Sans,Arial,sans-serif'>SR</text></svg>" />
@@ -147,7 +151,7 @@
 <body>
     <header class="topbar">
     <a href="/" class="brand-link" aria-label="Stallion Registry home"><span class="brand-top">STALLION</span><span class="brand-rule"></span><span class="brand-bottom">REGISTRY</span></a>
-    <nav class="nav" aria-label="Primary Navigation"><a href="/#directory">Stallion Directory</a>
+    <nav class="nav" aria-label="Primary Navigation"><a href="/#search">Search</a><a href="/#compare">Compare</a><a href="/#directory">Stallion Directory</a>
       <a href="/bloodstock-brief">Daily Bloodstock Brief</a>
       <a href="/#leaderboard">Leading Sires</a>
       <a href="/#watchlist">My Watchlist</a>
@@ -159,7 +163,7 @@
     <a class="sr-brief-shortcut" href="/bloodstock-brief">Daily Brief</a>
     <details class="sr-mobile-nav">
       <summary aria-label="Navigation menu"><span></span><span></span><span></span></summary>
-      <nav class="sr-mobile-links" aria-label="Mobile navigation"><a href="/#directory">Stallion Directory</a>
+      <nav class="sr-mobile-links" aria-label="Mobile navigation"><a href="/#search">Search</a><a href="/#compare">Compare Stallions</a><a href="/#directory">Stallion Directory</a>
       <a href="/bloodstock-brief">Daily Bloodstock Brief</a>
       <a href="/#leaderboard">Leading Sires &amp; Rankings</a>
       <a href="/#watchlist">My Watchlist</a>
@@ -282,5 +286,6 @@
 
     renderLog();
   </script>
+<nav class="mobile-dock" aria-label="Quick navigation"><a href="/#home"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H15v-6H9v6H3z"/></svg><span>Home</span></a><a href="/#search"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search</span></a><a href="/#leaderboard"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V12h4v8m3 0V4h4v16m3 0v-9h4v9"/></svg><span>Rankings</span></a><a href="/bloodstock-brief"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><span>Daily Brief</span></a><a href="/#watchlist"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg><span>Watchlist</span></a></nav>
 </body>
 </html>
