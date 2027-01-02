@@ -590,6 +590,16 @@
     #page-leaderboard .section-head { margin-top: 16px; }
     .lb-intro { margin: 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.55; }
     .lb-controls { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: grid; gap: 14px; margin-bottom: 16px; box-shadow: var(--shadow); }
+    .daily-brief-teaser { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin: 18px 0; display: grid; gap: 12px; min-width: 0; box-shadow: 0 3px 10px rgba(44,29,19,.045); }
+    .daily-brief-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; }
+    .daily-brief-heading h2 { margin: 0; font-size: clamp(1.5rem,4vw,1.95rem); }
+    .daily-brief-date { color: var(--muted); font-size: 12px; font-weight: 700; }
+    .daily-brief-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)); gap: 9px; }
+    .daily-brief-item { display: block; min-width: 0; background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 12px; text-decoration: none; }
+    .daily-brief-item strong { display: block; font-size: 15px; line-height: 1.3; overflow-wrap: anywhere; }
+    .daily-brief-item span { display: block; color: var(--muted); font-size: 12px; margin-top: 5px; }
+    .daily-brief-item:hover, .daily-brief-item:focus-visible { border-color: var(--gold); text-decoration: underline; }
+    .daily-brief-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 9px; font-size: 12px; color: var(--muted); }
     .lb-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
     .lb-tab { width: 100%; min-width: 0; min-height: 47px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 9px; font-weight: 700; font-size: 13px; padding: 8px; cursor: pointer; line-height: 1.35; text-align: center; }
     .lb-tab[aria-pressed="true"] { color: #fff; background: var(--navy); border-color: var(--navy); }
@@ -856,6 +866,7 @@
           <div class="drawer-panel-links">
             <button type="button" class="drawer-link" onclick="navigate('tracker')">Open Tracker</button>
             <a class="drawer-link" href="/daily-updates">Daily Log</a>
+            <a class="drawer-link" href="/bloodstock-brief">Daily Bloodstock Brief</a>
           </div>
         </div>
       </div>
@@ -944,6 +955,15 @@
       </div>
 
       <div id="statsStrip" class="stats-strip"><span class="stats-item">344 Stallion Listings</span><span class="stats-item">99 Farm Listings</span><span class="stats-item">11 Countries &amp; Markets</span></div>
+      <section class="daily-brief-teaser" aria-labelledby="daily-brief-title">
+        <div class="daily-brief-heading"><h2 id="daily-brief-title">Daily Bloodstock Brief</h2><span class="daily-brief-date">Editorial edition · 2 Jan 2027</span></div>
+        <div class="daily-brief-list">
+          <a class="daily-brief-item" href="/bloodstock-brief#racing"><strong>Gun Runner’s daughter wins the Rampart</strong><span>Maria Louise · Gulfstream · US$77,500 winner’s share · 1 Jan</span></a>
+          <a class="daily-brief-item" href="/bloodstock-brief#auctions"><strong>Progeny auction highlights</strong><span>2026 weanlings, yearlings and two-year-olds in training</span></a>
+          <a class="daily-brief-item" href="/bloodstock-brief#calendar"><strong>Upcoming bloodstock sales</strong><span>Keeneland · 11–12 Jan; OBS · 26 Jan</span></a>
+        </div>
+        <div class="daily-brief-footer"><span>Selected results and source links · Not a live feed</span><a class="btn btn-sm btn-secondary" href="/bloodstock-brief">Read full brief &rarr;</a></div>
+      </section>
       <div class="seo-hub"><strong>Breeding directories and stud fees</strong><div class="seo-links"><a href="/stallion-directory">Thoroughbred Stallion Directory by Country</a><a href="/stud-farms">International Stud Farm Directory</a><a href="/2027-stud-fee-report">2027 Thoroughbred Stud Fees</a></div></div>
       <div class="seo-hub"><strong>Explore international breeding markets</strong><div class="seo-links"><a href="/country/argentina">Argentina · Padrillos y Haras</a><a href="/country/australia">Australia</a><a href="/country/new-zealand">New Zealand</a><a href="/country/germany">Germany</a></div></div>
 
