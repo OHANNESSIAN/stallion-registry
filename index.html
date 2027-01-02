@@ -709,6 +709,11 @@
     .compare-suggestion span{min-width:0;overflow-wrap:anywhere}
     .compare-picker .btn{min-height:40px}
     .compare-page-actions{display:flex;flex-wrap:wrap;gap:8px}
+    #detailModal .modal-card{gap:13px}
+    #modalFee:not(:empty){background:var(--gold-soft);padding:12px;border-radius:10px}
+    #detailModal .lb-detail-group{background:var(--bg)}
+    #detailModal .toolbar-actions{gap:8px}
+    #detailModal .toolbar-actions .btn,#detailModal .toolbar-actions .watch-toggle,#detailModal .toolbar-actions .compare-toggle{min-height:42px}
     #modalCompareLink[hidden],#compareNotice[hidden]{display:none!important}
     #compareNotice{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);z-index:100;background:var(--navy);color:white;padding:12px 15px;border-radius:10px;font-size:13px;font-weight:700;box-shadow:var(--shadow);text-align:center}
     @media(max-width:860px){#compareNotice{bottom:calc(80px + env(safe-area-inset-bottom,0px))}}
@@ -1172,6 +1177,7 @@
 
   <script src="/tracker-updates.js"></script>
   <script src="/data/registry-expansion.js?v=20270101-seo"></script>
+  <script src="/data/registry-core.js?v=20270102-profile"></script>
   <script>
     const WEB3FORMS_ACCESS_KEY = "55d58fb1-0132-4394-aa48-9c8842fa79f6";
     const STRIPE_LINKS = {
@@ -1249,268 +1255,6 @@
       }
     };
 
-    // Built from the actual populated profile files in the repository.
-    const STALLION_PROFILE_PATHS = Object.freeze({
-  "almanzor": "/stallions/almanzor",
-  "almanzor-new-zealand": "/stallions/almanzor-new-zealand",
-  "american-pharoah": "/stallions/american-pharoah/",
-  "ardrossan": "/stallions/ardrossan",
-  "armory": "/stallions/armory",
-  "annapolis": "/stallions/annapolis",
-  "alleno": "/stallions/alleno",
-  "aali": "/stallions/aali",
-  "ace-impact": "/stallions/ace-impact",
-  "ace-high": "/stallions/ace-high",
-  "al-kazeem": "/stallions/al-kazeem",
-  "accon": "/stallions/accon",
-  "ard-doon": "/stallions/ard-doon",
-  "angiolo": "/stallions/angiolo",
-  "bated-breath": "/stallions/bated-breath",
-  "bolt-doro": "/stallions/bolt-doro",
-  "calyx": "/stallions/calyx",
-  "best-solution": "/stallions/best-solution",
-  "auguste-rodin": "/stallions/auguste-rodin",
-  "baaeed": "/stallions/baaeed",
-  "capensis": "/stallions/capensis",
-  "baeza": "/stallions/baeza",
-  "bucchero": "/stallions/bucchero",
-  "brutal": "/stallions/brutal",
-  "banquo": "/stallions/banquo",
-  "artorius": "/stallions/artorius",
-  "blue-point": "/stallions/blue-point",
-  "camelot": "/stallions/camelot",
-  "candy-ride": "/stallions/candy-ride/",
-  "charyn": "/stallions/charyn",
-  "castelvecchio": "/stallions/castelvecchio",
-  "chaldean": "/stallions/chaldean",
-  "copper-bullet": "/stallions/copper-bullet",
-  "cityscape": "/stallions/cityscape",
-  "chaldean-new-zealand": "/stallions/chaldean-new-zealand",
-  "capitalist": "/stallions/capitalist",
-  "churchill": "/stallions/churchill",
-  "cima-de-triomphe": "/stallions/cima-de-triomphe",
-  "city-of-light": "/stallions/city-of-light",
-  "codys-wish": "/stallions/codys-wish",
-  "constitution": "/stallions/constitution/",
-  "captivant": "/stallions/captivant",
-  "disarm": "/stallions/disarm",
-  "cyber-knife": "/stallions/cyber-knife",
-  "diego-velazquez": "/stallions/diego-velazquez",
-  "cosmic-force": "/stallions/cosmic-force",
-  "dubawi": "/stallions/dubawi",
-  "dundeel": "/stallions/dundeel",
-  "dalghar": "/stallions/dalghar",
-  "divine-prophet": "/stallions/divine-prophet",
-  "creative-cause": "/stallions/creative-cause",
-  "diatonic": "/stallions/diatonic",
-  "duramente": "/stallions/duramente",
-  "curlin": "/stallions/curlin/",
-  "dornoch": "/stallions/dornoch",
-  "daryz": "/stallions/daryz",
-  "dark-angel": "/stallions/dark-angel",
-  "ex-minister": "/stallions/ex-minister",
-  "equinox": "/stallions/equinox",
-  "embellish": "/stallions/embellish",
-  "endorsed": "/stallions/endorsed",
-  "el-musical": "/stallions/el-musical",
-  "epiphaneia": "/stallions/epiphaneia",
-  "fire-at-will": "/stallions/fire-at-will",
-  "engage": "/stallions/engage",
-  "farnan": "/stallions/farnan",
-  "fierceness": "/stallions/fierceness",
-  "first-mondays": "/stallions/first-mondays",
-  "extreme-choice": "/stallions/extreme-choice",
-  "eminent": "/stallions/eminent",
-  "essential-quality": "/stallions/essential-quality/",
-  "el-roca": "/stallions/el-roca",
-  "ghaiyyath": "/stallions/ghaiyyath",
-  "frankel": "/stallions/frankel",
-  "forge": "/stallions/forge",
-  "gleneagles": "/stallions/gleneagles",
-  "golden-lad": "/stallions/golden-lad",
-  "goldencents": "/stallions/goldencents",
-  "fusaichi-pegasus": "/stallions/fusaichi-pegasus",
-  "galawi": "/stallions/galawi",
-  "fortify": "/stallions/fortify",
-  "first-settler": "/stallions/first-settler",
-  "flightline": "/stallions/flightline/",
-  "good-magic": "/stallions/good-magic",
-  "ghostzapper": "/stallions/ghostzapper",
-  "hard-spun": "/stallions/hard-spun",
-  "hiper-happy": "/stallions/hiper-happy",
-  "honor-code": "/stallions/honor-code",
-  "hello-youmzain": "/stallions/hello-youmzain",
-  "hi-happy": "/stallions/hi-happy",
-  "hitotsu": "/stallions/hitotsu",
-  "gun-runner": "/stallions/gun-runner/",
-  "hukum": "/stallions/hukum",
-  "gouverneur-morris": "/stallions/gouverneur-morris",
-  "il-mercato": "/stallions/il-mercato",
-  "home-affairs": "/stallions/home-affairs",
-  "growing-empire": "/stallions/growing-empire",
-  "il-campione": "/stallions/il-campione",
-  "havana-grey": "/stallions/havana-grey",
-  "grunt": "/stallions/grunt",
-  "into-mischief": "/stallions/into-mischief",
-  "king-guillermo": "/stallions/king-guillermo",
-  "isfahan": "/stallions/isfahan",
-  "in-the-congo": "/stallions/in-the-congo",
-  "kingman": "/stallions/kingman",
-  "ivar": "/stallions/ivar",
-  "king-of-comedy": "/stallions/king-of-comedy",
-  "kantharos": "/stallions/kantharos/",
-  "journalism": "/stallions/journalism",
-  "kameko": "/stallions/kameko",
-  "justify": "/stallions/justify",
-  "imagination": "/stallions/imagination",
-  "kind-of-blue": "/stallions/kind-of-blue",
-  "magnitude": "/stallions/magnitude",
-  "macleans-music": "/stallions/macleans-music",
-  "liams-map": "/stallions/liams-map/",
-  "le-havre": "/stallions/le-havre",
-  "lope-de-vega": "/stallions/lope-de-vega",
-  "knightsbridge": "/stallions/knightsbridge",
-  "kings-gambit": "/stallions/kings-gambit",
-  "kodiac": "/stallions/kodiac",
-  "le-blues": "/stallions/le-blues",
-  "lucullan": "/stallions/lucullan",
-  "locked": "/stallions/locked",
-  "luthier-blues": "/stallions/luthier-blues",
-  "life-is-good": "/stallions/life-is-good",
-  "leinster": "/stallions/leinster",
-  "kizuna": "/stallions/kizuna",
-  "marsalis": "/stallions/marsalis",
-  "mehmas": "/stallions/mehmas",
-  "mendelssohn": "/stallions/mendelssohn",
-  "mindframe": "/stallions/mindframe",
-  "munnings": "/stallions/munnings",
-  "maxfield-argentina": "/stallions/maxfield-argentina",
-  "mutasaabeq": "/stallions/mutasaabeq",
-  "maxfield": "/stallions/maxfield",
-  "mshawish": "/stallions/mshawish",
-  "master-of-hounds": "/stallions/master-of-hounds",
-  "mineshaft": "/stallions/mineshaft",
-  "millowitsch": "/stallions/millowitsch",
-  "medaglia-doro": "/stallions/medaglia-doro/",
-  "mootasadir": "/stallions/mootasadir",
-  "mckinzie": "/stallions/mckinzie/",
-  "no-nay-never": "/stallions/no-nay-never",
-  "newgrange": "/stallions/newgrange",
-  "nysos": "/stallions/nysos",
-  "palace-pier": "/stallions/palace-pier",
-  "nyquist": "/stallions/nyquist/",
-  "ocean-park": "/stallions/ocean-park",
-  "night-of-thunder": "/stallions/night-of-thunder",
-  "omaha-beach": "/stallions/omaha-beach",
-  "ozzmosis": "/stallions/ozzmosis",
-  "panthalassa": "/stallions/panthalassa",
-  "not-this-time": "/stallions/not-this-time",
-  "ole-kirk": "/stallions/ole-kirk",
-  "noverre": "/stallions/noverre",
-  "new-bay": "/stallions/new-bay",
-  "red-route-one": "/stallions/red-route-one",
-  "pierata": "/stallions/pierata",
-  "proisir": "/stallions/proisir",
-  "pinatubo": "/stallions/pinatubo",
-  "paynter": "/stallions/paynter",
-  "practical-joke": "/stallions/practical-joke",
-  "post-time": "/stallions/post-time",
-  "preferment": "/stallions/preferment",
-  "pappacap": "/stallions/pappacap",
-  "profondo": "/stallions/profondo",
-  "quality-road": "/stallions/quality-road/",
-  "profiteer": "/stallions/profiteer",
-  "prost": "/stallions/prost",
-  "provenance": "/stallions/provenance",
-  "remote": "/stallions/remote",
-  "return-to-conquer": "/stallions/return-to-conquer",
-  "satono-aladdin": "/stallions/satono-aladdin",
-  "rubaiyat": "/stallions/rubaiyat",
-  "russian-revolution": "/stallions/russian-revolution",
-  "seize-the-grey": "/stallions/seize-the-grey",
-  "savile-row": "/stallions/savile-row",
-  "saudi-crown": "/stallions/saudi-crown",
-  "satono-flag": "/stallions/satono-flag",
-  "santos": "/stallions/santos",
-  "redwood": "/stallions/redwood",
-  "seek-again": "/stallions/seek-again",
-  "ribchester": "/stallions/ribchester",
-  "sea-the-stars": "/stallions/sea-the-stars",
-  "savaglee": "/stallions/savaglee",
-  "shocking": "/stallions/shocking",
-  "starman": "/stallions/starman",
-  "sovereignty": "/stallions/sovereignty",
-  "stay-inside": "/stallions/stay-inside",
-  "simplification": "/stallions/simplification",
-  "springdom": "/stallions/springdom",
-  "showcasing": "/stallions/showcasing",
-  "state-of-rest": "/stallions/state-of-rest",
-  "slow-down-andy": "/stallions/slow-down-andy",
-  "sierra-leone": "/stallions/sierra-leone",
-  "staphanos": "/stallions/staphanos",
-  "storm-embrujado": "/stallions/storm-embrujado",
-  "senor-candy": "/stallions/senor-candy",
-  "siyouni": "/stallions/siyouni",
-  "st-marks-basilica": "/stallions/st-marks-basilica",
-  "sweynesse": "/stallions/sweynesse",
-  "tarzino": "/stallions/tarzino",
-  "stronghold": "/stallions/stronghold",
-  "swiss-ace": "/stallions/swiss-ace",
-  "strategos": "/stallions/strategos",
-  "taiba": "/stallions/taiba",
-  "ten-sovereigns": "/stallions/ten-sovereigns",
-  "tassort": "/stallions/tassort",
-  "street-sense": "/stallions/street-sense",
-  "tagaloa": "/stallions/tagaloa",
-  "super-seth": "/stallions/super-seth",
-  "sword-of-state": "/stallions/sword-of-state",
-  "straight": "/stallions/straight",
-  "tapit": "/stallions/tapit/",
-  "suggestive-boy": "/stallions/suggestive-boy",
-  "too-darn-hot": "/stallions/too-darn-hot",
-  "the-foxes": "/stallions/the-foxes",
-  "vanbrugh": "/stallions/vanbrugh",
-  "uncle-lino": "/stallions/uncle-lino",
-  "uncle-mo": "/stallions/uncle-mo",
-  "u-s-navy-flag": "/stallions/u-s-navy-flag",
-  "the-chosen-one": "/stallions/the-chosen-one",
-  "teofilo": "/stallions/teofilo",
-  "the-autumn-sun": "/stallions/the-autumn-sun",
-  "tropicus": "/stallions/tropicus",
-  "tiz-the-law": "/stallions/tiz-the-law",
-  "twirling-candy": "/stallions/twirling-candy",
-  "the-great-day": "/stallions/the-great-day",
-  "tiger-of-malay": "/stallions/tiger-of-malay",
-  "whats-the-story": "/stallions/whats-the-story",
-  "vekoma": "/stallions/vekoma",
-  "white-abarrio": "/stallions/white-abarrio",
-  "wrote": "/stallions/wrote",
-  "written-tycoon": "/stallions/written-tycoon",
-  "vinrock": "/stallions/vinrock",
-  "wise-approach": "/stallions/wise-approach",
-  "waldgeist": "/stallions/waldgeist",
-  "wootton-bassett": "/stallions/wootton-bassett",
-  "wodeton": "/stallions/wodeton",
-  "wild-ruler": "/stallions/wild-ruler",
-  "zarak": "/stallions/zarak",
-  "violence": "/stallions/violence",
-  "yaupon": "/stallions/yaupon",
-  "cyberknife": "/stallions/cyber-knife",
-  "ardad": "/stallions/ard-doon"
-});
-
-    function getStallionProfileUrl(name) {
-      const base = String(name || "")
-        .replace(/\s*\([^)]*\)\s*/g, " ")
-        .toLowerCase()
-        .replace(/['’]/g, "")
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-+|-+$/g, "");
-      return Object.prototype.hasOwnProperty.call(STALLION_PROFILE_PATHS, base)
-        ? STALLION_PROFILE_PATHS[base]
-        : "";
-    }
-
     const VALID_PAGES = ["home", "search", "compare", "directory", "leaderboard", "watchlist", "farms", "tracker", "power", "submit"];
     const PAGE_SIZE = 12;
     let directoryLimit = PAGE_SIZE;
@@ -1526,267 +1270,9 @@
         .replace(/'/g, "&#39;");
     }
 
-    function sire(name, region, line, farm, fee = "", bt = "Active Sire", earningsVal = 0, earningsText = "", featured = false, feeUsd = 0, isNew2027 = false) {
-      const normalizedFee = fee
-        ? fee.replace(/\('27 Three Chimneys\)/g, "(2027)").replace(/\('27\)/g, "(2027)")
-        : "Verify with farm";
-      return {
-        name,
-        region,
-        line,
-        farm,
-        fee: normalizedFee,
-        bt,
-        earningsVal,
-        earningsText: earningsText || (fee ? `${normalizedFee} · ${bt}` : `${bt} · ${farm}`),
-        featured,
-        feeUsd,
-        isNew2027
-      };
-    }
-
     function makeFarm(name, location, region, focus, standingSires, featured = false) {
       return { name, location, region, focus, standingSires, featured };
     }
-
-    const expansion = window.REGISTRY_EXPANSION || { stallions: [], farms: [] };
-    const rawStallions = [
-      sire("Into Mischief", "United States", "By Harlan's Holiday - Spendthrift Farm, KY", "Spendthrift Farm", "$250,000 S&N ('27)", "27 BT winners · #1 Global Sire (2026)", 32594958, "$32,594,958 (BloodHorse Dec 18, 2026)", true, 250000),
-      sire("Not This Time", "United States", "By Giant's Causeway - Taylor Made Farm / Stallions, KY", "Taylor Made Farm / Stallions", "$300,000 S&N ('27)", "25 BT winners · #1 US Stud Fee (2027)", 31959623, "$31,959,623 (BloodHorse Dec 18, 2026)", true, 300000),
-      sire("Frankel (GB)", "England", "By Galileo - Banstead Manor Stud (Juddmonte), GB", "Banstead Manor Stud (Juddmonte)", "GBP 350,000 ('27)", "World-Leading G1 Sire", 27118565, "$27,118,565 (2026 Worldwide)", true, 445000),
-      sire("Night of Thunder (IRE)", "Ireland", "By Dubawi (IRE) - Kildangan Stud (Godolphin / Darley), IRE", "Kildangan Stud (Godolphin / Darley)", "EUR 450,000 ('27)", "2026 European Champion Sire · 32 BT winners", 24850000, "$24,850,000+ (2026 Champion EU)", true, 490000),
-      sire("Justify", "United States", "By Scat Daddy - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "$200,000 ('27)", "22 BT winners · Global Classic Sire", 16142857, "$16,142,857 (BloodHorse Dec 18, 2026)", false, 200000),
-      sire("Gun Runner", "United States", "By Candy Ride (ARG) - Three Chimneys Farm, KY", "Three Chimneys Farm", "Private ('27)", "18 BT winners · Top 5 General Sire", 21834656, "$21,834,656 (BloodHorse Dec 18, 2026)", true, 250000),
-      sire("Nyquist", "United States", "By Uncle Mo - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "$225,000 ('27)", "14 BT winners · Darley Flagship", 17968701, "$17,968,701 (BloodHorse Dec 18, 2026)", false, 225000),
-      sire("Constitution", "United States", "By Tapit - WinStar Farm, KY", "WinStar Farm", "$110,000 ('27)", "11 BT winners · Top 10 General Sire", 15952155, "$15,952,155 (BloodHorse Dec 18, 2026)", false, 110000),
-      sire("Practical Joke", "United States", "By Into Mischief - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "$55,000 ('27)", "10 BT winners · Top 5 NA Sire", 16503231, "$16,503,231 (BloodHorse Dec 18, 2026)", false, 55000),
-      sire("Vekoma", "United States", "By Candy Ride (ARG) - Spendthrift Farm, KY", "Spendthrift Farm", "$100,000 S&N ('27)", "27 Stakes Winners · Leading 3rd-Crop Sire", 15150755, "$15,150,755 (BloodHorse Dec 18, 2026)", false, 100000),
-      sire("Tiz the Law", "United States", "By Constitution - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "$60,000 ('27)", "Belmont & Travers Stakes Winner", 15341944, "$15,341,944 (BloodHorse Dec 18, 2026)", false, 60000),
-      sire("Omaha Beach", "United States", "By War Front - Spendthrift Farm, KY", "Spendthrift Farm", "$75,000 S&N ('27)", "2x G1 Winner & Leading Sire", 15250603, "$15,250,603 (2026 Worldwide)", false, 75000),
-      sire("Liam's Map", "United States", "By Unbridled's Song - Lane's End Farm, KY", "Lane's End Farm", "$80,000 ('27)", "9 BT winners · Top 10 NA Sire", 14823164, "$14,823,164 (BloodHorse Dec 18, 2026)", false, 80000),
-      sire("Curlin", "United States", "By Smart Strike - Hill 'n' Dale at Xalapa, KY", "Hill 'n' Dale at Xalapa", "Private ('27)", "11 BT winners · Hall of Fame Sire", 14680034, "$14,680,034 (2026 Worldwide)", false, 225000),
-      sire("Munnings", "United States", "By Speightstown - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "$35,000 ('27)", "G1 Sire of Graded & Classic Runners", 14541107, "$14,541,107 (2026 Worldwide)", false, 35000),
-      sire("Twirling Candy", "United States", "By Candy Ride (ARG) - Lane's End Farm, KY", "Lane's End Farm", "$75,000 ('27)", "G1 Malibu Winner & Classic Sire", 12187976, "$12,187,976 (2026 Worldwide)", false, 75000),
-      sire("Dubawi", "England", "By Dubai Millennium - Dalham Hall Stud (Godolphin / Darley), GB", "Dalham Hall Stud (Godolphin / Darley)", "GBP 350,000 ('27)", "27 Stakes Winners in 2026 · Godolphin Flagship", 12150000, "$12,150,000+ (2026 Worldwide)", true, 445000),
-      sire("Sovereignty", "United States", "By Into Mischief - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "$150,000 ('27)", "New 2027 · Classic & Graded Winner", 10500000, "$10,500,000+ Career Earnings", false, 150000, true),
-      sire("Magnitude", "United States", "By Not This Time - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "$70,000 LFSN ('27)", "New 2027 · Dubai World Cup (G1) & Stephen Foster (G1) Winner", 9600000, "$9,600,000+ Career Earnings", false, 70000, true),
-      sire("Hit Show", "United States", "By Candy Ride (ARG) - Lane's End Farm, KY", "Lane's End Farm", "$10,000 ('27)", "New 2027 · G1 Winner & Graded Earner", 9566058, "$9,566,058 Career Earnings", false, 10000, true),
-      sire("White Abarrio", "United States", "By Race Day - Gainesway Farm, KY", "Gainesway Farm", "$17,500 LFSN ('27)", "New 2027 · 4x G1 Winner (BC Classic, Pegasus, Whitney)", 8598170, "$8,598,170 Career Earnings", false, 17500, true),
-      sire("Nysos", "United States", "By Nyquist - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "$80,000 ('27)", "New 2027 · 7x GSW (Met Mile, BC Dirt Mile)", 5300000, "$5,300,000+ Career Earnings", false, 80000, true),
-      sire("Journalism", "United States", "By Curlin - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "$60,000 ('27)", "New 2027 · 3x G1 Winner (Preakness, Santa Anita Derby)", 4800000, "$4,800,000+ Career Earnings", false, 60000, true),
-      sire("Baeza", "United States", "By McKinzie - Spendthrift Farm, KY", "Spendthrift Farm", "$25,000 S&N ('27)", "New 2027 · Grade 1 Winner by McKinzie", 2400000, "$2,400,000+ Career Earnings", false, 25000, true),
-      sire("Knightsbridge", "United States", "By Nyquist - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "$75,000 ('27)", "New 2027 · G1 Winner at Darley", 2200000, "$2,200,000+ Career Earnings", false, 75000, true),
-      sire("Ted Noffey", "United States", "By Into Mischief - Spendthrift Farm, KY", "Spendthrift Farm", "$60,000 S&N ('27)", "New 2027 · Champion 2YO & 3x G1 Winner", 1700000, "$1,700,000+ Career Earnings", false, 60000, true),
-      sire("Englishman", "United States", "By Maxfield - Lane's End Farm, KY", "Lane's End Farm", "$50,000 ('27)", "New 2027 · 2x G1 Winner", 1100000, "$1,100,000+ Career Earnings", false, 50000, true),
-      sire("Paladin", "United States", "By Gun Runner - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "$20,000 LFSN ('27)", "New 2027 · G2 Remsen & Risen Star Winner", 0, "$20,000 LFSN (2027)", false, 20000, true),
-      sire("Brant", "United States", "By Gun Runner - Hill 'n' Dale at Xalapa, KY", "Hill 'n' Dale at Xalapa", "$20,000 LFSN ('27)", "New 2027 · G1 Winner & $3M OBS 2YO", 0, "$20,000 LFSN (2027)", false, 20000, true),
-      sire("Tappan Street", "United States", "By Into Mischief - WinStar Farm, KY", "WinStar Farm", "$15,000 S&N ('27)", "New 2027 · G1/G2 Florida Derby Winner", 0, "$15,000 S&N (2027)", false, 15000, true),
-      sire("Saudi Crown", "United States", "By Always Dreaming - Darby Dan Farm, KY", "Darby Dan Farm", "$12,500 LFSN ('27)", "New 2027 · G1 Pennsylvania Derby Winner", 0, "$12,500 LFSN (2027)", false, 12500, true),
-      sire("Colloquial", "United States", "By Vekoma - Airdrie Stud, KY", "Airdrie Stud", "$7,500 LFSN ('27)", "New 2027 · TDN Rising Star Sprinter", 0, "$7,500 LFSN (2027)", false, 7500, true),
-      sire("Life Is Good", "United States", "By Into Mischief - WinStar Farm, KY", "WinStar Farm", "$125,000 S&N ('27)", "Leading Freshman Sire & G1 Producer", 0, "$125,000 S&N (2027)", false, 125000),
-      sire("Flightline", "United States", "By Tapit - Lane's End Farm, KY", "Lane's End Farm", "$125,000 ('27)", "Undefeated Horse of the Year · First Winners in 2026", 0, "$125,000 (2027)", false, 125000),
-      sire("Quality Road", "United States", "By Elusive Quality - Lane's End Farm, KY", "Lane's End Farm", "$100,000 ('27)", "6x G1 Winner & Sire of Sires", 0, "$100,000 (2027)", false, 100000),
-      sire("Yaupon", "United States", "By Uncle Mo - Spendthrift Farm, KY", "Spendthrift Farm", "$100,000 S&N ('27)", "21 Stakes Winners from First 2 Crops", 0, "$100,000 S&N (2027)", false, 100000),
-      sire("Good Magic", "United States", "By Curlin - Hill 'n' Dale at Xalapa, KY", "Hill 'n' Dale at Xalapa", "$80,000 ('27)", "Champion 2YO & Classic Sire", 0, "$80,000 (2027)", false, 80000),
-      sire("Maxfield", "United States", "By Street Sense - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "$75,000 ('27)", "Multiple G1 Winner & Sire of G1W Englishman", 0, "$75,000 (2027)", false, 75000),
-      sire("Sierra Leone", "United States", "By Gun Runner - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "$65,000 ('27)", "G1 Breeders' Cup Classic Winner", 0, "$65,000 (2027)", false, 65000),
-      sire("Candy Ride (ARG)", "United States", "By Ride the Rails - Lane's End Farm, KY", "Lane's End Farm", "$60,000 ('27)", "Undefeated G1 Champion & Sire of Sires", 0, "$60,000 (2027)", false, 60000),
-      sire("Oscar Performance", "United States", "By Kitten's Joy - Mill Ridge Farm, KY", "Mill Ridge Farm", "$60,000 ('27)", "4x G1 Winner & Top Turf Sire", 0, "$60,000 (2027)", false, 60000),
-      sire("Cody's Wish", "United States", "By Curlin - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "$55,000 ('27)", "Horse of the Year & 2x BC Dirt Mile Winner", 0, "$55,000 (2027)", false, 55000),
-      sire("McKinzie", "United States", "By Street Sense - Gainesway Farm, KY", "Gainesway Farm", "$50,000 ('27)", "Sire of 4 G1 Winners (Baeza, Chancer McPatrick)", 0, "$50,000 (2027)", false, 50000),
-      sire("Early Voting", "United States", "By Gun Runner - Taylor Made Farm / Stallions, KY", "Taylor Made Farm / Stallions", "$50,000 ('27)", "Preakness Winner & Sire of G1W Miss Monica", 0, "$50,000 (2027)", false, 50000),
-      sire("Fierceness", "United States", "By City of Light - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "$40,000 ('27)", "Champion 2YO & G1 Travers Winner", 0, "$40,000 (2027)", false, 40000),
-      sire("City of Light", "United States", "By Quality Road - Lane's End Farm, KY", "Lane's End Farm", "$35,000 ('27)", "Pegasus World Cup & BC Dirt Mile Winner", 0, "$35,000 (2027)", false, 35000),
-      sire("Golden Pal", "United States", "By Uncle Mo - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "$35,000 ('27)", "2x Breeders' Cup Turf Sprint Winner", 0, "$35,000 (2027)", false, 35000),
-      sire("Street Sense", "United States", "By Street Cry (IRE) - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "$35,000 ('27)", "Kentucky Derby & BC Juvenile Winner", 0, "$35,000 (2027)", false, 35000),
-      sire("Locked", "United States", "By Gun Runner - Gainesway Farm, KY", "Gainesway Farm", "$35,000 ('27)", "G1 Breeders' Futurity & Santa Anita H. Winner", 0, "$35,000 (2027)", false, 35000),
-      sire("Forte", "United States", "By Violence - Spendthrift Farm, KY", "Spendthrift Farm", "$30,000 S&N ('27)", "Champion 2YO & 4x G1 Winner", 0, "$30,000 S&N (2027)", false, 30000),
-      sire("Bolt d'Oro", "United States", "By Medaglia d'Oro - Spendthrift Farm, KY", "Spendthrift Farm", "$25,000 S&N ('27)", "2x G1 Winner & Classic Sire", 0, "$25,000 S&N (2027)", false, 25000),
-      sire("Jackie's Warrior", "United States", "By Maclean's Music - Spendthrift Farm, KY", "Spendthrift Farm", "$25,000 S&N ('27)", "6x G1 Sprint Champion", 0, "$25,000 S&N (2027)", false, 25000),
-      sire("Patch Adams", "United States", "By Into Mischief - WinStar Farm, KY", "WinStar Farm", "$25,000 S&N ('27)", "G1 Woody Stephens & H. Allen Jerkens Winner", 0, "$25,000 S&N (2027)", false, 25000),
-      sire("Army Mule", "United States", "By Friesan Fire - Hill 'n' Dale at Xalapa, KY", "Hill 'n' Dale at Xalapa", "$25,000 ('27)", "G1 Carter Handicap Winner", 0, "$25,000 (2027)", false, 25000),
-      sire("Maximus Mischief", "United States", "By Into Mischief - Spendthrift Farm, KY", "Spendthrift Farm", "$20,000 S&N ('27)", "G2 Remsen Winner & Leading Commercial Sire", 0, "$20,000 S&N (2027)", false, 20000),
-      sire("Cogburn", "United States", "By Not This Time - WinStar Farm, KY", "WinStar Farm", "$20,000 S&N ('27)", "Record-Setting G1 Turf Sprinter", 0, "$20,000 S&N (2027)", false, 20000),
-      sire("Charlatan", "United States", "By Speightstown - Hill 'n' Dale at Xalapa, KY", "Hill 'n' Dale at Xalapa", "$20,000 ('27)", "G1 Arkansas Derby & Malibu Winner", 0, "$20,000 (2027)", false, 20000),
-      sire("Authentic", "United States", "By Into Mischief - Spendthrift Farm, KY", "Spendthrift Farm", "$15,000 S&N ('27)", "Horse of the Year & KY Derby Winner", 0, "$15,000 S&N (2027)", false, 15000),
-      sire("Cyberknife", "United States", "By Gun Runner - Spendthrift Farm, KY", "Spendthrift Farm", "$15,000 S&N ('27)", "3x G1 Winner (Haskell, Arkansas Derby)", 0, "$15,000 S&N (2027)", false, 15000),
-      sire("Gun Pilot", "United States", "By Gun Runner - Three Chimneys Farm, KY", "Three Chimneys Farm", "$12,500 LFSN ('27)", "G1 Churchill Downs Stakes Winner", 0, "$12,500 LFSN (2027)", false, 12500),
-      sire("Frosted", "United States", "By Tapit - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "$12,500 ('27)", "3x G1 Winner (Met Mile, Whitney)", 0, "$12,500 (2027)", false, 12500),
-      sire("Newgate", "United States", "By Into Mischief - Three Chimneys Farm, KY", "Three Chimneys Farm", "$10,000 LFSN ('27)", "G1 Santa Anita Handicap Winner", 0, "$10,000 LFSN (2027)", false, 10000),
-      sire("Goldencents", "United States", "By Into Mischief - Spendthrift Farm, KY", "Spendthrift Farm", "$10,000 S&N ('27)", "2x Breeders' Cup Dirt Mile Winner", 0, "$10,000 S&N (2027)", false, 10000),
-      sire("Instagrand", "United States", "By Into Mischief - Taylor Made Farm / Stallions, KY", "Taylor Made Farm / Stallions", "$3,500 ('27)", "G2 Best Pal Winner · 2027 Value Sire Pick", 0, "$3,500 (2027)", false, 3500),
-      sire("Ottinho", "United States", "By Quality Road - Three Chimneys Farm, KY", "Three Chimneys Farm", "$7,500 LFSN ('27)", "Three Chimneys 2027 Stallion", 0, "$7,500 LFSN (2027)", false, 7500),
-      sire("Vino Rosso", "United States", "By Curlin - Spendthrift Farm, KY", "Spendthrift Farm", "$7,500 S&N ('27)", "Breeders' Cup Classic Winner", 0, "$7,500 S&N (2027)", false, 7500),
-      sire("Audible", "United States", "By Into Mischief - Lake Hamilton Equine, AR", "Lake Hamilton Equine", "$3,000 ('27)", "Relocated to AR · G1 Florida Derby Winner & Sire of MGISW Splendora", 0, "$3,000 Fee (2027 · Hot Springs, AR)", false, 3000),
-      sire("Funtastic", "United States", "By More Than Ready - Three Chimneys Farm, KY", "Three Chimneys Farm", "$5,000 LFSN ('27)", "G1 Winner & Graded Sire", 0, "$5,000 LFSN (2027)", false, 5000),
-      sire("Tapit", "United States", "By Pulpit - Gainesway Farm, KY", "Gainesway Farm", "Private ('27)", "3x Leading NA Sire & #1 Broodmare Sire (2026)", 0, "Private (2027) · 35 G1 Winners", false, 150000),
-      sire("Mendelssohn", "United States", "By Scat Daddy - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "Verify with farm", "G1 Breeders' Cup Juvenile Turf Winner · Check CHI/export status", 0, "Ashford Stud (KY) · Verify status", false, 15000),
-      sire("Maclean's Music", "United States", "By Distorted Humor - Hill 'n' Dale Farms, KY", "Hill 'n' Dale Farms", "$30,000 S&N ('27)", "Proven Commercial & Graded Sire · Hill 'n' Dale, KY", 0, "$30,000 S&N (2027 · Hill 'n' Dale)", false, 30000),
-      sire("Midnight Lute", "United States", "By Real Quiet - Taylor Made Farm / Stallions, KY", "Taylor Made Farm / Stallions", "Verify with farm", "2x Breeders' Cup Sprint Winner", 0, "Taylor Made Farm (KY)", false, 10000),
-      sire("Improbable", "United States", "By City Zip - WinStar Farm, KY", "WinStar Farm", "Verify with farm", "3x G1 Winner & Champion Older Horse", 0, "WinStar Farm (KY)", false, 15000),
-      sire("Jack Christopher", "United States", "By Munnings - WinStar Farm, KY", "WinStar Farm", "Verify with farm", "3x G1 Winner (H. Allen Jerkens)", 0, "WinStar Farm (KY)", false, 25000),
-      sire("Speightstown", "United States", "By Gone West - WinStar Farm, KY", "WinStar Farm", "Verify with farm", "Reference Sire · Sprint Champion & Sire of Sires", 0, "Verify status with WinStar Farm", false, 0),
-      sire("Uncle Mo", "United States", "By Indian Charlie - Ashford Stud (Coolmore), KY", "Ashford Stud (Coolmore)", "Deceased (Dec 2024)", "Reference Sire · Died Dec 2024 (Age 16)", 0, "Died Dec 2024 · Broodmare Sire Ref", false, 0),
-      sire("Medaglia d'Oro", "United States", "By El Prado (IRE) - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "Verify with farm", "Reference Sire · Hall of Fame Classic Sire", 0, "Verify status with Darley", false, 0),
-      sire("Code of Honor", "United States", "By Noble Mission (GB) - Lane's End Farm, KY", "Lane's End Farm", "Verify with farm", "4x G1 Winner (Travers, Jockey Club GC)", 0, "Lane's End Farm (KY)", false, 10000),
-      sire("Annapolis", "United States", "By War Front - Claiborne Farm, KY", "Claiborne Farm", "Verify with farm", "G1 Coolmore Turf Mile Winner", 0, "Claiborne Farm (KY)", false, 12500),
-      sire("War of Will", "United States", "By War Front - Claiborne Farm, KY", "Claiborne Farm", "Verify with farm", "Preakness Stakes & Maker's Mark Mile Winner", 0, "Claiborne Farm (KY)", false, 20000),
-      sire("Karakontie (JPN)", "United States", "By Bernstein - Gainesway Farm, KY", "Gainesway Farm", "Verify with farm", "Breeders' Cup Mile & Poule d'Essai Winner", 0, "Gainesway Farm (KY)", false, 15000),
-      sire("Cairo Prince", "United States", "By Pioneerof the Nile - Airdrie Stud, KY", "Airdrie Stud", "Verify with farm", "G2 Holy Bull & Nashua Winner", 0, "Airdrie Stud (KY)", false, 15000),
-      sire("Complexity", "United States", "By Maclean's Music - Airdrie Stud, KY", "Airdrie Stud", "$15,000 ('27)", "G1 Champagne Stakes Winner · 2027 Value Sire Pick", 0, "$15,000 (2027 · Airdrie Stud)", false, 15000),
-      sire("Upstart", "United States", "By Flatter - Airdrie Stud, KY", "Airdrie Stud", "Verify with farm", "G1 Holy Bull & Graded Sire", 0, "Airdrie Stud (KY)", false, 25000),
-      sire("Dialed In", "United States", "By Mineshaft - Darby Dan Farm, KY", "Darby Dan Farm", "Verify with farm", "G1 Florida Derby Winner", 0, "Darby Dan Farm (KY)", false, 15000),
-      sire("Essential Quality", "United States", "By Tapit - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "Verify with farm", "Champion 2YO & 3YO · 8 First-Crop SWs in 2026", 0, "Jonabell Farm (KY)", false, 50000),
-      sire("Hard Spun", "United States", "By Danzig - Jonabell Farm (Godolphin / Darley), KY", "Jonabell Farm (Godolphin / Darley)", "Verify with farm", "G1 King's Bishop Winner & Proven Sire", 0, "Jonabell Farm (KY)", false, 15000),
-
-      /* Florida / Ocala Sires (2027 Roster Expansion) */
-      sire("Kantharos", "United States", "By Lion Heart - Ocala Stud, FL", "Ocala Stud", "$8,500 S&N ('27)", "New for 2027 (returning from KY) · $6.1M+ 2026 Earnings", 6100000, "$6,100,000+ (2026)", false, 8500, true),
-      sire("Roadster", "United States", "By Quality Road - Ocala Stud, FL", "Ocala Stud", "$7,500 S&N ('27)", "Santa Anita Derby (G1) Winner", 0, "$7,500 S&N (2027)", false, 7500),
-      sire("Khozan", "United States", "By Distorted Humor - Ocala Stud, FL", "Ocala Stud", "$6,000 S&N ('27)", "Relocated from Journeyman Stud · Proven Florida Sire", 0, "$6,000 S&N (2027)", false, 6000),
-      sire("Colonel Liam", "United States", "By Liam's Map - Ocala Stud, FL", "Ocala Stud", "$5,000 S&N ('27)", "2x G1 Pegasus World Cup Turf Winner", 0, "$5,000 S&N (2027)", false, 5000),
-      sire("Win Win Win", "United States", "By Hat Trick (JPN) - Ocala Stud, FL", "Ocala Stud", "$5,000 S&N ('27)", "G1 Forego Stakes Winner", 0, "$5,000 S&N (2027)", false, 5000),
-      sire("Awesome Slew", "United States", "By Awesome Again - Ocala Stud, FL", "Ocala Stud", "$4,000 S&N ('27)", "Florida-bred Graded Stakes Winner", 0, "$4,000 S&N (2027)", false, 4000),
-      sire("Rated by Merit", "United States", "By Battalion Runner - Ocala Stud, FL", "Ocala Stud", "$3,500 S&N ('27)", "New for 2027 · Ocala Stud", 0, "$3,500 S&N (2027)", false, 3500, true),
-      sire("Adios Charlie", "United States", "By Indian Charlie - Ocala Stud, FL", "Ocala Stud", "$3,000 S&N ('27)", "Proven Florida Sire", 0, "$3,000 S&N (2027)", false, 3000),
-
-      sire("Doppelganger", "United States", "By Into Mischief - Pleasant Acres Stallions, FL", "Pleasant Acres Stallions", "$10,000 ('27)", "Co-leader of 2027 Pleasant Acres Roster", 0, "$10,000 (2027)", false, 10000),
-      sire("Verifying", "United States", "By Justify - Pleasant Acres Stallions, FL", "Pleasant Acres Stallions", "$10,000 ('27)", "Co-leader of 2027 Pleasant Acres Roster", 0, "$10,000 (2027)", false, 10000),
-      sire("Mr Fisk", "United States", "By Arrogate - Pleasant Acres Stallions, FL", "Pleasant Acres Stallions", "$8,500 ('27)", "G1 Hollywood Gold Cup Winner", 0, "$8,500 (2027)", false, 8500),
-      sire("Gulfport", "United States", "By Uncle Mo - Pleasant Acres Stallions, FL", "Pleasant Acres Stallions", "$7,500 ('27)", "G2/G3 Stakes Winner", 0, "$7,500 (2027)", false, 7500),
-      sire("Champions Dream", "United States", "By Justify - Pleasant Acres Stallions, FL", "Pleasant Acres Stallions", "$5,000 ('27)", "Ex-Dancinginherdreams (Tapit)", 0, "$5,000 (2027)", false, 5000),
-      sire("Magic On Tap", "United States", "By Tapit - Pleasant Acres Stallions, FL", "Pleasant Acres Stallions", "$5,000 ('27)", "Pleasant Acres 2027 Roster", 0, "$5,000 (2027)", false, 5000),
-      sire("Neolithic", "United States", "By Harlan's Holiday - Pleasant Acres Stallions, FL", "Pleasant Acres Stallions", "$5,000 ('27)", "Ex-Swingit (Victory Gallop)", 0, "$5,000 (2027)", false, 5000),
-      sire("Chess Chief", "United States", "By Into Mischief - Pleasant Acres Stallions, FL", "Pleasant Acres Stallions", "Private ('27)", "G2 New Orleans Classic Winner", 0, "Private (2027)", false, 0),
-      sire("Gormley", "United States", "By Malibu Moon - Pleasant Acres Stallions, FL", "Pleasant Acres Stallions", "Verify with farm", "G1 Santa Anita Derby Winner", 0, "Pleasant Acres Stallions (FL)", false, 5000),
-      sire("Ransom the Moon", "United States", "By Malibu Moon - Pleasant Acres Stallions, FL", "Pleasant Acres Stallions", "Verify with farm", "2x G1 Bing Crosby Winner", 0, "Pleasant Acres Stallions (FL)", false, 5000),
-
-      sire("Valiant Minister", "United States", "By Into Mischief - Bridlewood Farm, FL", "Bridlewood Farm", "$3,500 ('27)", "Florida Stallion Station · Ocala, FL", 0, "$3,500 (2027)", false, 3500),
-      sire("Tunwoo", "United States", "By Munnings - Bridlewood Farm, FL", "Bridlewood Farm", "$2,000 ('27)", "Bridlewood Farm · Ocala, FL", 0, "$2,000 (2027)", false, 2000),
-
-      sire("First Dude", "United States", "By Stephen Got Even - Journeyman Stud, FL", "Journeyman Stud", "Verify with farm", "G1 Hollywood Gold Cup Winner", 0, "Journeyman Stud (FL)", false, 7500),
-
-      sire("Sandman", "United States", "By Tapit - Rockridge Stud, NY", "Rockridge Stud", "$10,000 ('27 Rockridge Stud)", "G1 Arkansas Derby Winner", 0, "$10,000 Fee (NY)", false, 10000),
-      sire("Honest Mischief", "United States", "By Into Mischief - Waldorf Farm, NY", "Waldorf Farm", "$6,500 ('27 NY)", "Leading NY Sire Line", 0, "$6,500 Fee (NY)", false, 6500),
-      sire("Simplification", "United States", "By Not This Time - Rockridge Stud, NY", "Rockridge Stud", "$5,000 ('27 Rockridge Stud)", "G2 Fountain of Youth Winner", 0, "$5,000 Fee (NY)", false, 5000),
-      sire("Central Banker", "United States", "By Speightstown - McMahon of Saratoga Thoroughbreds, NY", "McMahon of Saratoga Thoroughbreds", "Verify with farm", "G2 Churchill Downs Stakes Winner", 0, "McMahon of Saratoga (NY)", false, 7500),
-      sire("Americanrevolution", "United States", "By Constitution - Rockridge Stud, NY", "Rockridge Stud", "Verify with farm", "G1 Cigar Mile Handicap Winner", 0, "Rockridge Stud (NY)", false, 12500),
-      sire("Big Brown", "United States", "By Boundary - Rockridge Stud, NY", "Rockridge Stud", "Verify with farm", "Kentucky Derby & Preakness Winner", 0, "Rockridge Stud (NY)", false, 5000),
-      sire("Solomini", "United States", "By Curlin - Rockridge Stud, NY", "Rockridge Stud", "Verify with farm", "Multiple Graded Stakes Winner", 0, "Rockridge Stud (NY)", false, 7500),
-      sire("Freud", "United States", "By Storm Cat - Sequel Stallions New York, NY", "Sequel Stallions New York", "Verify with farm", "Leading NY Sire of Sires", 0, "Sequel Stallions NY (NY)", false, 5000),
-      sire("Bustin Stones", "United States", "By City Zip - Sequel Stallions New York, NY", "Sequel Stallions New York", "Verify with farm", "G1 Carter Handicap Winner", 0, "Sequel Stallions NY (NY)", false, 2500),
-      sire("Redesdale", "United States", "By Speightstown - McMahon of Saratoga Thoroughbreds, NY", "McMahon of Saratoga Thoroughbreds", "Verify with farm", "New York Stallion", 0, "McMahon of Saratoga (NY)", false, 2500),
-      sire("Big Blue Kitten", "United States", "By Kitten's Joy - Irish Hill & Dutchess Views Stallions, NY", "Irish Hill & Dutchess Views Stallions", "Verify with farm", "Grass Champion & 4x G1 Winner", 0, "Irish Hill & Dutchess Views (NY)", false, 5000),
-      sire("E Dubai", "United States", "By Mr. Prospector - Questroyal North, NY", "Questroyal North", "Verify with farm", "G2 Dwyer & Suburban Winner", 0, "Questroyal North (NY)", false, 3500),
-      sire("Om", "United States", "By Munnings - Legacy Ranch, CA", "Legacy Ranch", "$5,000 ('27 Legacy Ranch)", "Leading California Sire", 0, "$5,000 Fee (CA)", false, 5000),
-      sire("Forbidden Kingdom", "United States", "By American Pharoah - Legacy Ranch, CA", "Legacy Ranch", "$5,000 ('27 Legacy Ranch)", "G2 San Felipe Stakes Winner", 0, "$5,000 Fee (CA)", false, 5000),
-      sire("Brickyard Ride", "United States", "By Clubhouse Ride - Rancho San Miguel, CA", "Rancho San Miguel", "$4,000 ('27 Rancho San Miguel)", "G2 San Carlos Stakes Winner", 0, "$4,000 Fee (CA)", false, 4000),
-      sire("Collected", "United States", "By City Zip - Rancho San Miguel, CA", "Rancho San Miguel", "Verify with farm", "G1 Pacific Classic Winner", 0, "Rancho San Miguel (CA)", false, 10000),
-      sire("Grazen", "United States", "By Benchmark - Tommy Town Thoroughbreds, CA", "Tommy Town Thoroughbreds", "Verify with farm", "Proven California Turf & Dirt Sire", 0, "Tommy Town Thoroughbreds (CA)", false, 6000),
-      sire("Acclamation", "United States", "By Unusual Heat - Legacy Ranch, CA", "Legacy Ranch", "Verify with farm", "2x Horse of the Year & 4x G1 Winner", 0, "Legacy Ranch (CA)", false, 5000),
-      sire("Smiling Tiger", "United States", "By Hold That Tiger - Legacy Ranch, CA", "Legacy Ranch", "Verify with farm", "3x G1 Sprint Winner", 0, "Legacy Ranch (CA)", false, 7500),
-      sire("Clubhouse Ride", "United States", "By Candy Ride (ARG) - Harris Farms, CA", "Harris Farms", "Verify with farm", "G1 Santa Anita Handicap Winner", 0, "Harris Farms (CA)", false, 7500),
-      sire("Curlin to Mischief", "United States", "By Into Mischief - Harris Farms, CA", "Harris Farms", "Verify with farm", "California Breeding Stud", 0, "Harris Farms (CA)", false, 3500),
-      sire("Straight Fire", "United States", "By Dominus - Rancho San Miguel, CA", "Rancho San Miguel", "Verify with farm", "California Stallion", 0, "Rancho San Miguel (CA)", false, 5000),
-
-      /* Ireland Sires */
-      sire("Blue Point", "Ireland", "By Shamardal - Kildangan Stud (Godolphin / Darley), IRE", "Kildangan Stud (Godolphin / Darley)", "EUR 130,000 ('27)", "6x G1 Sprint Winner & Top EU Sire", 0, "EUR 130,000 Fee (2027)", false, 142000),
-      sire("No Nay Never", "Ireland", "By Scat Daddy - Coolmore Ireland, IRE", "Coolmore Ireland", "EUR 120,000 ('27)", "Coolmore Sprint & Classic Sire", 0, "EUR 120,000 Fee (2027)", false, 131000),
-      sire("Starspangledbanner", "Ireland", "By Choisir - Castlehyde Stud (Coolmore), IRE", "Castlehyde Stud (Coolmore)", "EUR 75,000 ('27)", "Coolmore G1 Sire", 0, "EUR 75,000 Fee (2027)", false, 82000),
-      sire("Camelot", "Ireland", "By Montjeu - Coolmore Ireland, IRE", "Coolmore Ireland", "EUR 60,000 ('27)", "Classic & Group Sire", 0, "EUR 60,000 Fee (2027)", false, 65500),
-      sire("City Of Troy", "Ireland", "By Justify - Coolmore Ireland, IRE", "Coolmore Ireland", "EUR 60,000 ('27)", "Epsom Derby & Eclipse Champion", 0, "EUR 60,000 Fee (2027)", false, 65500),
-      sire("Ombudsman", "Ireland", "By Night of Thunder (IRE) - Kildangan Stud (Godolphin / Darley), IRE", "Kildangan Stud (Godolphin / Darley)", "EUR 45,000 ('27)", "New 2027 · 5x G1 Winner (2x Prince of Wales's, Champion S.)", 0, "EUR 45,000 Fee (2027)", false, 49000, true),
-      sire("Notable Speech", "Ireland", "By Dubawi - Kildangan Stud (Godolphin / Darley), IRE", "Kildangan Stud (Godolphin / Darley)", "EUR 40,000 ('27)", "New 2027 · 7x G1 Winner (2,000 Guineas, BC Mile, Lockinge)", 0, "EUR 40,000 Fee (2027)", false, 43500, true),
-      sire("Ghaiyyath", "Ireland", "By Dubawi - Kildangan Stud (Godolphin / Darley), IRE", "Kildangan Stud (Godolphin / Darley)", "EUR 40,000 ('27)", "4x G1 Winner · Fee Doubled for 2027", 0, "EUR 40,000 Fee (2027)", false, 43500),
-      sire("Teofilo", "Ireland", "By Galileo - Kildangan Stud (Godolphin / Darley), IRE", "Kildangan Stud (Godolphin / Darley)", "EUR 40,000 ('27)", "Dewhurst & National Stakes Champion", 0, "EUR 40,000 Fee (2027)", false, 43500),
-      sire("Delacroix", "Ireland", "By Dubawi - Coolmore Ireland, IRE", "Coolmore Ireland", "EUR 37,500 ('27)", "Coolmore Classic Contender", 0, "EUR 37,500 Fee (2027)", false, 41000),
-      sire("Camille Pissarro", "Ireland", "By Wootton Bassett - Coolmore Ireland, IRE", "Coolmore Ireland", "EUR 27,500 ('27)", "Classic Winner at Stud", 0, "EUR 27,500 Fee (2027)", false, 30000),
-      sire("Auguste Rodin", "Ireland", "By Deep Impact - Coolmore Ireland, IRE", "Coolmore Ireland", "EUR 25,000 ('27)", "Multiple G1 Champion", 0, "EUR 25,000 Fee (2027)", false, 27000),
-      sire("Gstaad", "Ireland", "By Starspangledbanner - Coolmore Ireland, IRE", "Coolmore Ireland", "EUR 25,000 ('27)", "Coolmore 2027 Stallion", 0, "EUR 25,000 Fee (2027)", false, 27000),
-      sire("Constitution River", "Ireland", "By Wootton Bassett - Coolmore Ireland, IRE", "Coolmore Ireland", "EUR 25,000 ('27)", "Coolmore 2027 Stallion", 0, "EUR 25,000 Fee (2027)", false, 27000),
-      sire("Space Blues", "Ireland", "By Dubawi - Kildangan Stud (Godolphin / Darley), IRE", "Kildangan Stud (Godolphin / Darley)", "EUR 25,000 ('27)", "3x G1 Winner (Breeders' Cup Mile)", 0, "EUR 25,000 Fee (2027)", false, 27000),
-      sire("Henri Matisse", "Ireland", "By Wootton Bassett - Castlehyde Stud (Coolmore), IRE", "Castlehyde Stud (Coolmore)", "EUR 17,500 ('27)", "Breeders' Cup Juvenile Turf Winner", 0, "EUR 17,500 Fee (2027)", false, 19000),
-      sire("Paddington", "Ireland", "By Siyouni - Coolmore Ireland, IRE", "Coolmore Ireland", "EUR 15,000 ('27)", "Multiple G1 Winner", 0, "EUR 15,000 Fee (2027)", false, 16500),
-      sire("Gleneagles", "Ireland", "By Galileo - Castlehyde Stud (Coolmore), IRE", "Castlehyde Stud (Coolmore)", "EUR 15,000 ('27)", "2,000 Guineas Winner", 0, "EUR 15,000 Fee (2027)", false, 16500),
-      sire("Native Trail", "Ireland", "By Oasis Dream - Kildangan Stud (Godolphin / Darley), IRE", "Kildangan Stud (Godolphin / Darley)", "EUR 15,000 ('27)", "European Champion 2YO", 0, "EUR 15,000 Fee (2027)", false, 16500),
-      sire("Shadow Of Light", "Ireland", "By Lope de Vega - Kildangan Stud (Godolphin / Darley), IRE", "Kildangan Stud (Godolphin / Darley)", "EUR 12,500 ('27)", "Middle Park & Dewhurst G1 Winner", 0, "EUR 12,500 Fee (2027)", false, 13600),
-      sire("Wootton Bassett", "Ireland", "By Iffraaj - Coolmore Ireland, IRE", "Coolmore Ireland", "Verify with farm", "Champion Sire & Classic Producer", 0, "Coolmore Ireland (IRE)", false, 300000),
-      sire("Lope de Vega (IRE)", "Ireland", "By Shamardal - Ballylinch Stud, IRE", "Ballylinch Stud", "Verify with farm", "French Derby Winner & G1 Sire", 0, "Ballylinch Stud (IRE)", false, 150000),
-      sire("New Bay", "Ireland", "By Dubawi - Ballylinch Stud, IRE", "Ballylinch Stud", "Verify with farm", "Prix du Jockey Club Winner", 0, "Ballylinch Stud (IRE)", false, 80000),
-      sire("Sea The Stars", "Ireland", "By Cape Cross - Gilltown Stud (Aga Khan Studs), IRE", "Gilltown Stud (Aga Khan Studs)", "Verify with farm", "Arc & Derby Champion Sire", 0, "Gilltown Stud (IRE)", false, 325000),
-      sire("Zarak", "Ireland", "By Dubawi - Gilltown Stud (Aga Khan Studs), IRE", "Gilltown Stud (Aga Khan Studs)", "Verify with farm", "G1 Grand Prix de Saint-Cloud Winner", 0, "Gilltown Stud (IRE)", false, 85000),
-      sire("Dark Angel", "Ireland", "By Acclamation - Yeomanstown Stud, IRE", "Yeomanstown Stud", "Verify with farm", "G1 Middle Park Winner & Sprint Sire", 0, "Yeomanstown Stud (IRE)", false, 65000),
-      sire("Mehmas", "Ireland", "By Acclamation - Tally Ho Stud, IRE", "Tally Ho Stud", "Verify with farm", "G2 Richmond Winner & Leading 2YO Sire", 0, "Tally Ho Stud (IRE)", false, 65000),
-      sire("Cotai Glory", "Ireland", "By Exceed And Excel - Tally Ho Stud, IRE", "Tally Ho Stud", "Verify with farm", "G1 King's Stand Placed Sprint Sire", 0, "Tally Ho Stud (IRE)", false, 15000),
-
-      /* England Sires */
-      sire("Kingman (GB)", "England", "By Invincible Spirit - Banstead Manor Stud (Juddmonte), GB", "Banstead Manor Stud (Juddmonte)", "GBP 125,000 ('27)", "Juddmonte G1 Sire", 0, "GBP 125,000 Fee (2027)", false, 159000),
-      sire("Too Darn Hot (GB)", "England", "By Dubawi - Dalham Hall Stud (Godolphin / Darley), GB", "Dalham Hall Stud (Godolphin / Darley)", "GBP 75,000 ('27)", "Godolphin / Darley Champion 2YO & 3YO Sire", 0, "GBP 75,000 Fee (2027)", false, 95000),
-      sire("Bow Echo", "England", "By Night of Thunder (IRE) - Dalham Hall Stud (Godolphin / Darley), GB", "Dalham Hall Stud (Godolphin / Darley)", "GBP 65,000 ('27)", "New 2027 · Unbeaten 2,000 Guineas, St James's Palace & Sussex Winner", 0, "GBP 65,000 Fee (2027)", false, 82500, true),
-      sire("Baaeed", "England", "By Sea The Stars - Beech House Stud (Shadwell), GB", "Beech House Stud (Shadwell)", "GBP 55,000 ('27)", "Shadwell 6x G1 Champion", 0, "GBP 55,000 Fee (2027)", false, 70000),
-      sire("Study of Man", "England", "By Deep Impact - Lanwades Stud, GB", "Lanwades Stud", "GBP 35,000 ('27)", "Prix du Jockey Club Winner", 0, "GBP 35,000 Fee (2027)", false, 44500),
-      sire("Rosallion", "England", "By Blue Point - Dalham Hall Stud (Godolphin / Darley), GB", "Dalham Hall Stud (Godolphin / Darley)", "GBP 30,000 ('27)", "Irish 2,000 Guineas & St James's Palace Winner", 0, "GBP 30,000 Fee (2027)", false, 38000),
-      sire("Field Of Gold", "England", "By Kingman - Banstead Manor Stud (Juddmonte), GB", "Banstead Manor Stud (Juddmonte)", "GBP 20,000 SLF ('27)", "Irish 2,000 Guineas & Solario Winner", 0, "GBP 20,000 Fee (2027)", false, 25500),
-      sire("Chaldean", "England", "By Frankel - Banstead Manor Stud (Juddmonte), GB", "Banstead Manor Stud (Juddmonte)", "GBP 20,000 SLF ('27)", "2,000 Guineas & Dewhurst Winner", 0, "GBP 20,000 Fee (2027)", false, 25500),
-      sire("Diego Velazquez", "England", "By Frankel - The National Stud, GB", "The National Stud", "GBP 12,500 ('27)", "G1 Prix Jacques le Marois Winner", 0, "GBP 12,500 Fee (2027)", false, 15900),
-      sire("Bated Breath", "England", "By Dansili - Banstead Manor Stud (Juddmonte), GB", "Banstead Manor Stud (Juddmonte)", "GBP 5,000 ('27)", "Banstead Manor Stud", 0, "GBP 5,000 Fee (2027)", false, 6350),
-      sire("Havana Grey", "England", "By Havana Gold - Whitsbury Manor Stud, GB", "Whitsbury Manor Stud", "Verify with farm", "G1 Flying Five Winner & Leading Sprint Sire", 0, "Whitsbury Manor (GB)", false, 70000),
-      sire("Showcasing", "England", "By Oasis Dream - Whitsbury Manor Stud, GB", "Whitsbury Manor Stud", "Verify with farm", "G2 Gimcrack Winner & Proven Sire", 0, "Whitsbury Manor (GB)", false, 45000),
-      sire("Pinatubo", "England", "By Shamardal - Dalham Hall Stud (Godolphin / Darley), GB", "Dalham Hall Stud (Godolphin / Darley)", "Verify with farm", "Champion 2YO & G1 Dewhurst Winner", 0, "Dalham Hall (GB)", false, 38000),
-
-      /* France Sires */
-      sire("Siyouni", "France", "By Pivotal - Haras de Bonneval (Aga Khan Studs), FR", "Haras de Bonneval (Aga Khan Studs)", "EUR 200,000 ('27)", "Leading French Classic & Turf Sire", 16400000, "EUR 200,000 Fee (2027)", true, 218000),
-      sire("Ace Impact", "France", "By Cracksman - Haras de Beaumont, FR", "Haras de Beaumont", "EUR 40,000 ('27)", "Arc de Triomphe & Jockey Club Winner", 0, "EUR 40,000 Fee (2027)", false, 43500),
-      sire("Almanzor", "France", "By Wootton Bassett - Haras d'Etreham, FR", "Haras d'Etreham", "Verify with farm", "Irish Champion & Jockey Club Winner", 0, "Haras d'Etreham (FR)", false, 35000),
-      sire("Hello Youmzain", "France", "By Kodiac - Haras d'Etreham, FR", "Haras d'Etreham", "EUR 30,000 ('27)", "2x G1 Sprint Champion", 0, "EUR 30,000 Fee (2027)", false, 32500),
-      sire("Onesto", "France", "By Frankel - Haras d'Etreham, FR", "Haras d'Etreham", "EUR 18,000 ('27)", "Grand Prix de Paris & Irish Champion G1W", 0, "EUR 18,000 Fee (2027)", false, 19600),
-      sire("St Mark's Basilica", "France", "By Siyouni - Haras de Bouquetot, FR", "Haras de Bouquetot", "EUR 35,000 ('27)", "6x G1 European Champion", 0, "EUR 35,000 Fee (2027)", false, 38000),
-      sire("Le Havre", "France", "By Noverre - Haras de Montfort & Preaux, FR", "Haras de Montfort & Preaux", "Verify with farm", "Prix du Jockey Club & Classic Sire", 0, "Montfort & Preaux (FR)", false, 45000),
-      sire("Galiway", "France", "By Galileo - Haras de Colleville, FR", "Haras de Colleville", "EUR 50,000 ('27)", "Leading French Sire of Sealiway & Vadeni", 0, "Haras de Colleville (FR)", false, 54500),
-      sire("Daryz", "France", "By Siyouni - Haras de Bonneval (Aga Khan Studs), FR", "Haras de Bonneval (Aga Khan Studs)", "EUR 25,000 ('27)", "New 2027 · French Classic & Group Prospect", 0, "EUR 25,000 Fee (2027)", false, 27000, true),
-
-      /* Japan Sires */
-      sire("Equinox", "Japan", "By Kitasan Black - Shadai Stallion Station, JP", "Shadai Stallion Station", "¥25,000,000 ('27)", "Longines World's Best Racehorse & 6x G1 Winner", 23500000, "¥25,000,000 Fee (2027)", true, 160000),
-      sire("Kitasan Black", "Japan", "By Black Tide - Shadai Stallion Station, JP", "Shadai Stallion Station", "¥20,000,000 ('27)", "Sire of Equinox · Leading Japanese Sire", 21200000, "¥20,000,000 Fee (2027)", true, 128000),
-      sire("Duramente", "Japan", "By King Kamehameha - Shadai Stallion Station, JP", "Shadai Stallion Station", "Verify with farm", "Classic Sire of Titleholder & Liberty Island", 0, "Shadai Stallion Station (JP)", false, 80000),
-      sire("Epiphaneia", "Japan", "By Symboli Kris S - Shadai Stallion Station, JP", "Shadai Stallion Station", "¥18,000,000 ('27)", "Japan Cup & Kikuka Sho Winner · G1 Sire", 0, "¥18,000,000 Fee (2027)", false, 115000),
-      sire("Kizuna", "Japan", "By Deep Impact - Shadai Stallion Station, JP", "Shadai Stallion Station", "¥20,000,000 ('27)", "Tokyo Yushun Winner & Top JP Sire", 0, "¥20,000,000 Fee (2027)", false, 128000),
-      sire("American Pharoah", "Japan", "By Pioneerof the Nile - JBBA Shizunai Stallion Station, JP", "JBBA Shizunai Stallion Station", "¥4,000,000 (~$25,254 USD) ('27)", "US Triple Crown & BC Classic Winner · Shizunai, Japan", 0, "¥4,000,000 (~$25,254 USD) (2027)", false, 25254),
-      sire("Mindframe", "Japan", "By Constitution - Shadai Stallion Station, JP", "Shadai Stallion Station", "Verify with farm", "G1 Dirt & Classic Stallion Prospect", 0, "Shadai Stallion Station (JP)", false, 45000),
-      sire("Satono Aladdin", "Japan", "By Deep Impact - Lex Stud, JP", "Lex Stud", "Verify with farm", "Yasuda Kinen Winner & G1 Sire", 0, "Lex Stud (JP)", false, 20000),
-
-      /* Canada Sires */
-      sire("Tapiture", "Canada", "By Tapit - Highfield Stock Farm, AB", "Highfield Stock Farm", "$6,000 CDN LFSN ('27)", "$50M+ Career Progeny Earnings", 0, "$6,000 CDN (2027)", false, 4500),
-      sire("Collusion Illusion", "Canada", "By Into Mischief - Ballycroy Bloodstock, ON", "Ballycroy Bloodstock", "Verify with farm", "G1 Bing Crosby Winner", 0, "Ballycroy Bloodstock (ON)", false, 4000),
-      sire("Tamarkuz", "Canada", "By Speightstown - Ballycroy Bloodstock, ON", "Ballycroy Bloodstock", "Verify with farm", "G1 Breeders' Cup Dirt Mile Winner", 0, "Ballycroy Bloodstock (ON)", false, 4000),
-      sire("Gamble's Exchange", "Canada", "By Exchange Rate - Ballycroy Bloodstock, ON", "Ballycroy Bloodstock", "Verify with farm", "Ontario Stakes Winner", 0, "Ballycroy Bloodstock (ON)", false, 2500),
-      sire("Sergei Prokofiev", "Canada", "By Scat Daddy - Ballycroy Bloodstock, ON", "Ballycroy Bloodstock", "Verify with farm", "Leading Ontario Sire", 0, "Ballycroy Bloodstock (ON)", false, 5000),
-      sire("Avie's Flatter", "Canada", "By Flatter - Colebrook Farms Stallion Station, ON", "Colebrook Farms Stallion Station", "Verify with farm", "Canadian Champion 2YO Colt", 0, "Colebrook Farms (ON)", false, 4000),
-      sire("Frac Daddy", "Canada", "By Scat Daddy - Colebrook Farms Stallion Station, ON", "Colebrook Farms Stallion Station", "Verify with farm", "G2 National Museum of Racing Hall of Fame Winner", 0, "Colebrook Farms (ON)", false, 4000),
-      sire("Perfect Speighty", "Canada", "By Speightstown - Colebrook Farms Stallion Station, ON", "Colebrook Farms Stallion Station", "Verify with farm", "Colebrook Stallion Station", 0, "Colebrook Farms (ON)", false, 3000),
-      sire("Mucho Macho Man", "Canada", "By Macho Uno - Adena Springs North, ON", "Adena Springs North", "Verify with farm", "Breeders' Cup Classic Winner", 0, "Adena Springs North (ON)", false, 5000),
-      sire("Weyburn", "Canada", "By Pioneerof the Nile - Adena Springs North, ON", "Adena Springs North", "Verify with farm", "G2 Gotham Stakes Winner", 0, "Adena Springs North (ON)", false, 5000),
-      sire("Point of Entry", "Canada", "By Dynaformer - Adena Springs North, ON", "Adena Springs North", "Verify with farm", "Multiple G1 Turf Winner", 0, "Adena Springs North (ON)", false, 5000),
-      sire("Shaman Ghost", "Canada", "By Ghostzapper - Adena Springs North, ON", "Adena Springs North", "Verify with farm", "Canadian Champion 3YO Colt", 0, "Adena Springs North (ON)", false, 5000),
-      sire("Silent Name (JPN)", "Canada", "By Sunday Silence - Adena Springs North, ON", "Adena Springs North", "Verify with farm", "Leading Ontario Turf & Classic Sire", 0, "Adena Springs North (ON)", false, 6000),
-      sire("Harlocap", "Canada", "By Capote - T. C. Westmeath Stud Farm, ON", "T. C. Westmeath Stud Farm", "Verify with farm", "T. C. Westmeath Stud Farm (ON)", 0, "T. C. Westmeath (ON)", false, 2500),
-
-      /* UAE Sires */
-      sire("Dubawi (UAE / Global Line)", "United Arab Emirates", "By Dubai Millennium - Godolphin & UAE Breeding Hub, UAE", "Godolphin & UAE Breeding Hub", "Verify with farm", "Global Godolphin / Darley Sire Line", 0, "UAE Hub (UAE)", false, 0),
-      sire("Too Darn Hot (UAE / Global Line)", "United Arab Emirates", "By Dubawi - Godolphin & UAE Breeding Hub, UAE", "Godolphin & UAE Breeding Hub", "Verify with farm", "Global Godolphin / Darley Sire Line", 0, "UAE Hub (UAE)", false, 0),
-      sire("Night of Thunder (UAE / Global Line)", "United Arab Emirates", "By Dubawi - Godolphin & UAE Breeding Hub, UAE", "Godolphin & UAE Breeding Hub", "Verify with farm", "Global Godolphin / Darley Sire Line", 0, "UAE Hub (UAE)", false, 0),
-      sire("Blue Point (UAE / Global Line)", "United Arab Emirates", "By Shamardal - Godolphin & UAE Breeding Hub, UAE", "Godolphin & UAE Breeding Hub", "Verify with farm", "Global Godolphin / Darley Sire Line", 0, "UAE Hub (UAE)", false, 0),
-      sire("Shamardal (UAE / Global Line)", "United Arab Emirates", "By Giant's Causeway - Godolphin & UAE Breeding Hub, UAE", "Godolphin & UAE Breeding Hub", "Verify with farm", "Global Godolphin / Darley Sire Line", 0, "UAE Hub (UAE)", false, 0),
-      sire("AF Maher (Arabian / Endurance Ref)", "United Arab Emirates", "By Marwan Al Shaqab - Al Wathba / Emirates Bloodstock Hub, UAE", "Emirates Bloodstock & Endurance Hub", "Verify with farm", "Regional Racing & Bloodstock Reference", 0, "Emirates Hub (UAE)", false, 0)
-    ];
-
-    rawStallions.push(...expansion.stallions.map(e => ({...sire(e.name, e.region, e.line, e.farm, e.fee, e.sourceNote, 0, "Earnings not entered", false, e.feeUsd), ...e, expansionEntry: true})));
-    const seenSireKeys = new Set();
-    const stallions = rawStallions.filter(item => {
-      const key = `${item.name.toLowerCase()}||${item.region.toLowerCase()}`;
-      if (seenSireKeys.has(key)) return false;
-      seenSireKeys.add(key);
-      return true;
-    });
 
     // Browser-local saved stallions. Store a stable identity, not an array index.
     const WATCH_KEY = "sr-watchlist-v1";
@@ -1846,7 +1332,7 @@
         ? "Saved on this browser only. No account, email alerts or cross-device sync."
         : "Browser storage is unavailable. Your selections may be lost when you reload.";
       grid.innerHTML = entries.map(({s,idx}) => {
-        const profile = s.profileUrl || getStallionProfileUrl(s.name);
+        const profile = getRecordProfileUrl(s);
         return '<article class="card watch-card"><button type="button" class="lb-name" onclick="openStallionModal(' + idx + ')">' + escapeHtml(s.name) +
           '</button><p class="meta">' + escapeHtml(s.farm) + ' · ' + escapeHtml(s.region) +
           '</p><div><span class="lb-caption">Published fee / season</span><strong>' + escapeHtml(s.fee || "Not available") +
@@ -2259,7 +1745,7 @@ function renderComparison(){
       const s = stallions[idx];
       if (!s) return;
       const branch = classifySireLine(`${s.name} ${s.line}`);
-      const profileUrl = s.profileUrl || getStallionProfileUrl(s.name);
+      const profileUrl = getRecordProfileUrl(s);
       lastFocusedElement = document.activeElement;
       document.getElementById("modalBadge").textContent = s.isNew2027
         ? `${s.region} · New to Stud 2027`
@@ -2405,7 +1891,7 @@ function renderComparison(){
         .sort((a, b) => (Number(b.s.earningsVal) || 0) - (Number(a.s.earningsVal) || 0) || a.s.name.localeCompare(b.s.name))
         .slice(0, 10);
       row.innerHTML = top.map(({ s, idx }) => {
-        const profileUrl = s.profileUrl || getStallionProfileUrl(s.name);
+        const profileUrl = getRecordProfileUrl(s);
         const profileBtn = profileUrl
           ? `<a class="btn-inquire-inline" href="${profileUrl}" onclick="event.stopPropagation();">Profile</a>`
           : `<button type="button" class="btn-inquire-inline" onclick="event.stopPropagation(); inquireAboutStallion(${idx})">Inquire</button>`;
@@ -2454,7 +1940,7 @@ function renderComparison(){
         return;
       }
       listEl.innerHTML = visible.map(({ s, idx }) => {
-        const profileUrl = s.profileUrl || getStallionProfileUrl(s.name);
+        const profileUrl = getRecordProfileUrl(s);
         const profileLink = profileUrl
           ? `<a class="tracker-item-link" href="${profileUrl}" onclick="event.stopPropagation();">Profile</a>`
           : "";
@@ -2473,64 +1959,6 @@ function renderComparison(){
 
     let leaderboardMode = "progeny";
     let leaderboardLimit = 24;
-    const SALES_STAGES = { weanling: "Weanlings", yearling: "Yearlings", twoYearOld: "Two-year-olds in training" };
-    const SALES_FIELDS = { gross: "Gross sales", average: "Average price", median: "Median price", top: "Highest price", sold: "Number sold" };
-
-    // Optional future source-backed fields: performanceStats.career,
-    // progenyAnnual[year], progenyLifetime, sales[year][stage].
-    // A missing observation is null, never zero. Old mixed earnings remain
-    // historical reported snapshots are only ranked within their identified comparison cohort.
-    function lbNumber(value) {
-      return typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : null;
-    }
-    function lbMoney(value, currency) {
-      if (lbNumber(value) === null || !currency || !/^[A-Z]{3}$/.test(currency)) return "Not available";
-      try { return new Intl.NumberFormat("en-US", { style: "currency", currency, maximumFractionDigits: 0, currencyDisplay: "code" }).format(value); }
-      catch (_) { return "Not available"; }
-    }
-    // A ranking compares a single currency, date, source and coverage cohort.
-    // Never combine unlike currencies or assign a rank to missing data.
-    function lbComparison(record, currency, unit = "money") {
-      if (!record?.asOf || !record?.coverage || !record?.sourceLabel || (unit === "money" && !/^[A-Z]{3}$/.test(currency || ""))) return {};
-      const key = JSON.stringify([unit, currency || "", record.asOf, record.coverage, record.sourceLabel]);
-      return { rankGroup: "source:" + key, rankLabel: [unit === "money" ? currency : "Number sold", record.coverage, record.sourceLabel, "as of " + record.asOf].join(" · ") };
-    }
-    function lbRead(s, mode, year) {
-      const stats = s.performanceStats || {};
-      const stored = mode === "career" ? stats.career : mode === "lifetime" ? stats.progenyLifetime : stats.progenyAnnual?.[year];
-      if (stored) {
-        if (stored.status === "unraced" && mode === "career") return { amount: null, text: "Unraced", note: stored.sourceLabel || "Racing status recorded" };
-        if (stored.status === "no-runners" && mode !== "career") return { amount: null, text: "No runners yet", note: stored.sourceLabel || "Progeny status recorded" };
-        const amount = lbNumber(stored.amount);
-        const text = lbMoney(amount, stored.currency);
-        if (amount !== null && text !== "Not available") return { amount, text, note: [stored.asOf && `As of ${stored.asOf}`, stored.coverage, stored.sourceLabel].filter(Boolean).join(" · ") || "Coverage / source date pending", ...lbComparison(stored, stored.currency) };
-      }
-      const legacy = String(s.earningsText || "");
-      const amount = lbNumber(s.earningsVal);
-      if (mode === "career" && /\bcareer earnings\b/i.test(legacy) && !/progeny/i.test(legacy) && amount > 0) {
-        return { amount, text: legacy.replace(/\s*career earnings\b/i, ""), note: "Historical registry record · source/date to verify", ...((s.region === "United States" && /^\$/.test(legacy)) ? { rankGroup: "historical-career-usd", rankLabel: "Historical registry USD career earnings (some are reported minimums; sources/dates unverified)" } : {}) };
-      }
-      if (mode === "career" && /\bunraced\b/i.test(String(s.bt || ""))) return { amount: null, text: "Unraced (reported)", note: "Registry record · source to verify" };
-      if (mode === "annual" && year === "2026" && amount > 0 && /2026/.test(legacy) && /^\$/.test(legacy) && !/career|fee/i.test(legacy)) {
-        return { amount, text: legacy.replace(/\s*\(.+\)\s*$/, ""), note: legacy.replace(/^.*?\(/, "").replace(/\)\s*$/, "") + " · historical snapshot; scope/source to verify", ...((s.region === "United States" && /\(BloodHorse Dec 18, 2026\)$/.test(legacy)) ? { rankGroup: "historical-2026-bloodhorse-usd", rankLabel: "Historical registry USD figures attributed to BloodHorse, Dec 18, 2026 (coverage/source unverified)" } : {}) };
-      }
-      if (mode === "lifetime") {
-        const match = String(s.bt || "").match(/(\$[\d,.]+[MBK]?\+?)\s+Career Progeny Earnings/i);
-        if (match) return { amount: null, text: match[1], note: "Historical registry highlight · date/scope to verify" };
-      }
-      return { amount: null, text: "Not available", note: "Verified data not yet entered" };
-    }
-    function lbSales(s, year, stage) {
-      return s.performanceStats?.sales?.[year]?.[stage] || {};
-    }
-    function lbSalesValue(sales, field) {
-      const amount = lbNumber(sales[field]);
-      if (amount === null) return "Not available";
-      return field === "sold" || field === "offered" ? new Intl.NumberFormat("en-US").format(amount) : lbMoney(amount, sales.currency);
-    }
-    function lbSaleNote(sales) {
-      return [sales.asOf && `As of ${sales.asOf}`, sales.coverage, sales.sourceLabel].filter(Boolean).join(" · ") || "Verified auction data not yet entered";
-    }
     function lbDetailRow(label, value) {
       return `<div class="lb-detail-row"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`;
     }
