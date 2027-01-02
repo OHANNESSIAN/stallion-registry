@@ -786,6 +786,7 @@
 
   </style>
   <link rel="stylesheet" href="/brand.css?v=20270101-seo" />
+<link rel="stylesheet" href="/assets/nearby-discovery.css?v=20270102-location" />
 </head>
 <body>
   <header class="topbar">
@@ -855,12 +856,42 @@
           <div class="hero">
             <div class="hero-eyebrow">International Bloodstock Intelligence</div>
             <h1>Thoroughbred Stallion Directory &amp; Stud Fees</h1>
-            <p>Find stallions, compare published stud fees and follow the breeding industry.</p>
+            <p>Discover stallions in your breeding region, explore pedigrees and follow the global bloodstock market.</p>
+            <div class="nearby-hero-actions" aria-label="Find stallions by location">
+              <button id="sr-near-use" type="button" class="btn sr-near-primary">
+                <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                Discover Stallions Near Me
+              </button>
+              <div class="nearby-secondary-actions">
+                <button id="sr-near-choose" type="button" aria-expanded="false" aria-controls="sr-near-picker">Choose breeding location</button>
+                <a href="/stallion-directory" id="sr-near-world">Explore worldwide</a>
+              </div>
+              <form id="sr-near-picker" class="sr-near-picker" hidden>
+                <label for="sr-near-location">Where is your mare based?</label>
+                <div><select id="sr-near-location" required aria-label="Select a country or breeding locality"><option value="">Select country or locality</option></select><button class="btn sr-near-primary" type="submit">Discover</button></div>
+              </form>
+              <p id="sr-near-status" class="sr-near-status" role="status" aria-live="polite" hidden></p>
+            </div>
             <form class="hero-search" onsubmit="runHeroSearch(event)">
               <input id="heroSearchInput" type="search" aria-label="Search stallions, sires or farms" placeholder="Stallion, sire, or farm..." />
               <button type="submit" class="btn btn-primary">Search</button>
             </form>
           </div>
+          <section id="sr-near-results" class="sr-near-results dashboard-panel" aria-labelledby="sr-near-title" hidden>
+            <div class="sr-near-heading">
+              <div><h2 id="sr-near-title" tabindex="-1">Nearest listed stallions</h2><p id="sr-near-context" class="meta"></p></div>
+              <button type="button" class="sr-near-clear" id="sr-near-clear" aria-label="Close location results">Close</button>
+            </div>
+            <p class="sr-near-note" id="sr-near-note"></p>
+            <div id="sr-near-list" class="sr-near-list"></div>
+            <div class="sr-near-more">
+              <button type="button" class="btn btn-secondary" id="sr-near-more" hidden>Show more nearby</button>
+              <button type="button" class="btn btn-secondary" id="sr-near-expand" hidden>Expand search area</button>
+              <button type="button" class="btn btn-secondary" id="sr-near-back" hidden>Back to closest</button>
+              <a id="sr-near-full" href="/stallion-directory" class="sr-near-all">Explore full directory</a>
+            </div>
+            <p class="sr-near-method">Distances are approximate, straight-line distances to listed farm localities, not driving routes. Confirm standing status and nomination availability with each farm. Country-only records appear in the full directory.</p>
+          </section>
           <div id="statsStrip" class="stats-strip"><span class="stats-item"><strong>344</strong>Stallion listings</span><span class="stats-item"><strong>99</strong>Farm listings</span><span class="stats-item"><strong>11</strong>Markets</span></div>
         </div>
         <section class="daily-brief-teaser" aria-labelledby="daily-brief-title">
@@ -2384,6 +2415,8 @@ function renderComparison(){
       console.error("Init error:", err);
     }
   </script>
+<script defer src="/data/farm-localities.js?v=20270102-location"></script>
+<script defer src="/assets/nearby-discovery.js?v=20270102-location"></script>
 </body>
 </html>
 
