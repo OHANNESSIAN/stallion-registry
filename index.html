@@ -676,6 +676,44 @@
       .wrap { padding: 16px 14px 48px; }
       .hero { padding: 20px; }
     }
+    .mobile-dock{display:none}
+@media(max-width:860px){body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}.mobile-dock{position:fixed;bottom:0;left:0;right:0;z-index:35;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px 4px calc(5px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #dfd4c5;box-shadow:0 -4px 16px #2c1d1310}.mobile-dock a{display:flex;min-width:0;min-height:54px;align-items:center;justify-content:center;flex-direction:column;gap:3px;color:#6b5647;text-decoration:none;font-size:10px;font-weight:700;text-align:center;line-height:1.15;border-radius:8px;padding:5px 1px}.mobile-dock a[aria-current="page"]{background:#efe6da;color:#4a2e1b}.mobile-dock a:focus-visible{outline:2px solid #4a2e1b;outline-offset:-2px}}
+@media(max-width:350px){.mobile-dock a{font-size:9px}}
+
+    .research-form{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+    .research-form input,.compare-picker input,.compare-select{flex:1;min-width:0;width:100%;background:white;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:12px;font-size:16px}
+    .research-form .btn{justify-content:center;min-height:44px}
+    .research-results{display:grid;gap:10px;margin-top:12px}
+    .research-result{display:grid;gap:9px;background:white;border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+    .research-result .lb-name{width:fit-content;max-width:100%;overflow-wrap:anywhere;text-align:left}
+    .research-result .meta{margin:0}
+    .research-result .watch-actions{gap:6px}
+    .research-tabs{display:flex;gap:6px;flex-wrap:wrap}
+    .research-tabs button[aria-pressed="true"]{background:var(--navy);color:white;border-color:var(--navy)}
+    .compare-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:7px 10px;border:1px solid var(--line);background:var(--surface);color:var(--navy);border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;white-space:normal;text-align:center}
+    .compare-toggle[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold)}
+    .compare-toggle[hidden]{display:none!important}
+    .compare-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+    .compare-chip{display:inline-flex;align-items:center;gap:8px;background:var(--gold-soft);border:1px solid var(--line);border-radius:10px;font-size:13px;font-weight:700;padding:5px 9px;max-width:100%}
+    .compare-chip button{background:transparent;border:0;color:var(--navy);font-size:19px;min-width:32px;min-height:32px;cursor:pointer}
+    .compare-metric{background:white;border:1px solid var(--line);border-radius:12px;padding:13px;display:grid;gap:8px;min-width:0}
+    .compare-metric h3{margin:0;font-size:1.3rem}
+    .compare-values{display:grid;grid-template-columns:repeat(var(--compare-count,1),minmax(0,1fr));gap:8px}
+    .compare-value{background:var(--bg);border-radius:9px;padding:10px;min-width:0;overflow-wrap:anywhere;display:grid;align-content:start;gap:5px}
+    .compare-value strong{font-size:15px;color:var(--navy)}
+    .compare-value .meta{font-size:11px;line-height:1.4;margin:0}
+    .compare-name{font-size:12px;font-weight:750;color:var(--muted);text-align:left;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+    .compare-picker{display:grid;gap:8px;margin:12px 0}
+    .compare-suggestions{display:grid;gap:5px}
+    .compare-suggestion{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:5px 0;font-size:13px}
+    .compare-suggestion span{min-width:0;overflow-wrap:anywhere}
+    .compare-picker .btn{min-height:40px}
+    .compare-page-actions{display:flex;flex-wrap:wrap;gap:8px}
+    #modalCompareLink[hidden],#compareNotice[hidden]{display:none!important}
+    #compareNotice{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);z-index:100;background:var(--navy);color:white;padding:12px 15px;border-radius:10px;font-size:13px;font-weight:700;box-shadow:var(--shadow);text-align:center}
+    @media(max-width:860px){#compareNotice{bottom:calc(80px + env(safe-area-inset-bottom,0px))}}
+    .compare-entry-link{font-size:13px;font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+    @media(max-width:480px){.compare-values{grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr))}.compare-value strong{font-size:14px}.research-form input{flex-basis:170px}.dir-right{gap:5px}.dir-right .watch-toggle,.dir-right .compare-toggle,.dir-right .btn{min-height:38px}}
   </style>
   <link rel="stylesheet" href="/brand.css?v=20270101-seo" />
 </head>
@@ -687,9 +725,11 @@
       <span class="brand-bottom">REGISTRY</span>
     </a>
     <nav class="nav" aria-label="Primary Navigation">
+      <button type="button" class="nav-btn" data-page="search" onclick="openUniversalSearch()">Search</button>
       <button type="button" class="nav-btn" data-page="directory" onclick="navigate('directory')">Stallion Directory</button>
       <a class="nav-btn nav-daily" href="/bloodstock-brief">Daily Bloodstock Brief</a>
       <button type="button" class="nav-btn" data-page="leaderboard" onclick="navigate('leaderboard')">Leading Sires</button>
+      <button type="button" class="nav-btn" data-page="compare" onclick="navigate('compare')">Compare <span data-compare-count></span></button>
       <button type="button" class="nav-btn" data-page="watchlist" onclick="navigate('watchlist')">My Watchlist</button>
       <button type="button" class="nav-btn" data-page="power" onclick="navigate('power')">Stallion Power</button>
       <button type="button" class="nav-btn" data-page="farms" onclick="navigate('farms')">Stud Farms</button>
@@ -717,9 +757,11 @@
       <button type="submit" class="btn btn-primary">Search</button>
     </form>
     <nav class="drawer-nav" aria-label="Main menu">
+      <a class="drawer-row" href="#search" onclick="openUniversalSearch(); return false;">Search stallions, sires &amp; farms<span class="drawer-arrow" aria-hidden="true">&rsaquo;</span></a>
       <a class="drawer-row" href="#directory" onclick="navigate('directory'); return false;">Stallion Directory<span class="drawer-arrow" aria-hidden="true">&rsaquo;</span></a>
       <a class="drawer-row drawer-daily" href="/bloodstock-brief">Daily Bloodstock Brief<span class="drawer-arrow" aria-hidden="true">&rsaquo;</span></a>
       <a class="drawer-row" href="#leaderboard" onclick="navigate('leaderboard'); return false;">Leading Sires &amp; Rankings<span class="drawer-arrow" aria-hidden="true">&rsaquo;</span></a>
+      <a class="drawer-row" href="#compare" onclick="navigate('compare'); return false;">Compare Stallions<span class="drawer-count" data-compare-count></span><span class="drawer-arrow" aria-hidden="true">&rsaquo;</span></a>
       <a class="drawer-row" href="#watchlist" onclick="navigate('watchlist'); return false;">My Watchlist<span class="drawer-count" data-watch-count></span><span class="drawer-arrow" aria-hidden="true">&rsaquo;</span></a>
       <a class="drawer-row" href="#power" onclick="navigate('power'); return false;">Stallion Power · Mare Matching<span class="drawer-arrow" aria-hidden="true">&rsaquo;</span></a>
       <a class="drawer-row" href="#farms" onclick="navigate('farms'); return false;">Stud Farms<span class="drawer-arrow" aria-hidden="true">&rsaquo;</span></a>
@@ -743,11 +785,12 @@
         <h1>Thoroughbred Stallion Directory &amp; Stud Fees</h1>
         <p>Find the right stallion. Compare published 2027 stud fees, explore leading farms and follow the breeding industry.</p>
         <form class="hero-search" onsubmit="runHeroSearch(event)">
-          <input id="heroSearchInput" type="search" placeholder="Search stallion, sire, or farm..." />
+          <input id="heroSearchInput" type="search" aria-label="Search stallions, sires or farms" placeholder="Search stallion, sire, or farm..." />
           <button type="submit" class="btn btn-primary">Search</button>
         </form>
         <div class="hero-actions">
           <a class="btn btn-primary" href="/bloodstock-brief">Daily Bloodstock Brief &rarr;</a>
+          <button type="button" class="btn btn-secondary" onclick="navigate('compare')">Compare Stallions <span data-compare-count></span></button>
           <button type="button" class="btn btn-secondary" onclick="navigate('watchlist')">My Watchlist</button>
           <button type="button" class="btn btn-secondary" onclick="openStallionPower()">Stallion Power · Match Your Mare</button>
           <button id="heroBrowseSiresBtn" type="button" class="btn btn-secondary" onclick="navigate('directory')">Directory</button>
@@ -861,8 +904,38 @@
       </div>
     </section>
 
+    <section id="page-search" class="page">
+      <div class="section-head"><h2>Search stallions &amp; farms</h2><button type="button" class="btn btn-secondary btn-sm" onclick="navigate('compare')">Compare <span data-compare-count></span></button></div>
+      <form class="research-form" onsubmit="event.preventDefault(); resetUniversalSearch()">
+        <input id="globalSearchInput" aria-label="Search stallion, sire, farm or country" type="search" placeholder="Stallion, sire line, farm or country" oninput="resetUniversalSearch()" autocomplete="off">
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+      <div class="research-tabs" aria-label="Search result type">
+        <button class="btn btn-secondary" data-search-mode="all" aria-pressed="true" onclick="setSearchMode('all')">All</button>
+        <button class="btn btn-secondary" data-search-mode="stallions" aria-pressed="false" onclick="setSearchMode('stallions')">Stallions</button>
+        <button class="btn btn-secondary" data-search-mode="farms" aria-pressed="false" onclick="setSearchMode('farms')">Farms</button>
+      </div>
+      <p class="meta" id="globalSearchCount" aria-live="polite"></p>
+      <div id="globalSearchResults" class="research-results"></div>
+    </section>
+    <section id="page-compare" class="page">
+      <div class="section-head"><h2 id="compareHeading" tabindex="-1">Compare Stallions</h2></div>
+      <p class="meta">Choose up to three stallions. Compare published fees, breeding lines, career and progeny earnings, and auction statistics. Dates, currencies and source coverage may differ; missing information is not zero.</p>
+      <div class="compare-picker card">
+        <label for="compareSearch"><strong>Add stallions</strong></label>
+        <input id="compareSearch" type="search" placeholder="Type a stallion name or farm" oninput="renderCompareSuggestions()" autocomplete="off">
+        <div id="compareSuggestions" class="compare-suggestions"></div>
+        <div id="compareChips" class="compare-chips"></div>
+        <div class="compare-page-actions"><button class="btn btn-secondary" type="button" onclick="clearCompare()">Clear selection</button><button class="btn btn-secondary" type="button" onclick="openUniversalSearch()">Search directory</button></div>
+        <p id="compareStatus" class="meta" aria-live="polite"></p>
+      </div>
+      <label for="compareSaleYear" class="meta">Auction season</label>
+      <select id="compareSaleYear" class="compare-select" onchange="renderComparison()"><option value="2026">2026</option><option value="2027">2027</option></select>
+      <div id="compareResults" class="research-results"></div>
+    </section>
+
     <section id="page-directory" class="page">
-      <div class="section-head"><h2>Stallion Directory</h2></div>
+      <div class="section-head"><h2>Stallion Directory</h2><button type="button" class="btn btn-secondary btn-sm" onclick="navigate('compare')">Compare <span data-compare-count></span></button></div>
       <p class="meta" style="margin-bottom:12px">Listings include regional/shuttle placements and earlier seasons. Confirm 2027 availability and fees directly with each farm.</p>
       <div class="controls">
         <input id="searchInput" type="search" placeholder="Filter by stallion, farm, or line..." oninput="resetAndRenderDirectory()" />
@@ -924,7 +997,7 @@
     <section id="page-watchlist" class="page">
       <div class="section-head"><h2 id="watchHeading" tabindex="-1">My Watchlist</h2></div>
       <p class="meta">Keep your stallion research in one place. Save stallions from the directory, rankings or profile previews, then return to their published fees and available statistics.</p>
-      <div class="watch-actions"><button type="button" class="btn btn-primary" onclick="navigate('directory')">Find stallions</button><a class="btn btn-secondary" href="/bloodstock-brief">Read Daily Bloodstock Brief</a></div>
+      <div class="watch-actions"><button type="button" class="btn btn-primary" onclick="openUniversalSearch()">Find stallions</button><button type="button" class="btn btn-secondary" onclick="navigate('compare')">Compare <span data-compare-count></span></button><a class="btn btn-secondary" href="/bloodstock-brief">Read Daily Bloodstock Brief</a></div>
       <p id="watchStorageNotice" class="watch-storage">Saved on this browser only. No account, email alerts or cross-device sync.</p>
       <p id="watchCount" class="meta" aria-live="polite"></p>
       <div id="watchlistGrid" class="watch-grid"></div>
@@ -1045,13 +1118,15 @@
       <div id="modalFee" style="font-weight: 800; color: var(--navy);"></div>
       <div id="modalRoster" class="meta"></div>
       <div id="modalDetail" class="meta"></div>
-      <div id="modalPerformance" hidden></div>
       <div class="toolbar-actions">
         <a id="modalProfileLink" href="#directory" class="btn btn-secondary" style="display:none;">Full Profile Page</a>
         <button id="modalWatchBtn" type="button" class="watch-toggle" onclick="toggleWatch(Number(this.dataset.watchIndex), event)" hidden>Save</button>
+        <button id="modalCompareBtn" type="button" class="compare-toggle" onclick="toggleCompare(Number(this.dataset.compareIndex),event)" hidden>Compare</button>
         <button id="modalInquireBtn" type="button" class="btn btn-primary">Inquire</button>
         <button type="button" class="btn btn-secondary" onclick="closeDetailModal()">Close</button>
       </div>
+      <button id="modalCompareLink" type="button" class="btn btn-secondary" onclick="closeDetailModal(); navigate('compare')" hidden>Open comparison <span data-compare-count></span></button>
+      <div id="modalPerformance" hidden></div>
     </div>
   </div>
 
@@ -1075,6 +1150,7 @@
       <div class="footer-links">
         <a href="#directory" onclick="navigate('directory'); return false;">Directory</a>
         <a href="/bloodstock-brief">Daily Bloodstock Brief</a>
+        <a href="#compare" onclick="navigate('compare'); return false;">Compare Stallions</a>
         <a href="#watchlist" onclick="navigate('watchlist'); return false;">My Watchlist</a>
         <a href="/about">About &amp; Our Mission</a>
         <a href="#tracker" onclick="navigate('tracker'); return false;">Fee &amp; Roster Tracker</a>
@@ -1090,6 +1166,9 @@
       </div>
     </div>
   </footer>
+
+  <div id="compareNotice" role="status" aria-live="polite" hidden></div>
+  <nav class="mobile-dock" aria-label="Quick navigation"><a href="#home" data-dock-page="home" onclick="navigate('home'); return false;" aria-current="page"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H15v-6H9v6H3z"/></svg><span>Home</span></a><a href="#search" data-dock-page="search" onclick="openUniversalSearch(); return false;"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search</span></a><a href="#leaderboard" data-dock-page="leaderboard" onclick="navigate('leaderboard'); return false;"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V12h4v8m3 0V4h4v16m3 0v-9h4v9"/></svg><span>Rankings</span></a><a href="/bloodstock-brief"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><span>Daily Brief</span></a><a href="#watchlist" data-dock-page="watchlist" onclick="navigate('watchlist'); return false;"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg><span>Watchlist</span></a></nav>
 
   <script src="/tracker-updates.js"></script>
   <script src="/data/registry-expansion.js?v=20270101-seo"></script>
@@ -1432,7 +1511,7 @@
         : "";
     }
 
-    const VALID_PAGES = ["home", "directory", "leaderboard", "watchlist", "farms", "tracker", "power", "submit"];
+    const VALID_PAGES = ["home", "search", "compare", "directory", "leaderboard", "watchlist", "farms", "tracker", "power", "submit"];
     const PAGE_SIZE = 12;
     let directoryLimit = PAGE_SIZE;
     let lastFocusedElement = null;
@@ -1773,10 +1852,63 @@
           '</p><div><span class="lb-caption">Published fee / season</span><strong>' + escapeHtml(s.fee || "Not available") +
           '</strong></div><div class="watch-actions"><button type="button" class="btn btn-secondary btn-sm" onclick="openStallionModal(' + idx + ')">View details</button>' +
           (profile ? '<a class="btn btn-secondary btn-sm" href="' + escapeHtml(profile) + '">Full profile</a>' : '') +
-          watchButtonHTML(idx) + '</div></article>';
+          watchButtonHTML(idx) + compareButtonHTML(idx) + '</div></article>';
       }).join("") || '<div class="card"><strong>Your research starts here.</strong><p class="meta">Tap ☆ Save beside a stallion in the directory or leaderboard to add it to this list.</p></div>';
       syncWatchButtons();
     }
+
+    let searchMode="all", searchStallionLimit=12, searchFarmLimit=12;
+    const COMPARE_KEY="sr-compare-v1";
+    let selectedCompareKeys=readCompare(), compareNoticeTimer;
+function normalizedSearch(value){return String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()}
+function scoreSearch(q,primary,other){const name=normalizedSearch(primary), details=normalizedSearch(other), words=q.split(/\s+/).filter(Boolean);if(!q)return 0;if(name===q)return 100;if(name.startsWith(q))return 80;if(name.includes(q))return 60;if(words.every(w=>`${name} ${details}`.includes(w)))return 30;return -1}
+function searchStallions(q){return stallions.map((s,idx)=>({s,idx,score:scoreSearch(q,s.name,[s.line,s.farm,s.region].join(" "))})).filter(x=>x.score>=0).sort((a,b)=>b.score-a.score||a.s.name.localeCompare(b.s.name))}
+function searchFarms(q){return farms.map((f,idx)=>({f,idx,score:scoreSearch(q,f.name,[f.location,f.region,f.focus,getFarmStandingSires(f).join(" ")].join(" "))})).filter(x=>x.score>=0).sort((a,b)=>b.score-a.score||a.f.name.localeCompare(b.f.name))}
+function openUniversalSearch(value){if(typeof value==="string"){document.getElementById("globalSearchInput").value=value;searchMode="all";searchStallionLimit=12;searchFarmLimit=12}navigate("search");document.getElementById("globalSearchInput").focus({preventScroll:true})}
+function resetUniversalSearch(){searchStallionLimit=12;searchFarmLimit=12;renderUniversalSearch()}
+function setSearchMode(mode){if(!["all","stallions","farms"].includes(mode))return;searchMode=mode;resetUniversalSearch()}
+function renderUniversalSearch(){
+ const q=normalizedSearch(document.getElementById("globalSearchInput").value);
+ const sires=searchMode==="farms"?[]:searchStallions(q), studs=searchMode==="stallions"?[]:searchFarms(q);
+ document.querySelectorAll("[data-search-mode]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.searchMode===searchMode)));
+ document.getElementById("globalSearchCount").textContent=`${sires.length} matching stallion listings · ${studs.length} matching farms`;
+ const sireHTML=sires.slice(0,searchStallionLimit).map(({s,idx})=>`<article class="research-result"><button type="button" class="lb-name" onclick="openStallionModal(${idx})">${escapeHtml(s.name)}</button><p class="meta">${escapeHtml(s.farm)} · ${escapeHtml(s.region)}</p><strong>${escapeHtml(s.fee || "Fee not available")}</strong><div class="watch-actions"><button type="button" class="btn btn-sm btn-secondary" onclick="openStallionModal(${idx})">View details</button>${watchButtonHTML(idx)}${compareButtonHTML(idx)}</div></article>`).join("");
+ const farmHTML=studs.slice(0,searchFarmLimit).map(({f,idx})=>`<article class="research-result"><button type="button" class="lb-name" onclick="openFarmModal(${idx})">${escapeHtml(f.name)}</button><p class="meta">${escapeHtml(f.location)} · ${getFarmStandingSires(f).length} listed stallions</p><button type="button" class="btn btn-sm btn-secondary" onclick="openFarmModal(${idx})">View farm &amp; roster</button></article>`).join("");
+ const sireGroup=sires.length?`<div class="section-head"><h2>Stallions (${sires.length})</h2></div>${sireHTML}${sires.length>searchStallionLimit?'<button type="button" class="btn btn-secondary" onclick="searchStallionLimit += 12; renderUniversalSearch()">Show more stallions</button>':""}`:"";
+ const farmGroup=studs.length?`<div class="section-head"><h2>Farms (${studs.length})</h2></div>${farmHTML}${studs.length>searchFarmLimit?'<button type="button" class="btn btn-secondary" onclick="searchFarmLimit += 12; renderUniversalSearch()">Show more farms</button>':""}`:"";
+ const farmFirst=studs[0]&&(!sires[0]||studs[0].score>sires[0].score);
+ document.getElementById("globalSearchResults").innerHTML=(farmFirst?farmGroup+sireGroup:sireGroup+farmGroup)||'<div class="card"><strong>No results found.</strong><p class="meta">Try another name, check the spelling, or choose All.</p></div>';
+ syncCompareButtons();
+}
+function readCompare(){try{const raw=JSON.parse(localStorage.getItem(COMPARE_KEY)||"[]");return new Set(Array.isArray(raw)?raw.filter(v=>typeof v==="string").slice(0,3):[])}catch(_){return new Set()}}
+function comparisonEntries(){return [...selectedCompareKeys].map(key=>{const idx=stallions.findIndex(s=>watchKey(s)===key);return idx>=0?{s:stallions[idx],idx}:null}).filter(Boolean)}
+function compareButtonHTML(idx){const s=stallions[idx],picked=selectedCompareKeys.has(watchKey(s));return `<button type="button" class="compare-toggle" data-compare-index="${idx}" aria-pressed="${picked}" aria-label="${escapeHtml((picked?"Remove ":"Compare ")+s.name)}" onclick="toggleCompare(${idx},event)">${picked?"✓ Added":"＋ Compare"}</button>`}
+function syncCompareButtons(){const count=comparisonEntries().length;document.querySelectorAll("[data-compare-index]").forEach(btn=>{const s=stallions[Number(btn.dataset.compareIndex)];if(!s)return;const picked=selectedCompareKeys.has(watchKey(s));btn.setAttribute("aria-pressed",String(picked));btn.setAttribute("aria-label",(picked?"Remove ":"Compare ")+s.name+(picked?" from comparison":""));btn.textContent=picked?"✓ Added":"＋ Compare"});document.querySelectorAll("[data-compare-count]").forEach(el=>el.textContent=count?`(${count}/3)`:"");}
+function persistCompare(){try{localStorage.setItem(COMPARE_KEY,JSON.stringify([...selectedCompareKeys]))}catch(_){}}
+function toggleCompare(idx,event){if(event)event.stopPropagation();const s=stallions[idx];if(!s)return;const key=watchKey(s);if(selectedCompareKeys.has(key)){selectedCompareKeys.delete(key);showCompareNotice(`${s.name} removed`)}else{if(comparisonEntries().length>=3){showCompareNotice("Three stallions selected. Remove one before adding another.");return}selectedCompareKeys.add(key);showCompareNotice(`${s.name} added · ${comparisonEntries().length} of 3`)}persistCompare();if(document.getElementById("page-compare").classList.contains("active"))renderComparison();syncCompareButtons()}
+function clearCompare(){selectedCompareKeys.clear();persistCompare();renderComparison();syncCompareButtons()}
+function showCompareNotice(msg){const n=document.getElementById("compareNotice");n.textContent=msg;n.hidden=false;clearTimeout(compareNoticeTimer);compareNoticeTimer=setTimeout(()=>{n.hidden=true},3600)}
+function renderCompareSuggestions(){const q=normalizedSearch(document.getElementById("compareSearch").value);const available=searchStallions(q).filter(({s})=>!selectedCompareKeys.has(watchKey(s)));const shortlist=q?available.slice(0,6):available.filter(({s})=>savedWatchKeys.has(watchKey(s))).slice(0,5);document.getElementById("compareSuggestions").innerHTML=shortlist.map(({s,idx})=>`<div class="compare-suggestion"><span><strong>${escapeHtml(s.name)}</strong><br>${escapeHtml(s.farm)}</span>${compareButtonHTML(idx)}</div>`).join("")||(q?'<p class="meta">No additional matching stallions.</p>':'<p class="meta">Search by name, or add stallions from your watchlist.</p>');syncCompareButtons()}
+function renderComparison(){
+ const entries=comparisonEntries();
+ selectedCompareKeys=new Set(entries.map(({s})=>watchKey(s)));
+ document.getElementById("compareChips").innerHTML=entries.map(({s,idx})=>`<span class="compare-chip">${escapeHtml(s.name)} <button type="button" aria-label="${escapeHtml("Remove "+s.name)}" onclick="toggleCompare(${idx},event)">×</button></span>`).join("");
+ document.getElementById("compareStatus").textContent=`${entries.length} of 3 selected · Browser-local selection`;
+ renderCompareSuggestions();
+ const out=document.getElementById("compareResults");
+ if(!entries.length){out.innerHTML='<div class="card"><strong>Select stallions to begin.</strong><p class="meta">Search above or tap Compare beside any stallion in the directory, rankings or watchlist.</p></div>';return}
+ const metric=(label,fn)=>`<section class="compare-metric"><h3>${escapeHtml(label)}</h3><div class="compare-values" style="--compare-count:${entries.length}">${entries.map(({s,idx})=>{const v=fn(s);return `<div class="compare-value"><button class="compare-name" type="button" onclick="openStallionModal(${idx})">${escapeHtml(s.name)}</button><strong>${escapeHtml(v.text||"Not available")}</strong>${v.note?`<p class="meta">${escapeHtml(v.note)}</p>`:""}</div>`}).join("")}</div></section>`;
+ const year=document.getElementById("compareSaleYear").value||"2026";
+ const sales=stage=>metric(`${year} ${SALES_STAGES[stage]} · gross sales`,s=>{const record=lbSales(s,year,stage);return{text:lbSalesValue(record,"gross"),note:[`Avg: ${lbSalesValue(record,"average")}`,`Median: ${lbSalesValue(record,"median")}`,`Top: ${lbSalesValue(record,"top")}`,`Sold: ${lbSalesValue(record,"sold")}`,lbSaleNote(record)].join(" · ")}});
+ out.innerHTML=metric("Published stud fee",s=>({text:s.fee,note:`${s.farm} · ${s.region} · Confirm with farm`}))+
+ metric("Pedigree / sire line",s=>({text:s.line}))+
+ metric("Career racing earnings",s=>lbRead(s,"career"))+
+ metric("2027 progeny earnings · year to date",s=>lbRead(s,"annual","2027"))+
+ metric("2026 progeny earnings · recorded snapshot",s=>lbRead(s,"annual","2026"))+
+ metric("Lifetime progeny earnings",s=>lbRead(s,"lifetime"))+
+ Object.keys(SALES_STAGES).map(sales).join("");
+ syncCompareButtons();
+}
 
     const FEE_ROSTER_UPDATES = Array.isArray(window.FEE_ROSTER_UPDATES) ? window.FEE_ROSTER_UPDATES : [];
 
@@ -2014,6 +2146,9 @@
       const target = document.getElementById("page-" + id);
       if (target) target.classList.add("active");
       document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.page === id));
+      document.querySelectorAll("[data-dock-page]").forEach(el => { if (el.dataset.dockPage === id) el.setAttribute("aria-current","page"); else el.removeAttribute("aria-current"); });
+      if (id === "search") renderUniversalSearch();
+      if (id === "compare") renderComparison();
       if (id === "watchlist") renderWatchlist();
       const fromDrawer = document.getElementById("drawer").classList.contains("open");
       toggleMenu(false, false);
@@ -2058,12 +2193,7 @@
 
     function runHeroSearch(e) {
       e.preventDefault();
-      document.getElementById("searchInput").value = (document.getElementById("heroSearchInput").value || "").trim();
-      document.getElementById("regionFilter").value = "ALL";
-      document.getElementById("tierFilter").value = "ALL";
-      directoryLimit = PAGE_SIZE;
-      renderDirectory();
-      navigate("directory");
+      openUniversalSearch(document.getElementById("heroSearchInput").value);
     }
 
     function browseRegion(regionName) {
@@ -2157,6 +2287,7 @@
       watch.hidden = false;
       watch.dataset.watchIndex = String(idx);
       syncWatchButtons();
+      const compare = document.getElementById("modalCompareBtn"); compare.hidden = false; compare.dataset.compareIndex = String(idx); document.getElementById("modalCompareLink").hidden = false; syncCompareButtons();
       document.getElementById("modalInquireBtn").onclick = () => inquireAboutStallion(idx);
       document.getElementById("detailModal").classList.add("open");
       document.getElementById("modalCloseBtn").focus();
@@ -2167,6 +2298,7 @@
       if (!f) return;
       document.getElementById("modalWatchBtn").hidden = true;
       delete document.getElementById("modalWatchBtn").dataset.watchIndex;
+      document.getElementById("modalCompareBtn").hidden = true; delete document.getElementById("modalCompareBtn").dataset.compareIndex; document.getElementById("modalCompareLink").hidden = true;
       const standing = getFarmStandingSires(f);
       lastFocusedElement = document.activeElement;
       document.getElementById("modalBadge").textContent = f.featured ? `${f.region} · Featured` : f.region;
@@ -2277,7 +2409,7 @@
         const profileBtn = profileUrl
           ? `<a class="btn-inquire-inline" href="${profileUrl}" onclick="event.stopPropagation();">Profile</a>`
           : `<button type="button" class="btn-inquire-inline" onclick="event.stopPropagation(); inquireAboutStallion(${idx})">Inquire</button>`;
-        return `<article class="swipe-card" tabindex="0" role="button" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))"><div><div class="swipe-name">${escapeHtml(s.name)}</div><div class="swipe-fee">${escapeHtml(s.fee)}</div><div class="swipe-meta" style="margin-top: 4px;">${escapeHtml(s.farm)} · ${escapeHtml(s.region)}</div></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;"><span class="swipe-cta">View &amp; Inquire &rsaquo;</span>${profileBtn}</div>${watchButtonHTML(idx)}</article>`;
+        return `<article class="swipe-card" tabindex="0" role="button" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))"><div><div class="swipe-name">${escapeHtml(s.name)}</div><div class="swipe-fee">${escapeHtml(s.fee)}</div><div class="swipe-meta" style="margin-top: 4px;">${escapeHtml(s.farm)} · ${escapeHtml(s.region)}</div></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;"><span class="swipe-cta">View &amp; Inquire &rsaquo;</span>${profileBtn}</div><div class="watch-actions">${watchButtonHTML(idx)}${compareButtonHTML(idx)}</div></article>`;
       }).join("");
     }
 
@@ -2326,7 +2458,7 @@
         const profileLink = profileUrl
           ? `<a class="tracker-item-link" href="${profileUrl}" onclick="event.stopPropagation();">Profile</a>`
           : "";
-        return `<div class="dir-row ${s.featured ? 'featured-row' : ''}" tabindex="0" role="button" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))"><div class="dir-left"><div class="dir-title-line"><span class="dir-name">${escapeHtml(s.name)}</span><span class="dir-fee">${escapeHtml(s.fee)}</span>${s.featured ? '<span class="badge featured">Featured</span>' : ''}${s.isNew2027 ? '<span class="badge new27">New 2027</span>' : ''}</div><div class="dir-sub">${escapeHtml(s.farm)} · ${escapeHtml(s.region)} · <span style="color: var(--crimson); font-weight: 700;">Tap for profile &amp; inquiry</span></div></div><div class="dir-right">${profileLink}${watchButtonHTML(idx)}<button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); inquireAboutStallion(${idx})">Inquire &rsaquo;</button></div></div>`;
+        return `<div class="dir-row ${s.featured ? 'featured-row' : ''}" tabindex="0" role="button" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))"><div class="dir-left"><div class="dir-title-line"><span class="dir-name">${escapeHtml(s.name)}</span><span class="dir-fee">${escapeHtml(s.fee)}</span>${s.featured ? '<span class="badge featured">Featured</span>' : ''}${s.isNew2027 ? '<span class="badge new27">New 2027</span>' : ''}</div><div class="dir-sub">${escapeHtml(s.farm)} · ${escapeHtml(s.region)} · <span style="color: var(--crimson); font-weight: 700;">Tap for profile &amp; inquiry</span></div></div><div class="dir-right">${profileLink}${watchButtonHTML(idx)}${compareButtonHTML(idx)}<button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); inquireAboutStallion(${idx})">Inquire &rsaquo;</button></div></div>`;
       }).join("");
       const remaining = filtered.length - visible.length;
       moreWrap.innerHTML = remaining > 0
@@ -2422,7 +2554,7 @@
       function detail(label, value) {
         return lbDetailRow(label, value.text) + (value.text !== "Not available" ? `<span class="lb-note">${escapeHtml(value.note)}</span>` : "");
       }
-      return `<details class="lb-breakdown"><summary>${inModal ? "Racing, progeny and auction statistics" : "View racing, progeny & auction statistics"}</summary>
+      return `<details class="lb-breakdown"${inModal ? " open" : ""}><summary>${inModal ? "Racing, progeny and auction statistics" : "View racing, progeny & auction statistics"}</summary>
         <div class="lb-detail-grid">
           <div class="lb-detail-group"><h4>Racing performance</h4>${detail("Career racing earnings", career)}</div>
           <div class="lb-detail-group"><h4>Progeny earnings</h4>
@@ -2509,7 +2641,7 @@
         </div>
         <div class="lb-metric"><span class="lb-caption">${escapeHtml(metric.label)}</span><span class="lb-value ${metric.text === "Not available" ? "lb-pending" : ""}">${escapeHtml(metric.text)}</span><span class="lb-note">${escapeHtml(metric.note)}</span></div>
         ${leaderboardMode === "fee" ? "" : `<div class="lb-fee-line"><span class="lb-caption">Published stud fee / season</span><strong>${escapeHtml(s.fee || "Not available")}</strong></div>`}
-        ${watchButtonHTML(idx)}
+        <div class="watch-actions">${watchButtonHTML(idx)}${compareButtonHTML(idx)}<button type="button" class="btn btn-secondary btn-sm" onclick="navigate('compare')">Open comparison <span data-compare-count></span></button></div>
         ${leaderboardBreakdown(s)}
       </article>`).join("") || '<div class="lb-empty">No stallions match your search.</div>';
       document.getElementById("lb-show-more").hidden = shown >= filtered.length;
@@ -2695,6 +2827,7 @@
 
     window.addEventListener("storage", e => {
       if (e.key === WATCH_KEY || e.key === null) { savedWatchKeys = readWatchlist(); renderWatchlist(); }
+      if (e.key === COMPARE_KEY || e.key === null) { selectedCompareKeys = readCompare(); if (document.getElementById("page-compare").classList.contains("active")) renderComparison(); syncCompareButtons(); }
     });
 
     window.addEventListener("hashchange", () => {
@@ -2711,6 +2844,7 @@
       renderLeaderboard();
       renderFarms();
       syncWatchButtons();
+      syncCompareButtons();
       switchFormMode("inquiry");
       const initialHash = (window.location.hash || "").replace(/^#/, "");
       if (initialHash) applyPageView(initialHash, { resetForm: initialHash === "submit" });
