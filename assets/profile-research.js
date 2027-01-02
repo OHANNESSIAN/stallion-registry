@@ -10,6 +10,8 @@
   const actions=document.getElementById("sr-profile-actions");
   const dataAvailable=typeof stallions!=="undefined"&&Array.isArray(stallions);
   const record=dataAvailable?stallions.find(s=>keyOf(s)===root.dataset.registryKey):null;
+  const audited=root.dataset.verification||"";
+  const provisional=audited==="pending"||audited==="reference";
   function read(k){try{const a=JSON.parse(localStorage.getItem(k)||"[]");return {ok:true,list:Array.isArray(a)?a.filter(v=>typeof v==="string"):[]}}catch(_){return {ok:false,list:[]}}}
   function sync(){
     if(!record)return;
@@ -33,7 +35,7 @@
   function auction(){
     const year=selector.value;const stages={weanling:"Weanlings",yearling:"Yearlings",twoYearOld:"Two-year-olds in training"};const fields={gross:"Gross sales",average:"Average sale price",median:"Median sale price",top:"Highest price",offered:"Offered",sold:"Sold"};
     auctions.innerHTML=Object.entries(stages).map(([key,title])=>{
-      const sales=record?lbSales(record,year,key):{};
+      const sales=record&&!provisional?lbSales(record,year,key):{};
       const observed=Object.entries(fields).map(([field,label])=>[label,record?lbSalesValue(sales,field):"Not available"]).filter(([,value])=>value!=="Not available");
       const offered=record?lbNumber(sales.offered):null,sold=record?lbNumber(sales.sold):null,clearance=offered!==null&&offered>0&&sold!==null&&sold<=offered?(sold/offered*100).toFixed(1)+"%":null;
       if(clearance)observed.push(["Clearance rate",clearance]);
@@ -42,13 +44,17 @@
     }).join("");
   }
   if(record){
-    watch.hidden=false;compare.hidden=false;inquiry.hidden=false;
+    watch.hidden=audited==="reference";compare.hidden=audited==="reference";inquiry.hidden=provisional;
     inquiry.href="/?region="+encodeURIComponent(record.region)+"&stallion="+encodeURIComponent(record.name)+"#submit";
     watch.addEventListener("click",()=>toggle("watch"));compare.addEventListener("click",()=>toggle("compare"));window.addEventListener("storage",sync);window.addEventListener("pageshow",sync);sync();
-    overview.innerHTML=box("Published registry fee / season",record.fee,"Confirm fees and availability with the standing farm.")+box("Standing farm",record.farm,record.region)+box("Pedigree / sire line",record.line,"Registry listing");
-    if(record.sourceUrl){try{const u=new URL(record.sourceUrl);if(["https:","http:"].includes(u.protocol)){const link=document.createElement("a");link.className="sr-research-link";link.href=u.href;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Published roster / source";overview.after(link)}}catch(_){}}
-    racing.innerHTML=metric("Career racing earnings",lbRead(record,"career"));
-    progeny.innerHTML=metric("2027 progeny earnings · year to date",lbRead(record,"annual","2027"))+metric("2026 progeny earnings · recorded snapshot",lbRead(record,"annual","2026"))+metric("Lifetime progeny earnings",lbRead(record,"lifetime"));
+    if(audited){
+      overview.innerHTML=box("2027 published fee",provisional?"Not available":record.fee,provisional?"Current nomination not verified":"Source checked January 2, 2027; confirm final terms with the farm.")+box(provisional?"Registry-recorded farm / association":"Standing farm",record.farm,record.region+(provisional?" · not verified":""))+box("Sire line",record.profilePedigree||record.line,provisional?"Recorded pedigree; verify identity":"Registry record");
+    }else{
+      overview.innerHTML=box("Published registry fee / season",record.fee,"Confirm fees and availability with the standing farm.")+box("Standing farm",record.farm,record.region)+box("Pedigree / sire line",record.line,"Registry listing");
+    }
+    if(record.sourceUrl&&!provisional&&!audited){try{const u=new URL(record.sourceUrl);if(["https:","http:"].includes(u.protocol)){const link=document.createElement("a");link.className="sr-research-link";link.href=u.href;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Published roster / source";overview.after(link)}}catch(_){}}
+    racing.innerHTML=provisional?unavailable("Career racing earnings"):metric("Career racing earnings",lbRead(record,"career"));
+    progeny.innerHTML=provisional?unavailable("2027 progeny earnings")+unavailable("2026 progeny earnings")+unavailable("Lifetime progeny earnings"):metric("2027 progeny earnings · year to date",lbRead(record,"annual","2027"))+metric("2026 progeny earnings · recorded snapshot",lbRead(record,"annual","2026"))+metric("Lifetime progeny earnings",lbRead(record,"lifetime"));
   }else{
     overview.innerHTML=box("Registry linkage","Not linked","Refer to the published profile above. A matching regional directory record has not been verified.");
     racing.innerHTML=unavailable("Career racing earnings");
