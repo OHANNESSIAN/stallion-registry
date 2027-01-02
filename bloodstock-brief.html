@@ -25,10 +25,14 @@ footer{background:var(--sr-brown);color:var(--sr-champagne-bright);font-size:13p
 /* Direct access to the daily editorial edition on mobile. */
 .sr-brief-shortcut{display:none;white-space:nowrap;background:var(--sr-brown);color:white!important;font-size:12px;font-weight:750;text-decoration:none;padding:8px 10px;border-radius:8px;margin-left:auto;align-items:center;min-height:36px}
 @media(max-width:860px){.sr-brief-shortcut{display:inline-flex}.topbar{gap:8px!important}.sr-mobile-nav summary{width:44px;height:44px}.sr-mobile-links{max-height:calc(100dvh - 85px);overflow-y:auto;overscroll-behavior:contain}.sr-mobile-links a{padding:12px 10px;font-size:13px;min-height:44px}}@media(max-width:350px){.sr-brief-shortcut{padding:7px 6px;font-size:11px}}
+.mobile-dock{display:none}
+@media(max-width:860px){body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}.mobile-dock{position:fixed;bottom:0;left:0;right:0;z-index:35;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px 4px calc(5px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #dfd4c5;box-shadow:0 -4px 16px #2c1d1310}.mobile-dock a{display:flex;min-width:0;min-height:54px;align-items:center;justify-content:center;flex-direction:column;gap:3px;color:#6b5647;text-decoration:none;font-size:10px;font-weight:700;text-align:center;line-height:1.15;border-radius:8px;padding:5px 1px}.mobile-dock a[aria-current="page"]{background:#efe6da;color:#4a2e1b}.mobile-dock a:focus-visible{outline:2px solid #4a2e1b;outline-offset:-2px}}
+@media(max-width:350px){.mobile-dock a{font-size:9px}}
+
 </style></head><body>
     <header class="topbar">
     <a href="/" class="brand-link" aria-label="Stallion Registry home"><span class="brand-top">STALLION</span><span class="brand-rule"></span><span class="brand-bottom">REGISTRY</span></a>
-    <nav class="nav" aria-label="Primary Navigation"><a href="/#directory">Stallion Directory</a>
+    <nav class="nav" aria-label="Primary Navigation"><a href="/#search">Search</a><a href="/#compare">Compare</a><a href="/#directory">Stallion Directory</a>
       <a href="/bloodstock-brief" class="active" aria-current="page">Daily Bloodstock Brief</a>
       <a href="/#leaderboard">Leading Sires</a>
       <a href="/#watchlist">My Watchlist</a>
@@ -40,7 +44,7 @@ footer{background:var(--sr-brown);color:var(--sr-champagne-bright);font-size:13p
     <a class="sr-brief-shortcut" href="/bloodstock-brief" aria-current="page">Daily Brief</a>
     <details class="sr-mobile-nav">
       <summary aria-label="Navigation menu"><span></span><span></span><span></span></summary>
-      <nav class="sr-mobile-links" aria-label="Mobile navigation"><a href="/#directory">Stallion Directory</a>
+      <nav class="sr-mobile-links" aria-label="Mobile navigation"><a href="/#search">Search</a><a href="/#compare">Compare Stallions</a><a href="/#directory">Stallion Directory</a>
       <a href="/bloodstock-brief" class="active" aria-current="page">Daily Bloodstock Brief</a>
       <a href="/#leaderboard">Leading Sires &amp; Rankings</a>
       <a href="/#watchlist">My Watchlist</a>
@@ -85,4 +89,5 @@ footer{background:var(--sr-brown);color:var(--sr-champagne-bright);font-size:13p
 <article class="calendar-item"><div><time datetime="2027-01-26">26 Jan 2027</time><strong>OBS Winter Mixed Sale</strong><span class="section-note">Ocala, Florida · mixed sale</span></div><a href="https://obssales.com/blog/2023/10/13/2027-winter-mixed-sale/" target="_blank" rel="noopener noreferrer">Official schedule ↗</a></article></div></section>
 <p class="note">Last editorial review: <time datetime="2027-01-02">2 January 2027</time>. This page is manually curated, not a live data feed. Sale schedules and results may be revised; consult the original source for confirmation.</p>
 <nav class="sr-related" aria-label="Related breeding resources"><strong>Explore more</strong><div><a href="/#leaderboard">Stallion Leaderboard</a><a href="/stallion-directory">Stallion Directory</a><a href="/country/argentina">Argentina · Padrillos y Haras</a><a href="/daily-updates">Fee &amp; Roster Daily Log</a></div></nav>
-</main><footer><div><strong>StallionRegistry.com</strong><a href="/#leaderboard">Leaderboard</a><a href="/daily-updates">Daily Log</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div></footer></body></html>
+</main><footer><div><strong>StallionRegistry.com</strong><a href="/#leaderboard">Leaderboard</a><a href="/daily-updates">Daily Log</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div></footer><nav class="mobile-dock" aria-label="Quick navigation"><a href="/#home"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H15v-6H9v6H3z"/></svg><span>Home</span></a><a href="/#search"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search</span></a><a href="/#leaderboard"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V12h4v8m3 0V4h4v16m3 0v-9h4v9"/></svg><span>Rankings</span></a><a href="/bloodstock-brief" aria-current="page"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><span>Daily Brief</span></a><a href="/#watchlist"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg><span>Watchlist</span></a></nav>
+</body></html>
