@@ -34,9 +34,11 @@
     const year=selector.value;const stages={weanling:"Weanlings",yearling:"Yearlings",twoYearOld:"Two-year-olds in training"};const fields={gross:"Gross sales",average:"Average sale price",median:"Median sale price",top:"Highest price",offered:"Offered",sold:"Sold"};
     auctions.innerHTML=Object.entries(stages).map(([key,title])=>{
       const sales=record?lbSales(record,year,key):{};
-      const detail=Object.entries(fields).map(([field,label])=>'<div><dt>'+h(label)+'</dt><dd>'+h(record?lbSalesValue(sales,field):"Not available")+'</dd></div>').join("");
-      const offered=record?lbNumber(sales.offered):null,sold=record?lbNumber(sales.sold):null,clearance=offered!==null&&offered>0&&sold!==null&&sold<=offered?(sold/offered*100).toFixed(1)+"%":"Not available";
-      return '<article class="sr-sale-card"><h4>'+h(title)+'</h4><dl>'+detail+'<div><dt>Clearance rate</dt><dd>'+h(clearance)+'</dd></div></dl><p class="sr-research-note">'+h(record?lbSaleNote(sales):"No linked registry observation")+'</p></article>';
+      const observed=Object.entries(fields).map(([field,label])=>[label,record?lbSalesValue(sales,field):"Not available"]).filter(([,value])=>value!=="Not available");
+      const offered=record?lbNumber(sales.offered):null,sold=record?lbNumber(sales.sold):null,clearance=offered!==null&&offered>0&&sold!==null&&sold<=offered?(sold/offered*100).toFixed(1)+"%":null;
+      if(clearance)observed.push(["Clearance rate",clearance]);
+      const detail=observed.map(([label,value])=>'<div><dt>'+h(label)+'</dt><dd>'+h(value)+'</dd></div>').join("");
+      return '<article class="sr-sale-card"><h4>'+h(title)+'</h4>'+(detail?'<dl>'+detail+'</dl>':'<p class="sr-research-note"><strong>Not available</strong> · No verified '+h(year)+' results entered.</p>')+'<p class="sr-research-note">'+h(record?lbSaleNote(sales):"No linked registry observation")+'</p></article>';
     }).join("");
   }
   if(record){
