@@ -605,7 +605,8 @@
     .lb-card { display: grid; min-width: 0; gap: 12px; background: var(--surface); border: 1px solid var(--line); padding: 15px; border-radius: var(--radius); box-shadow: 0 3px 10px rgba(44,29,19,.045); }
     .lb-card:hover { border-color: var(--gold); }
     .lb-card-head { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
-    .lb-rank { color: var(--navy); background: var(--gold-soft); border-radius: 9px; padding: 8px 9px; font-weight: 800; font-size: 13px; flex: 0 0 auto; min-width: 34px; text-align: center; }
+    .lb-rank { display: inline-flex; align-items: center; justify-content: center; color: var(--navy); background: var(--gold-soft); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-weight: 800; font-size: 18px; line-height: 1; flex: 0 0 auto; min-width: 46px; min-height: 44px; font-variant-numeric: tabular-nums; text-align: center; }
+    .lb-rank.lb-top-rank { background: var(--navy); color: #fff; border-color: var(--navy); }
     .lb-identity { flex: 1; min-width: 0; }
     .lb-name { display: block; border: 0; padding: 0; background: none; color: var(--ink); text-align: left; font: 700 1.42rem/1.18 'Cormorant Garamond', Georgia, serif; cursor: pointer; overflow-wrap: anywhere; }
     .lb-name:hover { color: var(--crimson); text-decoration: underline; }
@@ -2437,7 +2438,7 @@
     // Optional future source-backed fields: performanceStats.career,
     // progenyAnnual[year], progenyLifetime, sales[year][stage].
     // A missing observation is null, never zero. Old mixed earnings remain
-    // historical reported snapshots and cannot be used as an official global rank.
+    // historical reported snapshots are only ranked within their identified comparison cohort.
     function lbNumber(value) {
       return typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : null;
     }
@@ -2445,6 +2446,13 @@
       if (lbNumber(value) === null || !currency || !/^[A-Z]{3}$/.test(currency)) return "Not available";
       try { return new Intl.NumberFormat("en-US", { style: "currency", currency, maximumFractionDigits: 0, currencyDisplay: "code" }).format(value); }
       catch (_) { return "Not available"; }
+    }
+    // A ranking compares a single currency, date, source and coverage cohort.
+    // Never combine unlike currencies or assign a rank to missing data.
+    function lbComparison(record, currency, unit = "money") {
+      if (!record?.asOf || !record?.coverage || !record?.sourceLabel || (unit === "money" && !/^[A-Z]{3}$/.test(currency || ""))) return {};
+      const key = JSON.stringify([unit, currency || "", record.asOf, record.coverage, record.sourceLabel]);
+      return { rankGroup: "source:" + key, rankLabel: [unit === "money" ? currency : "Number sold", record.coverage, record.sourceLabel, "as of " + record.asOf].join(" · ") };
     }
     function lbRead(s, mode, year) {
       const stats = s.performanceStats || {};
@@ -2454,16 +2462,16 @@
         if (stored.status === "no-runners" && mode !== "career") return { amount: null, text: "No runners yet", note: stored.sourceLabel || "Progeny status recorded" };
         const amount = lbNumber(stored.amount);
         const text = lbMoney(amount, stored.currency);
-        if (amount !== null && text !== "Not available") return { amount, text, note: [stored.asOf && `As of ${stored.asOf}`, stored.coverage, stored.sourceLabel].filter(Boolean).join(" · ") || "Coverage / source date pending" };
+        if (amount !== null && text !== "Not available") return { amount, text, note: [stored.asOf && `As of ${stored.asOf}`, stored.coverage, stored.sourceLabel].filter(Boolean).join(" · ") || "Coverage / source date pending", ...lbComparison(stored, stored.currency) };
       }
       const legacy = String(s.earningsText || "");
       const amount = lbNumber(s.earningsVal);
       if (mode === "career" && /\bcareer earnings\b/i.test(legacy) && !/progeny/i.test(legacy) && amount > 0) {
-        return { amount, text: legacy.replace(/\s*career earnings\b/i, ""), note: "Historical registry record · source/date to verify" };
+        return { amount, text: legacy.replace(/\s*career earnings\b/i, ""), note: "Historical registry record · source/date to verify", ...((s.region === "United States" && /^\$/.test(legacy)) ? { rankGroup: "historical-career-usd", rankLabel: "Historical registry USD career earnings (some are reported minimums; sources/dates unverified)" } : {}) };
       }
       if (mode === "career" && /\bunraced\b/i.test(String(s.bt || ""))) return { amount: null, text: "Unraced (reported)", note: "Registry record · source to verify" };
       if (mode === "annual" && year === "2026" && amount > 0 && /2026/.test(legacy) && /^\$/.test(legacy) && !/career|fee/i.test(legacy)) {
-        return { amount, text: legacy.replace(/\s*\(.+\)\s*$/, ""), note: legacy.replace(/^.*?\(/, "").replace(/\)\s*$/, "") + " · historical snapshot; scope/source to verify" };
+        return { amount, text: legacy.replace(/\s*\(.+\)\s*$/, ""), note: legacy.replace(/^.*?\(/, "").replace(/\)\s*$/, "") + " · historical snapshot; scope/source to verify", ...((s.region === "United States" && /\(BloodHorse Dec 18, 2026\)$/.test(legacy)) ? { rankGroup: "historical-2026-bloodhorse-usd", rankLabel: "Historical registry USD figures attributed to BloodHorse, Dec 18, 2026 (coverage/source unverified)" } : {}) };
       }
       if (mode === "lifetime") {
         const match = String(s.bt || "").match(/(\$[\d,.]+[MBK]?\+?)\s+Career Progeny Earnings/i);
@@ -2520,14 +2528,14 @@
       if (leaderboardMode === "fee") {
         const published = /^\s*(?:[A-Z]{3}\s*|[$£€¥])?\s*\d|^\s*[$£€¥]\s*\d/.test(s.fee || "") && !/private|verify|confirm|pending|unpublished|deceased/i.test(s.fee || "");
         const amount = published && lbNumber(s.feeUsd) > 0 ? s.feeUsd : null;
-        return { amount, text: s.fee || "Not available", label: "Published stud fee / season", note: amount !== null ? "Approximate USD equivalent used for ordering; confirm terms with farm" : "Not ranked without a published fee and comparable USD equivalent" };
+        return { amount, text: s.fee || "Not available", label: "Published stud fee / season", note: amount !== null ? "Approximate USD equivalent used for ordering; confirm terms with farm" : "Not ranked without a published fee and comparable USD equivalent", rankGroup: "fees-usd", rankLabel: "Published fees using approximate USD equivalents" };
       }
       if (leaderboardMode === "sales") {
         const stage = document.getElementById("lb-sale-stage").value;
         const year = document.getElementById("lb-sale-year").value;
         const field = document.getElementById("lb-sale-sort").value;
         const sales = lbSales(s, year, stage);
-        return { amount: lbNumber(sales[field]), text: lbSalesValue(sales, field), label: `${year} · ${SALES_STAGES[stage]} · ${SALES_FIELDS[field]}`, note: lbSaleNote(sales) };
+        return { amount: lbNumber(sales[field]), text: lbSalesValue(sales, field), label: `${year} · ${SALES_STAGES[stage]} · ${SALES_FIELDS[field]}`, note: lbSaleNote(sales), ...lbComparison(sales, field === "sold" ? null : sales.currency, field === "sold" ? "count" : "money") };
       }
       return { ...(period === "lifetime" ? lbRead(s, "lifetime") : lbRead(s, "annual", period)), label: period === "lifetime" ? "Lifetime progeny earnings" : `${period} progeny earnings` };
     }
@@ -2539,6 +2547,29 @@
       document.getElementById("lb-period-label").hidden = mode !== "progeny";
       ["lb-sale-stage-label","lb-sale-year-label","lb-sale-sort-label"].forEach(id => { document.getElementById(id).hidden = mode !== "sales"; });
       resetLeaderboard();
+    }
+    function lbRankRows(rows) {
+      const cohorts = new Map();
+      for (const row of rows) {
+        const m = row.metric;
+        if (m.amount === null || !m.rankGroup || m.text === "Not available") continue;
+        const cohort = cohorts.get(m.rankGroup) || { key: m.rankGroup, label: m.rankLabel, count: 0 };
+        cohort.count++;
+        cohorts.set(m.rankGroup, cohort);
+      }
+      const cohort = [...cohorts.values()].filter(c => c.count > 1).sort((a,b) => Number(b.key.startsWith("source:")) - Number(a.key.startsWith("source:")) || b.count - a.count || a.key.localeCompare(b.key))[0];
+      const ranked = row => cohort && row.metric.rankGroup === cohort.key && row.metric.amount !== null && row.metric.text !== "Not available";
+      rows.sort((a,b) => Number(!!ranked(b)) - Number(!!ranked(a)) ||
+        (ranked(a) && ranked(b) ? b.metric.amount - a.metric.amount : Number(b.metric.text !== "Not available") - Number(a.metric.text !== "Not available")) ||
+        a.s.name.localeCompare(b.s.name));
+      let position = 0, rank = 0, previous = null;
+      return { cohort, rows: rows.map(row => {
+        if (!ranked(row)) return { ...row, rank: null };
+        position++;
+        if (row.metric.amount !== previous) rank = position;
+        previous = row.metric.amount;
+        return { ...row, rank };
+      }) };
     }
     function renderLeaderboard() {
       const container = document.getElementById("leaderboardBody");
@@ -2553,20 +2584,17 @@
         : leaderboardMode === "sales" ? `${SALES_STAGES[stage]} · ${year} · ${SALES_FIELDS[saleSort]}`
         : period === "lifetime" ? "Lifetime progeny earnings" : `${period} progeny earnings`;
       document.getElementById("lb-view-title").textContent = title;
-      document.getElementById("lb-view-note").textContent = leaderboardMode === "fee"
-        ? "Ordered by available approximate USD equivalents; private and unconfirmed fees are unranked."
-        : "Historical figures and coverage vary. No official ranking is assigned until comparable, source-backed data is available. Missing data is not zero.";
-      const sorted = stallions.map((s, idx) => ({ s, idx, metric: lbSelected(s) }));
-      // Retain fee ranking across the entire registry even when a search filters it.
-      sorted.sort((a,b) => ((b.metric.amount ?? -1) - (a.metric.amount ?? -1)) || a.s.name.localeCompare(b.s.name));
-      let rank = 0;
-      const filtered = sorted.map(row => ({ ...row, rank: leaderboardMode === "fee" && row.metric.amount !== null ? ++rank : null }))
-        .filter(({s}) => !query || `${s.name} ${s.farm} ${s.region}`.toLowerCase().includes(query));
+      // Assign rankings before filtering and pagination, so a stallion keeps its number in search results.
+      const { cohort, rows } = lbRankRows(stallions.map((s, idx) => ({ s, idx, metric: lbSelected(s) })));
+      document.getElementById("lb-view-note").textContent = cohort
+        ? `# ranks compare ${cohort.count} recorded stallions: ${cohort.label}. ${cohort.key.startsWith("historical-") ? "Provisional order, not an official global ranking." : "Registry comparison, not a complete global ranking."} Other entries are unranked.`
+        : "No comparable ranking data yet. Missing data is not zero; unranked stallions are listed below.";
+      const filtered = rows.filter(({s}) => !query || `${s.name} ${s.farm} ${s.region}`.toLowerCase().includes(query));
       const available = filtered.filter(row => row.metric.text !== "Not available").length;
       const shown = Math.min(leaderboardLimit, filtered.length);
       document.getElementById("lb-result-count").textContent = `${shown} of ${filtered.length} stallions · ${available} with a recorded value or status`;
       container.innerHTML = filtered.slice(0, leaderboardLimit).map(({s,idx,metric,rank}) => `<article class="lb-card">
-        <div class="lb-card-head">${rank === null ? "" : `<span class="lb-rank" aria-label="Rank ${rank}">#${rank}</span>`}
+        <div class="lb-card-head">${rank === null ? "" : `<span class="lb-rank${rank <= 3 ? " lb-top-rank" : ""}" aria-label="${cohort.key.startsWith("historical-") ? "Provisional rank" : "Registry rank"} ${rank}">#${rank}</span>`}
           <div class="lb-identity"><button type="button" class="lb-name" onclick="openStallionModal(${idx})">${escapeHtml(s.name)}</button>
             <p class="lb-farm">${escapeHtml(s.farm)} · ${escapeHtml(s.region)}</p></div>
         </div>
