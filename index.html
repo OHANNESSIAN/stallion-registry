@@ -585,6 +585,63 @@
     .sire-cell-main { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .sire-link { font-weight: 800; color: var(--ink); }
 
+
+    /* Mobile-first leaderboard: no horizontal table or hidden columns. */
+    #page-leaderboard .section-head { margin-top: 16px; }
+    .lb-intro { margin: 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .lb-controls { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: grid; gap: 14px; margin-bottom: 16px; box-shadow: var(--shadow); }
+    .lb-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+    .lb-tab { width: 100%; min-width: 0; min-height: 47px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 9px; font-weight: 700; font-size: 13px; padding: 8px; cursor: pointer; line-height: 1.35; text-align: center; }
+    .lb-tab[aria-pressed="true"] { color: #fff; background: var(--navy); border-color: var(--navy); }
+    .lb-tab:focus-visible, .lb-name:focus-visible, .lb-breakdown summary:focus-visible { outline: 2px solid var(--crimson); outline-offset: 3px; }
+    .lb-filters { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)); gap: 10px; }
+    .lb-filters label { display: flex; flex-direction: column; gap: 5px; min-width: 0; font-size: 12px; font-weight: 700; color: var(--muted); }
+    .lb-filters label[hidden] { display: none; }
+    .lb-filters input, .lb-filters select { width: 100%; min-width: 0; min-height: 44px; font-size: 14px; }
+    .lb-context { display: grid; gap: 4px; padding: 0 2px 12px; }
+    .lb-context strong { font-size: 15px; color: var(--ink); }
+    .lb-context p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .lb-cards { display: grid; gap: 12px; grid-template-columns: minmax(0,1fr); align-items: start; }
+    .lb-card { display: grid; min-width: 0; gap: 12px; background: var(--surface); border: 1px solid var(--line); padding: 15px; border-radius: var(--radius); box-shadow: 0 3px 10px rgba(44,29,19,.045); }
+    .lb-card:hover { border-color: var(--gold); }
+    .lb-card-head { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+    .lb-rank { color: var(--navy); background: var(--gold-soft); border-radius: 9px; padding: 8px 9px; font-weight: 800; font-size: 13px; flex: 0 0 auto; min-width: 34px; text-align: center; }
+    .lb-identity { flex: 1; min-width: 0; }
+    .lb-name { display: block; border: 0; padding: 0; background: none; color: var(--ink); text-align: left; font: 700 1.42rem/1.18 'Cormorant Garamond', Georgia, serif; cursor: pointer; overflow-wrap: anywhere; }
+    .lb-name:hover { color: var(--crimson); text-decoration: underline; }
+    .lb-farm { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+    .lb-metric { display: flex; flex-direction: column; gap: 4px; padding: 12px 13px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface-2); min-width: 0; }
+    .lb-caption { color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; line-height: 1.45; }
+    .lb-value { font-weight: 800; font-size: 21px; color: var(--navy); line-height: 1.2; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+    .lb-value.lb-pending { font-size: 15px; color: var(--muted); font-weight: 600; }
+    .lb-note { color: var(--muted); font-size: 11px; line-height: 1.45; overflow-wrap: anywhere; }
+    .lb-fee-line { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 5px 10px; font-size: 13px; }
+    .lb-fee-line strong { overflow-wrap: anywhere; }
+    .lb-breakdown { border-top: 1px solid var(--line); min-width: 0; }
+    .lb-breakdown summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 800; color: var(--navy); cursor: pointer; list-style: none; padding: 10px 0 0; }
+    .lb-breakdown summary::-webkit-details-marker { display: none; }
+    .lb-breakdown summary::after { content: '+'; flex: none; font-size: 18px; font-weight: 600; }
+    .lb-breakdown[open] summary::after { content: '−'; }
+    .lb-detail-grid { display: grid; gap: 9px; grid-template-columns: minmax(0,1fr); margin-top: 10px; }
+    .lb-detail-group { min-width: 0; border: 1px solid var(--line); border-radius: 10px; padding: 11px; background: var(--surface); }
+    .lb-detail-group h4 { margin: 0 0 9px; color: var(--ink); font-size: 13px; }
+    .lb-detail-row { display: flex; justify-content: space-between; gap: 7px 12px; flex-wrap: wrap; padding: 5px 0; font-size: 12px; line-height: 1.4; }
+    .lb-detail-row span { color: var(--muted); }
+    .lb-detail-row strong { color: var(--ink); font-weight: 700; overflow-wrap: anywhere; }
+    .lb-detail-group .lb-note { display: block; margin: 3px 0 4px; }
+    .lb-more { display: flex; justify-content: center; margin-top: 16px; }
+    #lb-show-more[hidden], #modalPerformance[hidden] { display: none; }
+    .lb-empty { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--muted); padding: 20px; }
+    #detailModal .modal-card { max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; }
+    #modalPerformance { min-width: 0; }
+    @media (min-width: 660px) {
+      .lb-tabs { grid-template-columns: repeat(4,minmax(0,1fr)); }
+      .lb-detail-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (min-width: 900px) {
+      .lb-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+
     .mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .mode-tab {
       border: 1px solid var(--line);
@@ -768,7 +825,7 @@
           <span class="drawer-plus" aria-hidden="true">+</span>
         </button>
         <div class="drawer-panel">
-          <p class="drawer-panel-desc">2026 progeny earnings and 2027 stud-fee rankings.</p>
+          <p class="drawer-panel-desc">Racing performance, progeny earnings, auction results and published stud fees.</p>
           <div class="drawer-panel-links">
             <button type="button" class="drawer-link" onclick="navigate('leaderboard')">View Rankings</button>
           </div>
@@ -1010,28 +1067,32 @@
     </section>
 
     <section id="page-leaderboard" class="page">
-      <div class="section-head">
-        <h2>Sire Leaderboard</h2>
-        <select id="leaderboardSort" onchange="renderLeaderboard()">
-          <option value="EARNINGS">Sort: 2026 Progeny Earnings</option>
-          <option value="FEE">Sort: Fee (USD Eq. where recorded)</option>
-        </select>
+      <div class="section-head"><h2>Stallion Leaderboard</h2></div>
+      <p class="lb-intro">Compare stallions by racing performance, progeny earnings, auction results and published stud fees.</p>
+      <div class="lb-controls">
+        <div class="lb-tabs" role="group" aria-label="Leaderboard category">
+          <button type="button" class="lb-tab" data-lb-mode="progeny" aria-pressed="true" onclick="setLeaderboardMode('progeny')">Progeny earnings</button>
+          <button type="button" class="lb-tab" data-lb-mode="career" aria-pressed="false" onclick="setLeaderboardMode('career')">Career earnings</button>
+          <button type="button" class="lb-tab" data-lb-mode="sales" aria-pressed="false" onclick="setLeaderboardMode('sales')">Progeny sales</button>
+          <button type="button" class="lb-tab" data-lb-mode="fee" aria-pressed="false" onclick="setLeaderboardMode('fee')">Stud fees</button>
+        </div>
+        <div class="lb-filters">
+          <label id="lb-period-label">Earnings period<select id="lb-period" onchange="resetLeaderboard()">
+            <option value="2026">2026 · historical snapshot</option><option value="2027">2027 · year to date</option><option value="lifetime">Lifetime progeny earnings</option>
+          </select></label>
+          <label id="lb-sale-stage-label" hidden>Sale category<select id="lb-sale-stage" onchange="resetLeaderboard()">
+            <option value="weanling">Weanlings</option><option value="yearling">Yearlings (1-year-olds)</option><option value="twoYearOld">Two-year-olds in training</option>
+          </select></label>
+          <label id="lb-sale-year-label" hidden>Sale year<select id="lb-sale-year" onchange="resetLeaderboard()"><option value="2026">2026</option><option value="2027">2027</option></select></label>
+          <label id="lb-sale-sort-label" hidden>Sort sales by<select id="lb-sale-sort" onchange="resetLeaderboard()">
+            <option value="gross">Gross sales</option><option value="average">Average price</option><option value="median">Median price</option><option value="top">Highest price</option><option value="sold">Number sold</option>
+          </select></label>
+          <label>Find a stallion<input id="lb-search" type="search" placeholder="Name or standing farm" oninput="resetLeaderboard()"></label>
+        </div>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Rank</th>
-              <th>Stallion</th>
-              <th>Country</th>
-              <th>Standing Farm</th>
-              <th>Published Fee / Season</th>
-              <th>Earnings / Highlight</th>
-            </tr>
-          </thead>
-          <tbody id="leaderboardBody"></tbody>
-        </table>
-      </div>
+      <div class="lb-context" aria-live="polite"><strong id="lb-view-title"></strong><p id="lb-view-note"></p><p id="lb-result-count"></p></div>
+      <div id="leaderboardBody" class="lb-cards"></div>
+      <div class="lb-more"><button type="button" id="lb-show-more" class="btn btn-secondary" onclick="leaderboardLimit += 24; renderLeaderboard()" hidden>Show more stallions</button></div>
     </section>
 
     <section id="page-farms" class="page">
@@ -1149,6 +1210,7 @@
       <div id="modalFee" style="font-weight: 800; color: var(--navy);"></div>
       <div id="modalRoster" class="meta"></div>
       <div id="modalDetail" class="meta"></div>
+      <div id="modalPerformance" hidden></div>
       <div class="toolbar-actions">
         <a id="modalProfileLink" href="#directory" class="btn btn-secondary" style="display:none;">Full Profile Page</a>
         <button id="modalInquireBtn" type="button" class="btn btn-primary">Inquire</button>
@@ -2176,7 +2238,10 @@
       const rosterEl = document.getElementById("modalRoster");
       rosterEl.innerHTML = `<strong>Standing Farm:</strong> ${escapeHtml(s.farm)}` + (s.sourceUrl ? `<p class="meta" style="margin-top:8px"><a href="${escapeHtml(s.sourceUrl)}" target="_blank" rel="noopener noreferrer">Published roster / source</a></p>` : "");
       rosterEl.style.display = "block";
-      document.getElementById("modalDetail").textContent = s.expansionEntry ? s.sourceNote : `Highlight: ${s.bt} | Record / Earnings: ${s.earningsText}`;
+      document.getElementById("modalDetail").textContent = s.expansionEntry ? s.sourceNote : `Highlight: ${s.bt}`;
+      const perf = document.getElementById("modalPerformance");
+      perf.hidden = false;
+      perf.innerHTML = leaderboardBreakdown(s, true);
       const profileLink = document.getElementById("modalProfileLink");
       if (profileUrl) {
         profileLink.href = profileUrl;
@@ -2209,6 +2274,9 @@
       if (f.sourceUrl) rosterEl.innerHTML += `<p class="meta" style="margin-top:8px"><a href="${escapeHtml(f.sourceUrl)}" target="_blank" rel="noopener noreferrer">Roster / association source</a></p>`;
       rosterEl.style.display = "block";
       document.getElementById("modalDetail").textContent = `Farm Profile: ${f.focus} | Country: ${f.region} | Confirm stud fees with the farm.`;
+      const perf = document.getElementById("modalPerformance");
+      perf.hidden = true;
+      perf.innerHTML = "";
       document.getElementById("modalInquireBtn").onclick = () => {
         closeDetailModal();
         const form = document.getElementById("listingForm");
@@ -2361,22 +2429,152 @@
       renderDirectory();
     }
 
+    let leaderboardMode = "progeny";
+    let leaderboardLimit = 24;
+    const SALES_STAGES = { weanling: "Weanlings", yearling: "Yearlings", twoYearOld: "Two-year-olds in training" };
+    const SALES_FIELDS = { gross: "Gross sales", average: "Average price", median: "Median price", top: "Highest price", sold: "Number sold" };
+
+    // Optional future source-backed fields: performanceStats.career,
+    // progenyAnnual[year], progenyLifetime, sales[year][stage].
+    // A missing observation is null, never zero. Old mixed earnings remain
+    // historical reported snapshots and cannot be used as an official global rank.
+    function lbNumber(value) {
+      return typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : null;
+    }
+    function lbMoney(value, currency) {
+      if (lbNumber(value) === null || !currency || !/^[A-Z]{3}$/.test(currency)) return "Not available";
+      try { return new Intl.NumberFormat("en-US", { style: "currency", currency, maximumFractionDigits: 0, currencyDisplay: "code" }).format(value); }
+      catch (_) { return "Not available"; }
+    }
+    function lbRead(s, mode, year) {
+      const stats = s.performanceStats || {};
+      const stored = mode === "career" ? stats.career : mode === "lifetime" ? stats.progenyLifetime : stats.progenyAnnual?.[year];
+      if (stored) {
+        if (stored.status === "unraced" && mode === "career") return { amount: null, text: "Unraced", note: stored.sourceLabel || "Racing status recorded" };
+        if (stored.status === "no-runners" && mode !== "career") return { amount: null, text: "No runners yet", note: stored.sourceLabel || "Progeny status recorded" };
+        const amount = lbNumber(stored.amount);
+        const text = lbMoney(amount, stored.currency);
+        if (amount !== null && text !== "Not available") return { amount, text, note: [stored.asOf && `As of ${stored.asOf}`, stored.coverage, stored.sourceLabel].filter(Boolean).join(" · ") || "Coverage / source date pending" };
+      }
+      const legacy = String(s.earningsText || "");
+      const amount = lbNumber(s.earningsVal);
+      if (mode === "career" && /\bcareer earnings\b/i.test(legacy) && !/progeny/i.test(legacy) && amount > 0) {
+        return { amount, text: legacy.replace(/\s*career earnings\b/i, ""), note: "Historical registry record · source/date to verify" };
+      }
+      if (mode === "career" && /\bunraced\b/i.test(String(s.bt || ""))) return { amount: null, text: "Unraced (reported)", note: "Registry record · source to verify" };
+      if (mode === "annual" && year === "2026" && amount > 0 && /2026/.test(legacy) && /^\$/.test(legacy) && !/career|fee/i.test(legacy)) {
+        return { amount, text: legacy.replace(/\s*\(.+\)\s*$/, ""), note: legacy.replace(/^.*?\(/, "").replace(/\)\s*$/, "") + " · historical snapshot; scope/source to verify" };
+      }
+      if (mode === "lifetime") {
+        const match = String(s.bt || "").match(/(\$[\d,.]+[MBK]?\+?)\s+Career Progeny Earnings/i);
+        if (match) return { amount: null, text: match[1], note: "Historical registry highlight · date/scope to verify" };
+      }
+      return { amount: null, text: "Not available", note: "Verified data not yet entered" };
+    }
+    function lbSales(s, year, stage) {
+      return s.performanceStats?.sales?.[year]?.[stage] || {};
+    }
+    function lbSalesValue(sales, field) {
+      const amount = lbNumber(sales[field]);
+      if (amount === null) return "Not available";
+      return field === "sold" || field === "offered" ? new Intl.NumberFormat("en-US").format(amount) : lbMoney(amount, sales.currency);
+    }
+    function lbSaleNote(sales) {
+      return [sales.asOf && `As of ${sales.asOf}`, sales.coverage, sales.sourceLabel].filter(Boolean).join(" · ") || "Verified auction data not yet entered";
+    }
+    function lbDetailRow(label, value) {
+      return `<div class="lb-detail-row"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`;
+    }
+    function lbSaleGroup(s, year, stage) {
+      const sales = lbSales(s, year, stage);
+      const offered = lbNumber(sales.offered), sold = lbNumber(sales.sold);
+      const clearance = offered !== null && offered > 0 && sold !== null && sold <= offered ? `${(sold / offered * 100).toFixed(1)}%` : "Not available";
+      return `<div class="lb-detail-group"><h4>${SALES_STAGES[stage]} · ${year}</h4>
+        ${lbDetailRow("Offered", lbSalesValue(sales, "offered"))}
+        ${lbDetailRow("Sold", lbSalesValue(sales, "sold"))}
+        ${lbDetailRow("Clearance rate", clearance)}
+        ${Object.entries(SALES_FIELDS).filter(([key]) => key !== "sold").map(([key, title]) => lbDetailRow(title, lbSalesValue(sales, key))).join("")}
+        <span class="lb-note">${escapeHtml(lbSaleNote(sales))}</span></div>`;
+    }
+    function leaderboardBreakdown(s, inModal = false) {
+      const career = lbRead(s, "career");
+      const annual2026 = lbRead(s, "annual", "2026");
+      const annual2027 = lbRead(s, "annual", "2027");
+      const lifetime = lbRead(s, "lifetime");
+      const year = document.getElementById("lb-sale-year")?.value || "2026";
+      function detail(label, value) {
+        return lbDetailRow(label, value.text) + (value.text !== "Not available" ? `<span class="lb-note">${escapeHtml(value.note)}</span>` : "");
+      }
+      return `<details class="lb-breakdown"><summary>${inModal ? "Racing, progeny and auction statistics" : "View racing, progeny & auction statistics"}</summary>
+        <div class="lb-detail-grid">
+          <div class="lb-detail-group"><h4>Racing performance</h4>${detail("Career racing earnings", career)}</div>
+          <div class="lb-detail-group"><h4>Progeny earnings</h4>
+            ${detail("2027 year to date", annual2027)}${detail("2026 reported snapshot", annual2026)}${detail("Lifetime progeny earnings", lifetime)}
+          </div>
+          ${Object.keys(SALES_STAGES).map(stage => lbSaleGroup(s, year, stage)).join("")}
+        </div></details>`;
+    }
+    function lbSelected(s) {
+      const period = document.getElementById("lb-period").value;
+      if (leaderboardMode === "career") return { ...lbRead(s, "career"), label: "Career racing earnings" };
+      if (leaderboardMode === "fee") {
+        const published = /^\s*(?:[A-Z]{3}\s*|[$£€¥])?\s*\d|^\s*[$£€¥]\s*\d/.test(s.fee || "") && !/private|verify|confirm|pending|unpublished|deceased/i.test(s.fee || "");
+        const amount = published && lbNumber(s.feeUsd) > 0 ? s.feeUsd : null;
+        return { amount, text: s.fee || "Not available", label: "Published stud fee / season", note: amount !== null ? "Approximate USD equivalent used for ordering; confirm terms with farm" : "Not ranked without a published fee and comparable USD equivalent" };
+      }
+      if (leaderboardMode === "sales") {
+        const stage = document.getElementById("lb-sale-stage").value;
+        const year = document.getElementById("lb-sale-year").value;
+        const field = document.getElementById("lb-sale-sort").value;
+        const sales = lbSales(s, year, stage);
+        return { amount: lbNumber(sales[field]), text: lbSalesValue(sales, field), label: `${year} · ${SALES_STAGES[stage]} · ${SALES_FIELDS[field]}`, note: lbSaleNote(sales) };
+      }
+      return { ...(period === "lifetime" ? lbRead(s, "lifetime") : lbRead(s, "annual", period)), label: period === "lifetime" ? "Lifetime progeny earnings" : `${period} progeny earnings` };
+    }
+    function resetLeaderboard() { leaderboardLimit = 24; renderLeaderboard(); }
+    function setLeaderboardMode(mode) {
+      if (!["progeny","career","sales","fee"].includes(mode)) return;
+      leaderboardMode = mode;
+      document.querySelectorAll("[data-lb-mode]").forEach(el => el.setAttribute("aria-pressed", String(el.dataset.lbMode === mode)));
+      document.getElementById("lb-period-label").hidden = mode !== "progeny";
+      ["lb-sale-stage-label","lb-sale-year-label","lb-sale-sort-label"].forEach(id => { document.getElementById(id).hidden = mode !== "sales"; });
+      resetLeaderboard();
+    }
     function renderLeaderboard() {
-      const tbody = document.getElementById("leaderboardBody");
-      if (!tbody) return;
-      const sortMode = (document.getElementById("leaderboardSort") || {}).value || "EARNINGS";
-      const sorted = stallions
-        .map((s, idx) => ({ s, idx }))
-        .sort((a, b) => sortMode === "FEE"
-          ? ((Number(b.s.feeUsd) || 0) - (Number(a.s.feeUsd) || 0) || (Number(b.s.earningsVal) || 0) - (Number(a.s.earningsVal) || 0) || a.s.name.localeCompare(b.s.name))
-          : ((Number(b.s.earningsVal) || 0) - (Number(a.s.earningsVal) || 0) || (Number(b.s.feeUsd) || 0) - (Number(a.s.feeUsd) || 0) || a.s.name.localeCompare(b.s.name))
-        );
-      let rankCounter = 0;
-      tbody.innerHTML = sorted.map(({ s, idx }) => {
-        const isRanked = sortMode === "FEE" ? (Number(s.feeUsd) || 0) > 0 : (Number(s.earningsVal) || 0) > 0;
-        if (isRanked) rankCounter += 1;
-        return `<tr tabindex="0" onclick="openStallionModal(${idx})" onkeydown="handleCardKey(event, () => openStallionModal(${idx}))"><td><strong>${isRanked ? `#${rankCounter}` : "-"}</strong></td><td><div class="sire-cell-main"><span class="sire-link">${escapeHtml(s.name)}</span>${s.isNew2027 ? '<span class="badge new27">New 2027</span>' : ''}</div></td><td>${escapeHtml(s.region)}</td><td>${escapeHtml(s.farm)}</td><td><strong>${escapeHtml(s.fee)}</strong></td><td>${escapeHtml(s.earningsText)}</td></tr>`;
-      }).join("");
+      const container = document.getElementById("leaderboardBody");
+      if (!container) return;
+      const query = (document.getElementById("lb-search").value || "").trim().toLowerCase();
+      const period = document.getElementById("lb-period").value;
+      const stage = document.getElementById("lb-sale-stage").value;
+      const year = document.getElementById("lb-sale-year").value;
+      const saleSort = document.getElementById("lb-sale-sort").value;
+      const title = leaderboardMode === "career" ? "Career racing earnings"
+        : leaderboardMode === "fee" ? "Published stud fees"
+        : leaderboardMode === "sales" ? `${SALES_STAGES[stage]} · ${year} · ${SALES_FIELDS[saleSort]}`
+        : period === "lifetime" ? "Lifetime progeny earnings" : `${period} progeny earnings`;
+      document.getElementById("lb-view-title").textContent = title;
+      document.getElementById("lb-view-note").textContent = leaderboardMode === "fee"
+        ? "Ordered by available approximate USD equivalents; private and unconfirmed fees are unranked."
+        : "Historical figures and coverage vary. No official ranking is assigned until comparable, source-backed data is available. Missing data is not zero.";
+      const sorted = stallions.map((s, idx) => ({ s, idx, metric: lbSelected(s) }));
+      // Retain fee ranking across the entire registry even when a search filters it.
+      sorted.sort((a,b) => ((b.metric.amount ?? -1) - (a.metric.amount ?? -1)) || a.s.name.localeCompare(b.s.name));
+      let rank = 0;
+      const filtered = sorted.map(row => ({ ...row, rank: leaderboardMode === "fee" && row.metric.amount !== null ? ++rank : null }))
+        .filter(({s}) => !query || `${s.name} ${s.farm} ${s.region}`.toLowerCase().includes(query));
+      const available = filtered.filter(row => row.metric.text !== "Not available").length;
+      const shown = Math.min(leaderboardLimit, filtered.length);
+      document.getElementById("lb-result-count").textContent = `${shown} of ${filtered.length} stallions · ${available} with a recorded value or status`;
+      container.innerHTML = filtered.slice(0, leaderboardLimit).map(({s,idx,metric,rank}) => `<article class="lb-card">
+        <div class="lb-card-head">${rank === null ? "" : `<span class="lb-rank" aria-label="Rank ${rank}">#${rank}</span>`}
+          <div class="lb-identity"><button type="button" class="lb-name" onclick="openStallionModal(${idx})">${escapeHtml(s.name)}</button>
+            <p class="lb-farm">${escapeHtml(s.farm)} · ${escapeHtml(s.region)}</p></div>
+        </div>
+        <div class="lb-metric"><span class="lb-caption">${escapeHtml(metric.label)}</span><span class="lb-value ${metric.text === "Not available" ? "lb-pending" : ""}">${escapeHtml(metric.text)}</span><span class="lb-note">${escapeHtml(metric.note)}</span></div>
+        ${leaderboardMode === "fee" ? "" : `<div class="lb-fee-line"><span class="lb-caption">Published stud fee / season</span><strong>${escapeHtml(s.fee || "Not available")}</strong></div>`}
+        ${leaderboardBreakdown(s)}
+      </article>`).join("") || '<div class="lb-empty">No stallions match your search.</div>';
+      document.getElementById("lb-show-more").hidden = shown >= filtered.length;
     }
 
     function renderFarms() {
